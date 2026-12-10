@@ -1,0 +1,84 @@
+@font-face { font-family: 'Archivo Black'; src: url('../assets/fonts/ArchivoBlack-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../assets/fonts/Archivo-Variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --navy: #0b2a6b;
+  --ink: #0b1424;
+  --paper: #f4f2ee;
+  --accent: #ffb547;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; background: var(--ink); }
+html.is-loading, html.is-loading body { overflow: hidden; }
+body { margin: 0; font-family: Archivo, system-ui, sans-serif; color: #fff; background: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+
+/* the 3D world sits behind everything, fixed */
+.scene { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 0; }
+.poster { position: fixed; inset: 0; background: #1a2230 center / cover no-repeat; z-index: 0; }
+
+/* navigation */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(14px, 2.2vw, 26px) clamp(16px, 4vw, 48px); pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 12, 26, 0.55), rgba(5, 12, 26, 0)); }
+.nav a { pointer-events: auto; text-decoration: none; }
+.logo { display: flex; flex-direction: column; line-height: 0.9; }
+.logo-main { font-family: 'Archivo Black', sans-serif; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: 0.04em; }
+.logo-sub { font-size: clamp(9px, 0.85vw, 11px); font-weight: 700; letter-spacing: 0.52em; opacity: 0.9; margin-top: 4px; }
+.nav nav { display: flex; gap: clamp(14px, 2.4vw, 34px); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.nav nav a { opacity: 0.85; transition: opacity .2s; }
+.nav nav a:hover, .nav nav a:focus-visible { opacity: 1; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* the long scroll track that drives the story */
+main { position: relative; z-index: 1; }
+.story-track { height: 1100vh; position: relative; }
+.story-track.static { height: 100vh; }
+.sticky-ui { position: sticky; top: 0; height: 100vh; pointer-events: none; }
+.caption { position: absolute; left: clamp(18px, 5vw, 72px); bottom: clamp(70px, 12vh, 140px); max-width: min(620px, 86vw);
+  opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.caption.show { opacity: 1; transform: none; }
+.caption .kicker { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+.caption h1 { margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.01em; }
+.caption .body { margin: 14px 0 0; font-size: clamp(15px, 1.3vw, 18px); opacity: 0.9; }
+.scroll-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 12px; letter-spacing: .35em; text-transform: uppercase; opacity: .85; }
+.scroll-hint::after { content: ''; display: block; width: 1px; height: 38px; margin: 10px auto 0; background: #fff; animation: hint 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); opacity: 1 } 70% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(1); opacity: 0 } }
+
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 11; background: rgba(255,255,255,.12); }
+.progress-bar { height: 100%; background: var(--accent); transform-origin: left; }
+
+/* content panels after the story */
+.panel { position: relative; background: var(--paper); color: var(--ink); padding: clamp(64px, 10vw, 140px) clamp(18px, 6vw, 96px); }
+.panel-inner { max-width: 980px; margin: 0 auto; }
+.panel h2 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 54px); margin: 0 0 24px; color: var(--navy); }
+.panel p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; max-width: 70ch; }
+.contact { background: var(--navy); color: #fff; }
+.contact h2 { color: #fff; }
+.contact dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin: 0; }
+.contact dt { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.contact dd { margin: 8px 0 0; font-size: 18px; }
+.footer { position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+  padding: 22px clamp(18px, 6vw, 96px); background: #06101f; color: rgba(255,255,255,.75); font-size: 13px; }
+.footer-tools { display: flex; gap: 10px; }
+.footer button { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.footer button:hover { border-color: #fff; }
+
+/* loader */
+.loader { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 22px; background: radial-gradient(ellipse at 50% 60%, #14284a, #070d18 70%); }
+.loader-logo { display: flex; flex-direction: column; align-items: center; line-height: .9; }
+.loader-logo span { font-family: 'Archivo Black', sans-serif; font-size: clamp(54px, 9vw, 110px); letter-spacing: .04em; }
+.loader-logo small { font-weight: 700; letter-spacing: .6em; font-size: clamp(12px, 1.4vw, 16px); margin-top: 10px; padding-left: .6em; }
+.loader-bar { width: min(320px, 70vw); height: 3px; background: rgba(255,255,255,.15); overflow: hidden; border-radius: 2px; }
+.loader-bar div { height: 100%; background: var(--accent); transform-origin: left; transition: transform .3s ease; }
+.loader p { margin: 0; font-size: 13px; letter-spacing: .12em; opacity: .75; }
+
+@media (max-width: 640px) {
+  .nav nav { gap: 14px; font-size: 12px; }
+  .story-track { height: 900vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caption, .loader-bar div { transition: none; }
+  .scroll-hint::after { animation: none; }
+}

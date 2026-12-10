@@ -121,7 +121,9 @@ function forwardPath(trailerStopX: number) {
 // ------------------------------------------------------------------ simulate
 function wrap(a: number) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
 
+let cached: { poses: Pose[]; forwardCount: number } | null = null;
 export function simulateHero() {
+  if (cached) return cached;
   const rev = solveReverse();                              // trailer-axle path, OUT of the bay
   const revStart = end(rev);                               // where the trailer axle must be when reversing starts
   const { path } = forwardPath(revStart.x);
@@ -166,7 +168,8 @@ export function simulateHero() {
     const k = ds > 1e-6 ? wrap(c.heading - a.heading) / ds : 0;
     poses[i].steer = Math.max(-TRUCK.maxSteer, Math.min(TRUCK.maxSteer, Math.atan(TRUCK.wheelbase * -k)));
   }
-  return { poses, forwardCount };
+  cached = { poses, forwardCount };
+  return cached;
 }
 
 // ------------------------------------------------------------------ geometry helpers (used by the app and the checks)
