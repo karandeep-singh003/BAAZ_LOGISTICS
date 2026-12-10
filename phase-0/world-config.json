@@ -1,0 +1,94 @@
+{
+  "_readme": "BAAZ LOGISTICS - single source of truth for the whole world. Units = metres. X runs along the highway (truck comes from -X), Y is up, +Z is the camera/forest side of the road, -Z is the warehouse side. Every later phase reads positions ONLY from this file.",
+
+  "camera": {
+    "_note": "FIXED. Never moves. Human eye level, standing on the grass verge beside the highway.",
+    "position": [0, 1.7, 10],
+    "lookAngleFromRoadDeg": 33,
+    "verticalFovDeg": 45,
+    "aspect": 1.7778
+  },
+
+  "sun": {
+    "_note": "Golden hour, low sun. Option A = low at the far end of the road (backlit, glints on wet road). Needs client decision.",
+    "azimuthFromRoadDeg": -12,
+    "elevationDeg": 7
+  },
+
+  "road": {
+    "_note": "ONE single undivided 2-lane highway, straight, India left-hand traffic.",
+    "centreZ": 0,
+    "fromX": -2500,
+    "toX": 400,
+    "carriagewayWidth": 7.0,
+    "laneWidth": 3.5,
+    "pavedShoulder": 1.5
+  },
+
+  "compound": {
+    "_note": "Fully cleared commercial plot. No trees inside the fence.",
+    "fenceFrontZ": -16,
+    "fenceBackZ": -170,
+    "fenceLeftX": -215,
+    "fenceRightX": 25,
+    "fenceHeight": 2.4,
+    "treeClearanceOutsideFence": 6
+  },
+
+  "gate": {
+    "_note": "Single lane, exactly ONE boom barrier.",
+    "centreX": -25,
+    "z": -16,
+    "clearWidth": 6.0,
+    "barrierArmLength": 6.5,
+    "barrierPivotSide": "right",
+    "barrierArmHeight": 1.0,
+    "securityCabin": { "centreX": -17.5, "z": -19, "size": [3.0, 2.8, 2.5] }
+  },
+
+  "warehouse": {
+    "_note": "Very long and wide, NOT tall.",
+    "leftX": -205,
+    "rightX": 15,
+    "frontZ": -60,
+    "depth": 80,
+    "eaveHeight": 11,
+    "ridgeHeight": 13
+  },
+
+  "docks": {
+    "_note": "One dock door per bay on the road-facing facade. Bay 7 is RESERVED (empty) for the hero truck.",
+    "count": 13,
+    "firstBayX": -35,
+    "spacing": -4.5,
+    "doorWidth": 3.0,
+    "doorHeight": 3.2,
+    "reservedBay": 7
+  },
+
+  "truck": {
+    "_note": "Tractor (cab-over) + 40 ft container trailer. Same model for all fleet trucks and the hero truck.",
+    "totalLength": 16.5,
+    "width": 2.5,
+    "cabLength": 3.0,
+    "cabHeight": 3.3,
+    "containerLength": 12.2,
+    "containerHeight": 2.6,
+    "containerBaseHeight": 1.4,
+    "minTurnRadius": 13
+  },
+
+  "fleet": {
+    "_note": "Parked trucks. Fixed forever. Cab faces the road (+Z), container rear against its dock door.",
+    "bays": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13]
+  },
+
+  "heroRoute": {
+    "_note": "Front-of-cab path. Phase 1 replaces this with a proper articulated (tractor + trailer) simulation.",
+    "startX": -900,
+    "laneZ": -1.75,
+    "turnIntoGateRadius": 13,
+    "insideLaneZ": -37,
+    "reverseRadius": 23
+  }
+}
