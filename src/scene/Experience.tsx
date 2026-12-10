@@ -13,17 +13,16 @@ import { Forest } from './Forest.tsx';
 import { Grass } from './Grass.tsx';
 import { Fleet, HeroTruck } from './Trucks.tsx';
 import { Effects } from './Effects.tsx';
-import { settings } from '../state.ts';
+import { settings, off } from '../state.ts';
 import { CAMERA } from '../config/world.ts';
 
 export function Experience({ onReady }: { onReady: () => void }) {
-  const high = settings.quality === 'high';
   return (
     <Canvas
       className="scene"
       flat
-      shadows={{ type: THREE.PCFSoftShadowMap }}
-      dpr={high ? [1, 1.75] : [1, 1.25]}
+      shadows={off('shadow') ? false : { type: THREE.PCFSoftShadowMap }}
+      dpr={settings.ultra ? [1, 1.75] : settings.rich ? [1, 1.25] : [0.75, 1]}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
       camera={{ position: CAMERA.position, fov: CAMERA.vFov, near: 1, far: 7000 }}
       onCreated={({ gl }) => { gl.outputColorSpace = THREE.SRGBColorSpace; }}
@@ -37,11 +36,11 @@ export function Experience({ onReady }: { onReady: () => void }) {
         <Highway />
         <Warehouse />
         <Compound />
-        <Forest />
-        <Grass />
+        {!off('forest') && <Forest />}
+        {!off('grass') && <Grass />}
         <Fleet />
         <HeroTruck />
-        <Effects />
+        {!off('fx') && <Effects />}
         <Ready onReady={onReady} />
       </Suspense>
     </Canvas>

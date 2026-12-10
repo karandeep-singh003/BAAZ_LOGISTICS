@@ -82,3 +82,6 @@ main { position: relative; z-index: 1; }
   .caption, .loader-bar div { transition: none; }
   .scroll-hint::after { animation: none; }
 }
+
+/* QA / poster capture: hide all UI over the 3D scene */
+.clean .nav, .clean .sticky-ui, .clean .progress { display: none !important; }

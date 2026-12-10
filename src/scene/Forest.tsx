@@ -64,7 +64,9 @@ function layout(m: Manifest, high: boolean) {
         if (Math.hypot(px - G.centreX, pz - G.z) < 40 && keep < 0.8) continue; // sparse near the gate
         if (!visible(px, pz)) continue;
         if (Math.hypot(px - CX, pz - CZ) > 2700) continue;
-        put(trees[Math.floor(pick * trees.length)], px, pz, 13 + hh * 13);
+        // tall mature forest behind / beside the compound so a treeline frames the warehouse roof
+        const tall = pz < CP.fenceBackZ - 4 || (pz < CP.fenceFrontZ && (px < CP.fenceLeftX || px > CP.fenceRightX));
+        put(trees[Math.floor(pick * trees.length)], px, pz, tall ? 24 + hh * 14 : 13 + hh * 13);
       }
     }
   }
@@ -82,7 +84,7 @@ function layout(m: Manifest, high: boolean) {
 export function Forest() {
   const json = useLoader(THREE.FileLoader, asset('assets/trees/trees.json')) as string;
   const manifest = useMemo(() => JSON.parse(json) as Manifest, [json]);
-  const high = settings.quality === 'high';
+  const high = settings.rich;
   const groups = useMemo(() => layout(manifest, high), [manifest, high]);
   const textures = useTexture(groups.map((g) => asset(`assets/trees/${g.file}`))) as THREE.Texture[];
   return (

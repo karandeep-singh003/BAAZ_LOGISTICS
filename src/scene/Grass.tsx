@@ -4,14 +4,14 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { WORLD, CAMERA } from '../config/world.ts';
 import { rng } from './textures.ts';
-import { settings } from '../state.ts';
+import { settings, noReflect } from '../state.ts';
 
 const SH = WORLD.road.carriagewayWidth / 2 + WORLD.road.pavedShoulder;
 const [CX, , CZ] = CAMERA.position;
 
 function bladeGeometry() {
   // tapered blade, 4 segments, bends forward along +Z
-  const seg = 4, w = 0.03, pos: number[] = [], idx: number[] = [];
+  const seg = 4, w = 0.018, pos: number[] = [], idx: number[] = [];
   for (let i = 0; i <= seg; i++) {
     const t = i / seg, ww = w * (1 - t * 0.92);
     pos.push(-ww, t, t * t * 0.18, ww, t, t * t * 0.18);
@@ -25,7 +25,7 @@ function bladeGeometry() {
 
 export function Grass() {
   const ref = useRef<THREE.InstancedMesh>(null!);
-  const count = settings.quality === 'high' ? 140000 : 45000;
+  const count = settings.ultra ? 190000 : settings.rich ? 120000 : 50000;
   const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
   const mat = useMemo(() => {
     const m = new THREE.MeshStandardMaterial({ roughness: 0.6, side: THREE.DoubleSide, vertexColors: false });
@@ -55,19 +55,22 @@ export function Grass() {
       const z = SH + 0.4 + Math.pow(r(), 1.3) * 22;
       const d = Math.hypot(x - CX, z - CZ);
       if (r() > Math.min(1, 9 / Math.max(d, 1)) + 0.12) continue;
-      const h = 0.18 + r() * 0.32 + (r() < 0.08 ? 0.25 : 0);
+      // mown roadside verge: short grass with the odd taller tuft
+      const h = 0.09 + r() * 0.16 + (r() < 0.05 ? 0.22 : 0);
       e.set((r() - 0.5) * 0.5, r() * Math.PI * 2, (r() - 0.5) * 0.5);
       q.setFromEuler(e); p.set(x, -0.06, z); s.set(1 + r() * 0.8, h, 1);
       m.compose(p, q, s);
       ref.current.setMatrixAt(i, m);
       const dry = r();
-      c.setRGB(0.16 + dry * 0.18, 0.24 + dry * 0.12, 0.06 + dry * 0.04);
+      c.setRGB(0.07 + dry * 0.12, 0.14 + dry * 0.08, 0.03 + dry * 0.03);
       ref.current.setColorAt(i, c);
       i++;
     }
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
     ref.current.computeBoundingSphere();
+    const mesh = ref.current; noReflect.add(mesh);
+    return () => { noReflect.delete(mesh); };
   }, [count]);
   useFrame((_, dt) => { uniforms.uTime.value += dt; });
   return <instancedMesh ref={ref} args={[geo, mat, count]} receiveShadow frustumCulled={false} />;

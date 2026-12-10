@@ -1,17 +1,26 @@
 // Golden-hour lighting: low warm sun (direction from the rotated HDRI), image-based sky light,
 // and a tight shadow frustum around everything the camera sees up close.
 import { useLayoutEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Environment } from '@react-three/drei';
 import { asset } from '../config/world.ts';
 import { SUN_DIR } from './Sky.tsx';
-import { settings } from '../state.ts';
+import { settings, story } from '../state.ts';
 
 const TARGET = new THREE.Vector3(-60, 0, -40);   // centre of the action (road, gate, yard)
 
 export function Lighting() {
   const sun = useRef<THREE.DirectionalLight>(null!);
-  const high = settings.quality === 'high';
+  const gl = useThree((s) => s.gl);
+  const last = useRef(-1);
+  const warm = useRef(0);
+  // everything except the hero truck and the barrier is static and the camera never moves,
+  // so the shadow map is only re-rendered when the scroll story actually changes
+  useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }, [gl]);
+  useFrame(() => {
+    if (story.progress !== last.current || warm.current < 30) { gl.shadowMap.needsUpdate = true; last.current = story.progress; warm.current++; }
+  });
   useLayoutEffect(() => {
     const l = sun.current;
     l.position.copy(TARGET).addScaledVector(SUN_DIR, 600);
@@ -27,13 +36,13 @@ export function Lighting() {
     <>
       <directionalLight
         ref={sun}
-        color="#ffc58f"
-        intensity={3.6}
+        color="#ffb26a"
+        intensity={4.6}
         castShadow
-        shadow-mapSize={high ? [4096, 4096] : [2048, 2048]}
+        shadow-mapSize={settings.ultra ? [4096, 4096] : [2048, 2048]}
         shadow-radius={3}
       />
-      <Environment files={asset('assets/hdri/sky_rotated_1k.hdr')} environmentIntensity={0.85} />
+      <Environment files={asset('assets/hdri/sky_rotated_1k.hdr')} environmentIntensity={0.5} />
     </>
   );
 }

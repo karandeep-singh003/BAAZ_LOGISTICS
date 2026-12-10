@@ -32,14 +32,14 @@ export function Ground() {
       </Plane>
       {/* grass verges along both sides of the highway */}
       <Plane x0={-3000} x1={600} z0={SH} z1={SH + 14} y={-0.06}>
-        <meshStandardMaterial {...grassNear} color="#a8b38a" roughness={0.92} />
+        <meshStandardMaterial {...grassNear} color="#7f9a52" roughness={0.92} />
       </Plane>
       <Plane x0={-3000} x1={600} z0={-SH - 9} z1={-SH} y={-0.06}>
-        <meshStandardMaterial {...grassFar} color="#a8b38a" roughness={0.92} />
+        <meshStandardMaterial {...grassFar} color="#7f9a52" roughness={0.92} />
       </Plane>
       {/* mown grass strip in front of the compound fence */}
       <Plane x0={CP.fenceLeftX - 8} x1={CP.fenceRightX + 8} z0={CP.fenceFrontZ} z1={-SH - 9} y={-0.05}>
-        <meshStandardMaterial {...grassFront} color="#b4bc93" roughness={0.9} />
+        <meshStandardMaterial {...grassFront} color="#87a35a" roughness={0.9} />
       </Plane>
       {/* cleared concrete yard (whole compound) - slightly wet after rain */}
       <Plane x0={CP.fenceLeftX} x1={CP.fenceRightX} z0={CP.fenceBackZ} z1={CP.fenceFrontZ} y={0.01}>
@@ -48,7 +48,7 @@ export function Ground() {
       {/* flared driveway from the road into the gate (wide mouth so the trailer can swing in) */}
       <mesh position={[0, 0.015, 0]} rotation-x={-Math.PI / 2} receiveShadow>
         <shapeGeometry args={[driveway(gx)]} />
-        <meshStandardMaterial {...drive} color="#6e6e6e" roughness={0.55} />
+        <meshStandardMaterial {...drive} color="#4a4a4c" roughness={0.5} />
       </mesh>
     </group>
   );

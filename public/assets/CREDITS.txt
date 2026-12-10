@@ -7,7 +7,6 @@ texture leafy_grass - https://polyhaven.com/a/leafy_grass
 texture forest_ground_04 - https://polyhaven.com/a/forest_ground_04
 texture box_profile_metal_sheet - https://polyhaven.com/a/box_profile_metal_sheet
 texture painted_metal_shutter - https://polyhaven.com/a/painted_metal_shutter
-texture container_side - https://polyhaven.com/a/container_side
 hdri evening_road_01_puresky - https://polyhaven.com/a/evening_road_01_puresky
 model jacaranda_tree (rendered into tree sprites) - https://polyhaven.com/a/jacaranda_tree
 model island_tree_01 (rendered into tree sprites) - https://polyhaven.com/a/island_tree_01

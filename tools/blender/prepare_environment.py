@@ -42,7 +42,7 @@ def save_image(arr, w, h, path, fmt, quality=90):
 
 # ================================================================== SKY
 if 'sky' in ARGS:
-    hdr = bpy.data.images.load(os.path.join(ROOT, 'public', 'assets', 'hdri', f'{HDRI}_1k.hdr'))
+    hdr = bpy.data.images.load(os.path.join(ROOT, 'tools', '.cache', f'{HDRI}_1k.hdr'))
     hpx, us, vs = find_sun(hdr)
     sun_az = (us - 0.5) * 2 * math.pi          # three.js equirect: u = atan2(z, x) / 2pi + 0.5
     sun_el = (vs - 0.5) * math.pi

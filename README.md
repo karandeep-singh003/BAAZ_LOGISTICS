@@ -46,6 +46,7 @@ node scripts/check-timeline.ts   # barrier is fully open whenever the truck is u
 
 ```bash
 node tools/fetch-assets.mjs                                                      # CC0 textures, HDRI, tree models (Poly Haven)
+blender -b --factory-startup --python tools/blender/optimize_textures.py         # WebP / smaller sizes for the web
 blender -b --factory-startup --python tools/blender/prepare_environment.py -- sky trees
 blender -b --factory-startup --python tools/blender/build_truck.py
 ```

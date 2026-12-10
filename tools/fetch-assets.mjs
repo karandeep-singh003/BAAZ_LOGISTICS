@@ -14,14 +14,13 @@ const API = 'https://api.polyhaven.com/files/';
 
 // texture id -> { res, maps } ; map keys are Poly Haven names
 const TEXTURES = {
-  clean_asphalt: { res: '2k', maps: ['Diffuse', 'nor_gl', 'Rough'] },
+  clean_asphalt: { res: '2k', maps: ['Diffuse', 'nor_gl'] },
   asphalt_02: { res: '1k', maps: ['Diffuse', 'nor_gl', 'Rough'] },
   concrete_floor_02: { res: '2k', maps: ['Diffuse', 'nor_gl', 'Rough'] },
   leafy_grass: { res: '1k', maps: ['Diffuse', 'nor_gl'] },
   forest_ground_04: { res: '1k', maps: ['Diffuse', 'nor_gl'] },
   box_profile_metal_sheet: { res: '1k', maps: ['nor_gl', 'Rough'] },
   painted_metal_shutter: { res: '1k', maps: ['nor_gl', 'Rough'] },
-  container_side: { res: '1k', maps: ['nor_gl'] },
 };
 const HDRI = 'evening_road_01_puresky';
 const MODELS = ['jacaranda_tree', 'island_tree_01', 'island_tree_02', 'tree_small_02', 'searsia_lucida', 'searsia_burchellii'];
@@ -57,7 +56,7 @@ for (const [id, { res, maps }] of Object.entries(TEXTURES)) {
 }
 {
   const f = await getJson(API + HDRI);
-  console.log('hdri 1k', await download(f.hdri['1k'].hdr.url, path.join(ROOT, 'public/assets/hdri', `${HDRI}_1k.hdr`), f.hdri['1k'].hdr.md5));
+  console.log('hdri 1k', await download(f.hdri['1k'].hdr.url, path.join(ROOT, 'tools/.cache', `${HDRI}_1k.hdr`), f.hdri['1k'].hdr.md5));
   console.log('hdri tonemapped', await download(f.tonemapped.url, path.join(ROOT, 'tools/.cache', `${HDRI}_tonemapped.jpg`), f.tonemapped.md5));
   credits.push(`hdri ${HDRI} - https://polyhaven.com/a/${HDRI}`);
 }
@@ -71,4 +70,4 @@ for (const id of MODELS) {
 }
 fs.writeFileSync(path.join(ROOT, 'public/assets/CREDITS.txt'),
   'Third-party assets used in this website. All are CC0 (public domain) from Poly Haven - https://polyhaven.com/license\n\n' + credits.join('\n') + '\n');
-console.log('done');
+console.log('done - now run: blender -b --factory-startup --python tools/blender/optimize_textures.py');

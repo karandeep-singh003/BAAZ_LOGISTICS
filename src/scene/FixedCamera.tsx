@@ -5,7 +5,7 @@ import { useThree, useFrame } from '@react-three/fiber';
 import { useLayoutEffect } from 'react';
 import * as THREE from 'three';
 import { CAMERA } from '../config/world.ts';
-import { story } from '../state.ts';
+import { story, debug } from '../state.ts';
 
 const designHalfH = Math.atan(Math.tan(THREE.MathUtils.degToRad(CAMERA.vFov / 2)) * CAMERA.designAspect);
 
@@ -27,12 +27,16 @@ export function FixedCamera() {
     } else {
       camera.fov = 56;
     }
+    if (debug.includes('top')) {
+      // QA only: look straight down on the yard to verify positions (never used on the live site)
+      camera.position.set(-55, 160, -38); camera.up.set(0, 0, -1); camera.lookAt(-55, 0, -38.01); camera.fov = 40;
+    }
     camera.updateProjectionMatrix();
   }, [camera, aspect, portrait]);
 
   // portrait only: slide the crop window towards the action as the story progresses
   useFrame(() => {
-    if (!portrait) return;
+    if (!portrait || debug.includes('top')) return;
     const p = story.progress;
     const focus = p < 0.3 ? 0.22 : p < 0.45 ? THREE.MathUtils.lerp(0.22, 0.62, (p - 0.3) / 0.15) : 0.62;
     const fullH = size.height;

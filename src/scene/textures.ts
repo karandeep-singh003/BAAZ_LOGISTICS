@@ -7,7 +7,7 @@ export type PbrSet = { map?: THREE.Texture; normalMap?: THREE.Texture; roughness
 
 /** Load a Poly Haven set (diff / nor / rough) and tile it `repeat` times. */
 export function usePbr(id: string, maps: ('diff' | 'nor' | 'rough')[], repeat: [number, number], anisotropy = 8): PbrSet {
-  const urls = maps.map((m) => asset(`assets/textures/${id}/${m}.jpg`));
+  const urls = maps.map((m) => asset(`assets/textures/${id}/${m}.${m === 'rough' ? 'jpg' : 'webp'}`));
   const tex = useTexture(urls) as THREE.Texture[];
   const out: PbrSet = {};
   tex.forEach((t, i) => {

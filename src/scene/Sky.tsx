@@ -27,8 +27,7 @@ export function SkyDome() {
         varying vec3 vDir;
         void main() {
           vDir = normalize(position);
-          vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          gl_Position = p.xyww;   // always on the far plane
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }`,
       fragmentShader: /* glsl */ `
         uniform sampler2D map; uniform float az0, az1, el0, el1, exposure; uniform vec3 sunDir;

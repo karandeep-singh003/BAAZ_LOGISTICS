@@ -1,0 +1,139 @@
+{
+  "angles": [
+    15,
+    45,
+    75
+  ],
+  "sprites": [
+    {
+      "id": "jacaranda_tree_0",
+      "kind": "tree",
+      "files": {
+        "15": "jacaranda_tree_0_a15.webp",
+        "45": "jacaranda_tree_0_a45.webp",
+        "75": "jacaranda_tree_0_a75.webp"
+      },
+      "span": 25.393731384277345,
+      "height": 19.468875885009766,
+      "width": 24.417049407958984,
+      "baseMargin": 0.5078746276855469
+    },
+    {
+      "id": "island_tree_01_0",
+      "kind": "tree",
+      "files": {
+        "15": "island_tree_01_0_a15.webp",
+        "45": "island_tree_01_0_a45.webp",
+        "75": "island_tree_01_0_a75.webp"
+      },
+      "span": 5.228544616699219,
+      "height": 5.027446746826172,
+      "width": 4.817679405212402,
+      "baseMargin": 0.10457089233398438
+    },
+    {
+      "id": "island_tree_02_0",
+      "kind": "tree",
+      "files": {
+        "15": "island_tree_02_0_a15.webp",
+        "45": "island_tree_02_0_a45.webp",
+        "75": "island_tree_02_0_a75.webp"
+      },
+      "span": 4.376055374145508,
+      "height": 3.4066057205200195,
+      "width": 4.207745552062988,
+      "baseMargin": 0.08752110748291017
+    },
+    {
+      "id": "tree_small_02_0",
+      "kind": "tree",
+      "files": {
+        "15": "tree_small_02_0_a15.webp",
+        "45": "tree_small_02_0_a45.webp",
+        "75": "tree_small_02_0_a75.webp"
+      },
+      "span": 4.739010391235352,
+      "height": 4.556740760803223,
+      "width": 4.292477130889893,
+      "baseMargin": 0.09478020782470704
+    },
+    {
+      "id": "searsia_lucida_0",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_lucida_0_a15.webp",
+        "45": "searsia_lucida_0_a45.webp",
+        "75": "searsia_lucida_0_a75.webp"
+      },
+      "span": 2.4324764251708983,
+      "height": 2.3389196395874023,
+      "width": 1.9656544923782349,
+      "baseMargin": 0.04864952850341797
+    },
+    {
+      "id": "searsia_lucida_1",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_lucida_1_a15.webp",
+        "45": "searsia_lucida_1_a45.webp",
+        "75": "searsia_lucida_1_a75.webp"
+      },
+      "span": 2.073876371383667,
+      "height": 1.9941118955612183,
+      "width": 1.5237464904785156,
+      "baseMargin": 0.04147752742767335
+    },
+    {
+      "id": "searsia_lucida_2",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_lucida_2_a15.webp",
+        "45": "searsia_lucida_2_a45.webp",
+        "75": "searsia_lucida_2_a75.webp"
+      },
+      "span": 1.7470339393615724,
+      "height": 1.679840326309204,
+      "width": 1.5089197158813477,
+      "baseMargin": 0.03494067878723145
+    },
+    {
+      "id": "searsia_burchellii_0",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_burchellii_0_a15.webp",
+        "45": "searsia_burchellii_0_a45.webp",
+        "75": "searsia_burchellii_0_a75.webp"
+      },
+      "span": 5.250473289489746,
+      "height": 3.2390406131744385,
+      "width": 5.048532009124756,
+      "baseMargin": 0.10500946578979493
+    },
+    {
+      "id": "searsia_burchellii_1",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_burchellii_1_a15.webp",
+        "45": "searsia_burchellii_1_a45.webp",
+        "75": "searsia_burchellii_1_a75.webp"
+      },
+      "span": 3.7184198379516604,
+      "height": 2.5874338150024414,
+      "width": 3.5754036903381348,
+      "baseMargin": 0.07436839675903321
+    },
+    {
+      "id": "searsia_burchellii_2",
+      "kind": "shrub",
+      "files": {
+        "15": "searsia_burchellii_2_a15.webp",
+        "45": "searsia_burchellii_2_a45.webp",
+        "75": "searsia_burchellii_2_a75.webp"
+      },
+      "span": 2.364049186706543,
+      "height": 1.9357479810714722,
+      "width": 2.2731242179870605,
+      "baseMargin": 0.047280983734130866
+    }
+  ]
+}

@@ -25,7 +25,7 @@ page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') 
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 const t0 = Date.now();
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
-await page.waitForFunction(() => !document.querySelector('.loader'), { timeout: 300000 });
+await page.waitForFunction(() => window.__baaz?.story?.ready === true && !document.querySelector('.loader'), { timeout: 300000, polling: 250 });
 const loadSec = ((Date.now() - t0) / 1000).toFixed(1);
 const gpu = await page.evaluate(() => {
   const c = document.querySelector('canvas'); const gl = c?.getContext('webgl2');
@@ -41,11 +41,19 @@ for (const p of points) {
     const max = t.offsetHeight - innerHeight;
     window.scrollTo(0, Math.round(max * p));
   }, p);
-  await new Promise((r) => setTimeout(r, 3500));
+  await page.waitForFunction((p) => Math.abs(window.__baaz.story.progress - p) < 0.002, { timeout: 60000, polling: 200 }, p).catch(() => {});
+  await new Promise((r) => setTimeout(r, 800));
   const f = await fps();
   const file = path.join(out, `${tag}_p${String(Math.round(p * 1000)).padStart(4, '0')}.png`);
   await page.screenshot({ path: file, type: 'png' });
   results.push({ p, fps: Math.round(f), file: path.basename(file) });
 }
-console.log(JSON.stringify({ url, size: `${W}x${H}`, gpu, loadSec, results, errors: [...new Set(errors)].slice(0, 30) }, null, 2));
+// frame rate WHILE scrolling (the expensive case: truck, shadows and reflections all update)
+const scrollFps = await page.evaluate(() => new Promise((res) => {
+  const t = document.querySelector('.story-track'); const max = t.offsetHeight - innerHeight;
+  const a = max * 0.3, b = max * 0.6, s = performance.now(); let n = 0;
+  const f = () => { const k = (performance.now() - s) / 4000; window.scrollTo(0, a + (b - a) * Math.min(1, k)); n++; if (k < 1) requestAnimationFrame(f); else res(Math.round(n / 4)); };
+  requestAnimationFrame(f);
+}));
+console.log(JSON.stringify({ url, size: `${W}x${H}`, gpu, loadSec, scrollFps, results, errors: [...new Set(errors)].slice(0, 30) }, null, 2));
 await browser.close();

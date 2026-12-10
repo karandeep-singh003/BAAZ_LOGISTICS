@@ -2,18 +2,20 @@
 // paved shoulders and Indian-style markings (continuous edge lines, dashed centre line).
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { MeshReflectorMaterial } from '@react-three/drei';
+import { WetRoad } from './WetRoad.tsx';
 import { WORLD } from '../config/world.ts';
 import { usePbr, wetMask } from './textures.ts';
-import { settings } from '../state.ts';
+import { settings, debug, noReflect, off } from '../state.ts';
 
 const R = WORLD.road;
 const HALF = R.carriagewayWidth / 2;
 const X0 = R.fromX, X1 = R.toX, LEN = X1 - X0, XC = (X0 + X1) / 2;
 
+const hideList = () => [...noReflect];
+
 export function Highway() {
-  const high = settings.quality === 'high';
-  const asphalt = usePbr('clean_asphalt', ['diff', 'nor', 'rough'], [LEN / 5, R.carriagewayWidth / 5], 16);
+  const high = settings.rich;
+  const asphalt = usePbr('clean_asphalt', ['diff', 'nor'], [LEN / 5, R.carriagewayWidth / 5], 16);
   const shoulder = usePbr('asphalt_02', ['diff', 'nor', 'rough'], [LEN / 4, 0.4], 16);
   const wet = useMemo(() => {
     const t = wetMask();
@@ -23,39 +25,19 @@ export function Highway() {
   }, []);
   return (
     <group>
-      <mesh position={[XC, 0.02, 0]} rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[LEN, R.carriagewayWidth, 1, 1]} />
-        {high ? (
-          <MeshReflectorMaterial
-            map={asphalt.map}
-            normalMap={asphalt.normalMap}
-            normalScale={new THREE.Vector2(0.6, 0.6)}
-            roughnessMap={wet}
-            color="#5b5b5d"
-            roughness={0.62}
-            metalness={0}
-            envMapIntensity={0.9}
-            resolution={1024}
-            mirror={0.72}
-            mixStrength={1.6}
-            mixBlur={0.9}
-            mixContrast={1.05}
-            blur={[260, 60]}
-            depthScale={0.9}
-            minDepthThreshold={0.6}
-            maxDepthThreshold={1.6}
-            distortion={0.12}
-            distortionMap={wet}
-          />
-        ) : (
-          <meshStandardMaterial map={asphalt.map} normalMap={asphalt.normalMap} roughnessMap={wet} color="#5b5b5d" roughness={0.35} envMapIntensity={1.4} />
-        )}
-      </mesh>
+      {high && debug !== 'road' && !off('refl') ? (
+        <WetRoad width={R.carriagewayWidth} length={LEN} position={[XC, 0.02, 0]} map={asphalt.map} normalMap={asphalt.normalMap} wet={wet} color="#55555a" hide={hideList} />
+      ) : (
+        <mesh position={[XC, 0.02, 0]} rotation-x={-Math.PI / 2} receiveShadow>
+          <planeGeometry args={[LEN, R.carriagewayWidth, 1, 1]} />
+          {debug === 'road' ? <meshBasicMaterial color="#ff0000" /> : <meshStandardMaterial map={asphalt.map} normalMap={asphalt.normalMap} roughnessMap={wet} color="#3a3a3d" roughness={0.32} envMapIntensity={0.8} />}
+        </mesh>
+      )}
       {/* paved shoulders */}
       {[1, -1].map((s) => (
         <mesh key={s} position={[XC, 0.01, s * (HALF + R.pavedShoulder / 2)]} rotation-x={-Math.PI / 2} receiveShadow>
           <planeGeometry args={[LEN, R.pavedShoulder]} />
-          <meshStandardMaterial {...shoulder} color="#8d8b87" roughness={0.5} envMapIntensity={1.2} />
+          <meshStandardMaterial {...shoulder} color="#55534f" roughness={0.5} envMapIntensity={0.45} />
         </mesh>
       ))}
       <Markings />

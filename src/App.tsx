@@ -1,19 +1,18 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, lazy, memo, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useProgress } from '@react-three/drei';
 import { CONTENT, BRAND } from './config/content.ts';
-import { settings, setQuality, story } from './state.ts';
+import { settings, setQuality, story, debug } from './state.ts';
 import { asset } from './config/world.ts';
 
 gsap.registerPlugin(ScrollTrigger);
-const Experience = lazy(() => import('./scene/Experience.tsx').then((m) => ({ default: m.Experience })));
+const LazyExperience = lazy(() => import('./scene/Experience.tsx').then((m) => ({ default: m.Experience })));
+// memo: scroll updates must never re-render the 3D tree (the scene reads story.progress every frame itself)
+const Experience = memo(LazyExperience);
 
 function webglOK() {
-  try {
-    const c = document.createElement('canvas');
-    return !!c.getContext('webgl2');
-  } catch { return false; }
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 }
 
 class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
@@ -23,46 +22,51 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   render() { return this.state.failed ? null : this.props.children; }
 }
 
+/** Subscribes to scroll progress without re-rendering the rest of the app. */
+function useStoryProgress() {
+  const [p, setP] = useState(story.progress);
+  useEffect(() => {
+    const f = (v: number) => setP(Math.round(v * 1000) / 1000);
+    story.listeners.add(f);
+    return () => { story.listeners.delete(f); };
+  }, []);
+  return p;
+}
+
 export function App() {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(!webglOK());
-  const [progress, setProgress] = useState(0);
   const [motion, setMotion] = useState(!settings.reducedMotion);
   const track = useRef<HTMLElement>(null);
+  const onReady = useCallback(() => { story.ready = true; setReady(true); }, []);
+  const onError = useCallback(() => setFailed(true), []);
 
-  // scroll -> story progress (GSAP ScrollTrigger, scrubbed so it eases smoothly both directions)
+  // scroll -> story progress (GSAP ScrollTrigger, scrubbed so it eases smoothly in both directions)
   useEffect(() => {
-    if (!motion) { story.progress = 1; setProgress(1); return; }
-    story.progress = 0;
-    const tween = gsap.to(story, {
-      progress: 1,
+    if (!motion) { story.set(1); return; }
+    const proxy = { p: 0 };
+    story.set(0);
+    const tween = gsap.to(proxy, {
+      p: 1,
       ease: 'none',
-      scrollTrigger: {
-        trigger: track.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.9,
-        onUpdate: () => setProgress(Math.round(story.progress * 1000) / 1000),
-      },
-      onUpdate: () => setProgress(Math.round(story.progress * 1000) / 1000),
+      scrollTrigger: { trigger: track.current, start: 'top top', end: 'bottom bottom', scrub: 0.9 },
+      onUpdate: () => story.set(proxy.p),
     });
     return () => { tween.scrollTrigger?.kill(); tween.kill(); };
   }, [motion]);
 
-  // no scrolling until the world is ready (so nobody scrolls past the story on a blank screen)
+  // block scrolling until the world is ready (nobody scrolls past the story on a blank screen)
   useEffect(() => {
     document.documentElement.classList.toggle('is-loading', !ready && !failed);
     if (ready) ScrollTrigger.refresh();
   }, [ready, failed]);
 
-  const caption = CONTENT.story.find((c) => progress >= c.from && progress < c.to);
-
   return (
-    <>
+    <div className={debug.includes('clean') ? 'clean' : undefined}>
       {!failed && (
-        <SceneBoundary onError={() => setFailed(true)}>
+        <SceneBoundary onError={onError}>
           <Suspense fallback={null}>
-            <Experience onReady={() => setReady(true)} />
+            <Experience onReady={onReady} />
           </Suspense>
         </SceneBoundary>
       )}
@@ -81,16 +85,7 @@ export function App() {
       <main>
         <section id="top" ref={track} className={motion ? 'story-track' : 'story-track static'} aria-label="BAAZ LOGISTICS story">
           <div className="sticky-ui">
-            <div className={`caption ${caption ? 'show' : ''}`} aria-live="polite">
-              {caption && (
-                <>
-                  <p className="kicker">{caption.kicker}</p>
-                  <h1>{caption.title}</h1>
-                  {caption.body && <p className="body">{caption.body}</p>}
-                </>
-              )}
-            </div>
-            {motion && progress < 0.02 && ready && <div className="scroll-hint" aria-hidden>Scroll</div>}
+            <StoryOverlay showHint={motion && ready} />
           </div>
         </section>
 
@@ -112,21 +107,44 @@ export function App() {
           <span>{CONTENT.footer}</span>
           <span className="footer-tools">
             {!failed && (
-              <button type="button" onClick={() => setQuality(settings.quality === 'high' ? 'low' : 'high')}>
-                Graphics: {settings.quality === 'high' ? 'High' : 'Light'}
+              <button type="button" onClick={() => setQuality(settings.quality === 'ultra' ? 'high' : settings.quality === 'high' ? 'low' : 'ultra')}>
+                Graphics: {settings.quality === 'ultra' ? 'Ultra' : settings.quality === 'high' ? 'High' : 'Light'}
               </button>
             )}
             <button type="button" onClick={() => setMotion((m) => !m)}>{motion ? 'Reduce motion' : 'Play animation'}</button>
           </span>
         </footer>
       </main>
+      {motion && <ProgressBar />}
+    </div>
+  );
+}
 
-      {motion && (
-        <div className="progress" aria-hidden>
-          <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} />
-        </div>
-      )}
+function StoryOverlay({ showHint }: { showHint: boolean }) {
+  const progress = useStoryProgress();
+  const caption = CONTENT.story.find((c) => progress >= c.from && progress < c.to);
+  return (
+    <>
+      <div className={`caption ${caption ? 'show' : ''}`} aria-live="polite">
+        {caption && (
+          <>
+            <p className="kicker">{caption.kicker}</p>
+            <h1>{caption.title}</h1>
+            {caption.body && <p className="body">{caption.body}</p>}
+          </>
+        )}
+      </div>
+      {showHint && progress < 0.02 && <div className="scroll-hint" aria-hidden>Scroll</div>}
     </>
+  );
+}
+
+function ProgressBar() {
+  const progress = useStoryProgress();
+  return (
+    <div className="progress" aria-hidden>
+      <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} />
+    </div>
   );
 }
 
