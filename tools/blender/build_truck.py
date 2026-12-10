@@ -208,6 +208,31 @@ def windscreen():
     bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.01)
     return new_obj('windscreen', bm, 'Glass')
 T.append(windscreen())
+# windscreen surround (black rubber frame) - reads much more like a real cab than bare glass on paint
+for (za, zb) in ((2.14, 2.2), (3.2, 3.26)):
+    T.append(box(f'wsframe{za}', front_x(za) - 0.01, front_x(za) + 0.025, -1.12, 1.12, za, zb, 'Black'))
+for s in (-1, 1):
+    def pillar_shape(bm, s=s):
+        for v in bm.verts:
+            v.co.x = front_x(v.co.z) + (0.025 if v.co.x > front_x(v.co.z) - 0.02 else -0.01)
+    T.append(box(f'wspillar{s}', X_FRONT - 0.3, X_FRONT, min(s * 1.08, s * 1.17), max(s * 1.08, s * 1.17), 2.14, 3.26, 'Black', shape=pillar_shape))
+# corner air deflectors (wrap round the front corners)
+for s in (-1, 1):
+    T.append(box(f'cornerdefl{s}', X_FRONT - 0.42, X_FRONT - 0.18, min(s * (TW - 0.02), s * (TW + 0.03)), max(s * (TW - 0.02), s * (TW + 0.03)), 2.15, 3.25, 'CabAccent', bevel=0.015))
+# black side-window frames
+for s in (-1, 1):
+    y = s * (TW + 0.002)
+    T.append(box(f'swframe{s}', 4.0, 5.05, min(y, y + s * 0.004), max(y, y + s * 0.004), 2.25, 3.15, 'Black'))
+# roof air horns (chrome trumpets) + roof marker bar
+for s in (-1, 1):
+    T.append(cyl(f'horn{s}', 0.035, 0.55, (4.55, s * 0.32, 3.47), 'x', 'Chrome', 12, r2=0.06))
+T.append(box('hornbase', 4.25, 4.45, -0.42, 0.42, 3.37, 3.42, 'Chrome'))
+# lower front valance + fog lamps in the bumper
+T.append(box('valance', X_FRONT - 0.12, X_FRONT + 0.06, -TW + 0.1, TW - 0.1, 0.98, 1.14, 'Black', bevel=0.02))
+for s in (-1, 1):
+    T.append(box(f'fog{s}', X_FRONT + 0.115, X_FRONT + 0.13, min(s * 0.35, s * 0.55), max(s * 0.35, s * 0.55), 0.56, 0.64, 'LensClear', bevel=0.01))
+# number plate (front, plain white - no invented text)
+T.append(box('fplate', X_FRONT + 0.12, X_FRONT + 0.135, -0.26, 0.26, 0.58, 0.72, 'ReflectorW'))
 # centre pillar trim + wipers
 T.append(box('wiperL', front_x(2.25) - 0.0, front_x(2.25) + 0.03, -0.9, -0.1, 2.23, 2.26, 'Black'))
 T.append(box('wiperR', front_x(2.25) - 0.0, front_x(2.25) + 0.03, 0.1, 0.9, 2.23, 2.26, 'Black'))
