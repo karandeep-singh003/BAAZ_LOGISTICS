@@ -65,13 +65,115 @@ def _weathered(m, streak=0.18, dirt=0.25, z_dirt=(1.2, 2.2), white_paint=False):
         L.new(c3.outputs['Vector'], mix.inputs['B']); L.new(mix.outputs['Result'], p.inputs['Base Color'])
     return m
 
+# ------------------------------------------------------------------ real-world wear from CC0 scans (Poly Haven), box-projected
+TEX_DIR = os.path.join(ROOT, 'tools', '.cache', 'cinematic', 'textures')
+def _img(N, L, set_id, kind, vec, data=False):
+    n = N.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(TEX_DIR, set_id, f'{kind}.jpg'), check_existing=True)
+    if data: n.image.colorspace_settings.name = 'Non-Color'
+    n.projection = 'BOX'; n.projection_blend = 0.25
+    L.new(vec, n.inputs['Vector']); return n
+def _objvec(N, L, size, offset=(0.0, 0.0, 0.0)):
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1 / size,) * 3; mp.inputs['Location'].default_value = offset
+    L.new(tc.outputs['Object'], mp.inputs['Vector']); return mp.outputs['Vector'], tc.outputs['Object']
+def _lum(N, L, col):
+    bw = N.new('ShaderNodeRGBToBW'); L.new(col, bw.inputs['Color']); return bw.outputs['Val']
+def _range(N, L, v, a, b, c=0.0, d=1.0, clamp=True):
+    r = N.new('ShaderNodeMapRange'); r.clamp = clamp
+    r.inputs['From Min'].default_value = a; r.inputs['From Max'].default_value = b; r.inputs['To Min'].default_value = c; r.inputs['To Max'].default_value = d
+    L.new(v, r.inputs['Value']); return r.outputs['Result']
+def _noise(N, L, vec, scale, detail=6, rough=0.55):
+    n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail
+    n.inputs['Roughness'].default_value = rough; L.new(vec, n.inputs['Vector']); return n.outputs['Fac']
+def _mix(N, L, a, b, fac, blend='MIX'):
+    m = N.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = blend
+    for sock, v in (('A', a), ('B', b)):
+        if isinstance(v, tuple): m.inputs[sock].default_value = v
+        else: L.new(v, m.inputs[sock])
+    if isinstance(fac, (int, float)): m.inputs['Factor'].default_value = fac
+    else: L.new(fac, m.inputs['Factor'])
+    return m.outputs['Result']
+def _base(N, L, p):
+    bc = p.inputs['Base Color']
+    return bc.links[0].from_socket if bc.is_linked else tuple(bc.default_value)
+def _add_bump(N, L, p, height, strength, dist):
+    """Chain a bump under whatever normal the material already has."""
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = strength; bp.inputs['Distance'].default_value = dist
+    L.new(height, bp.inputs['Height'])
+    if p.inputs['Normal'].is_linked:
+        top = p.inputs['Normal'].links[0].from_node
+        if top.bl_idname == 'ShaderNodeBump' and not top.inputs['Normal'].is_linked:
+            L.new(bp.outputs['Normal'], top.inputs['Normal']); return
+    L.new(bp.outputs['Normal'], p.inputs['Normal'])
+
+def _container_wear(m, streak=1.0):
+    """Container steel after years at sea: paint mottling (blue_metal_plate), patchy rust runs (rusty_painted_metal),
+    coarse rust at the bottom rail and the corner posts (rust_coarse_01), shallow dents."""
+    nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
+    col = _base(N, L, p)
+    v24, obj = _objvec(N, L, 2.4)
+    bp_ = _img(N, L, 'blue_metal_plate', 'diff', v24)
+    var = _range(N, L, _lum(N, L, bp_.outputs['Color']), 0.03, 0.06, 0.8, 1.15)
+    vc = N.new('ShaderNodeCombineXYZ')
+    for k in 'XYZ': L.new(var, vc.inputs[k])
+    col = _mix(N, L, col, vc.outputs['Vector'], 1.0, 'MULTIPLY')
+    v32, _ = _objvec(N, L, 3.2, (0.37, 0.0, 0.0))
+    rp = _img(N, L, 'rusty_painted_metal', 'diff', v32)
+    sm = _range(N, L, _lum(N, L, rp.outputs['Color']), 0.045, 0.02)
+    patch = _range(N, L, _noise(N, L, obj, 0.35, 3), 0.5, 0.62)
+    smask = _m(N, L, 'MULTIPLY', _m(N, L, 'MULTIPLY', sm, patch), 0.85 * streak)
+    col = _mix(N, L, col, (0.045, 0.02, 0.01, 1), smask)
+    rc = _img(N, L, 'rust_coarse_01', 'diff', v24)
+    sep = N.new('ShaderNodeSeparateXYZ'); L.new(obj, sep.inputs['Vector'])
+    bottom = _range(N, L, sep.outputs['Z'], CT_Z0 + 0.6, CT_Z0 + 0.05)
+    ex = _m(N, L, 'MINIMUM', _m(N, L, 'ABSOLUTE', _m(N, L, 'SUBTRACT', sep.outputs['X'], CT_X0)),
+            _m(N, L, 'ABSOLUTE', _m(N, L, 'SUBTRACT', sep.outputs['X'], CT_X1)))
+    tcn = N.new('ShaderNodeTexCoord'); nsp = N.new('ShaderNodeSeparateXYZ'); L.new(tcn.outputs['Normal'], nsp.inputs['Vector'])
+    sidef = _range(N, L, _m(N, L, 'ABSOLUTE', nsp.outputs['Y']), 0.5, 0.8)          # only the side walls near their ends
+    near = _m(N, L, 'MAXIMUM', bottom, _m(N, L, 'MULTIPLY', _range(N, L, ex, 0.3, 0.03), sidef))
+    rv = _m(N, L, 'ADD', _noise(N, L, obj, 2.5, 8), _m(N, L, 'MULTIPLY', near, 0.45))
+    rm = _range(N, L, rv, 0.84, 0.9)
+    col = _mix(N, L, col, _mix(N, L, rc.outputs['Color'], (0.55, 0.5, 0.48, 1), 1.0, 'MULTIPLY'), rm)
+    L.new(col, p.inputs['Base Color'])
+    wear = _m(N, L, 'MAXIMUM', rm, _m(N, L, 'MULTIPLY', smask, 0.6))
+    L.new(_range(N, L, wear, 0.0, 1.0, p.inputs['Roughness'].default_value, 0.88), p.inputs['Roughness'])
+    _add_bump(N, L, p, _noise(N, L, obj, 0.5, 2), 0.35, 0.012)
+    return m
+
+def _mud(m, z_top, amount=1.0):
+    """Dried road mud thrown up by the wheels: full near the ground, broken up towards z_top (object space)."""
+    nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
+    col = _base(N, L, p)
+    v, obj = _objvec(N, L, 0.9)
+    mt = _img(N, L, 'brown_mud_dry', 'diff', v)
+    mud = _mix(N, L, mt.outputs['Color'], (0.75, 0.72, 0.68, 1), 1.0, 'MULTIPLY')
+    sep = N.new('ShaderNodeSeparateXYZ'); L.new(obj, sep.inputs['Vector'])
+    h = _range(N, L, sep.outputs['Z'], z_top, 0.2)
+    val = _m(N, L, 'ADD', _m(N, L, 'MULTIPLY', h, 0.8), _m(N, L, 'MULTIPLY', _noise(N, L, obj, 4.0, 10, 0.6), 0.6))
+    mask = _range(N, L, val, 0.78, 0.98, 0.0, amount)
+    L.new(_mix(N, L, col, mud, mask), p.inputs['Base Color'])
+    r0 = p.inputs['Roughness'].default_value
+    if not p.inputs['Roughness'].is_linked:
+        L.new(_range(N, L, mask, 0.0, 1.0, r0, 0.95), p.inputs['Roughness'])
+    return m
+
+def _treadplate(m):
+    """Aluminium diamond tread plate (metal_plate displacement as bump)."""
+    nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
+    v, obj = _objvec(N, L, 0.5)
+    d = _img(N, L, 'metal_plate', 'disp', v, data=True)
+    r = _img(N, L, 'metal_plate', 'rough', v, data=True)
+    _add_bump(N, L, p, d.outputs['Color'], 0.8, 0.004)
+    L.new(_range(N, L, r.outputs['Color'], 0.0, 1.0, 0.2, 0.55), p.inputs['Roughness'])
+    return m
+
 def truck_materials():
     M = {}
-    M['cab'] = _tm('cab', lambda: _weathered(_solid('T_CabWhite', (0.80, 0.81, 0.80), 0.28, coat=0.9), 0.08, 0.18, (1.0, 1.8), True))
+    M['cab'] = _tm('cab', lambda: _mud(_weathered(_solid('T_CabWhite', (0.80, 0.81, 0.80), 0.28, coat=0.9), 0.08, 0.18, (1.0, 1.8), True), 1.55))
     M['navy'] = _tm('navy', lambda: _solid('T_CabNavy', NAVY_LIN, 0.3, coat=0.8))
-    M['plastic'] = _tm('plastic', lambda: _solid('T_BlackPlastic', (0.017, 0.017, 0.018), 0.6))
+    M['plastic'] = _tm('plastic', lambda: _mud(_solid('T_BlackPlastic', (0.017, 0.017, 0.018), 0.6), 0.85, 0.8))
     M['grey'] = _tm('grey', lambda: _solid('T_DarkGrey', (0.09, 0.095, 0.1), 0.45, coat=0.2))
-    M['chassis'] = _tm('chassis', lambda: _solid('T_Chassis', (0.025, 0.025, 0.026), 0.5, metal=0.3))
+    M['chassis'] = _tm('chassis', lambda: _mud(_solid('T_Chassis', (0.025, 0.025, 0.026), 0.5, metal=0.3), 1.1, 0.7))
     M['alu'] = _tm('alu', lambda: _solid('T_Aluminium', (0.78, 0.79, 0.8), 0.22, metal=1.0))
     M['chrome'] = _tm('chrome', lambda: _solid('T_Chrome', (0.9, 0.9, 0.9), 0.06, metal=1.0))
     M['rim'] = _tm('rim', lambda: _rim_material())
@@ -88,13 +190,13 @@ def truck_materials():
     M['brake'] = _tm('brake', lambda: _solid('L_Brake', (0.55, 0.01, 0.01), 0.1, emit=(1.0, 0.02, 0.01), strength=0.0))
     M['reverse'] = _tm('reverse', lambda: _solid('L_Reverse', (0.85, 0.85, 0.85), 0.1, emit=(1.0, 1.0, 1.0), strength=0.0))
     M['amber'] = _tm('amber', lambda: _solid('T_AmberMarker', (0.85, 0.4, 0.02), 0.2, emit=(1.0, 0.5, 0.05), strength=0.0))
-    M['ct_side'] = _tm('ct_side', lambda: _container_side_material())
-    M['ct_paint'] = _tm('ct_paint', lambda: _weathered(_solid('T_ContainerPaint', NAVY_LIN, 0.42, coat=0.1), 0.2, 0.25, (1.4, 2.4)))
+    M['ct_side'] = _tm('ct_side', lambda: _container_wear(_container_side_material()))
+    M['ct_paint'] = _tm('ct_paint', lambda: _container_wear(_weathered(_solid('T_ContainerPaint', NAVY_LIN, 0.42, coat=0.1), 0.2, 0.25, (1.4, 2.4))))
     M['ct_steel'] = _tm('ct_steel', lambda: _solid('T_ContainerFittings', (0.02, 0.03, 0.08), 0.5, metal=0.3))
     M['reflector'] = _tm('reflector', lambda: _solid('T_Reflector', (0.7, 0.02, 0.01), 0.15, emit=(1, 0.05, 0.02), strength=0.0))
-    M['bumper'] = _tm('bumper', lambda: _weathered(_solid('T_Bumper', (0.022, 0.023, 0.025), 0.55), 0.1, 0.3, (0.5, 1.1)))
+    M['bumper'] = _tm('bumper', lambda: _mud(_weathered(_solid('T_Bumper', (0.022, 0.023, 0.025), 0.55), 0.1, 0.3, (0.5, 1.1)), 0.95))
     M['lens'] = _tm('lens', lambda: _solid('T_LampLens', (0.9, 0.9, 0.9), 0.02, transmission=1.0, ior=1.49, spec=0.6))
-    M['tread'] = _tm('tread', lambda: _solid('T_StepTread', (0.4, 0.41, 0.42), 0.35, metal=1.0))
+    M['tread'] = _tm('tread', lambda: _treadplate(_solid('T_StepTread', (0.4, 0.41, 0.42), 0.35, metal=1.0)))
     return M
 
 def _polar(N, L):

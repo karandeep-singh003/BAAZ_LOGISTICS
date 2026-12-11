@@ -15,6 +15,7 @@ const TEXTURES = {   // id -> resolution (all maps: diff, nor_gl, rough, disp wh
   clean_asphalt: '4k', asphalt_02: '4k', asphalt_01: '2k', tarred_gravel: '2k', concrete_floor_02: '2k', leafy_grass: '2k', forest_ground_04: '2k',
   forest_leaves_02: '2k', brown_mud_leaves_01: '2k', box_profile_metal_sheet: '2k', painted_metal_shutter: '2k', gravel_road: '2k',
   brushed_concrete_03: '2k', concrete_wall_008: '2k',   // step 2: yard concrete, plinth + cabin walls
+  blue_metal_plate: '2k', rusty_painted_metal: '2k', rust_coarse_01: '2k', metal_plate: '2k', brown_mud_dry: '2k',   // step 3: truck wear
 };
 const MODELS = ['grass_medium_01', 'grass_medium_02', 'grass_bermuda_01', 'fern_02', 'weed_plant_02', 'nettle_plant',
   'jacaranda_tree', 'island_tree_01', 'island_tree_02', 'tree_small_02', 'searsia_lucida', 'searsia_burchellii', 'shrub_04'];
