@@ -80,7 +80,7 @@ def solid(name, rgb, rough=0.5, metal=0.0, emit=None, emit_strength=0.0, alpha=1
     if coat: p.inputs['Coat Weight'].default_value = coat; p.inputs['Coat Roughness'].default_value = 0.1
     NEW_MATS.append(m); return m
 
-def pbr_box(name, set_id, scale_m, tint=(1, 1, 1), rough_mul=1.0, metal=0.0, rot=0.0, normal_strength=1.0, sat=1.0):
+def pbr_box(name, set_id, scale_m, tint=(1, 1, 1), rough_mul=1.0, metal=0.0, rot=0.0, normal_strength=1.0, sat=1.0, weather=0.0, splash=0.0):
     """Poly Haven set with BOX projection in world metres (walls, kerbs, pillars: any orientation)."""
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links; p = principled(m)
@@ -101,7 +101,37 @@ def pbr_box(name, set_id, scale_m, tint=(1, 1, 1), rough_mul=1.0, metal=0.0, rot
     if sat != 1.0:                       # e.g. the red-painted sheet scan -> neutral painted cladding
         hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = sat
         L.new(col, hs.inputs['Color']); col = hs.outputs['Color']
-    L.new(col, mix.inputs['A']); L.new(mix.outputs['Result'], p.inputs['Base Color'])
+    L.new(col, mix.inputs['A']); col = mix.outputs['Result']
+    def darken(fac_socket, amount):
+        g = N.new('ShaderNodeMapRange'); g.inputs['To Min'].default_value = 1.0; g.inputs['To Max'].default_value = 1.0 - amount
+        L.new(fac_socket, g.inputs['Value']); c3 = N.new('ShaderNodeCombineXYZ')
+        for s_ in ('X', 'Y', 'Z'): L.new(g.outputs['Result'], c3.inputs[s_])
+        mm_ = N.new('ShaderNodeMix'); mm_.data_type = 'RGBA'; mm_.blend_type = 'MULTIPLY'; mm_.inputs['Factor'].default_value = 1
+        L.new(col, mm_.inputs['A']); L.new(c3.outputs['Vector'], mm_.inputs['B']); return mm_.outputs['Result']
+    if weather:
+        # rain streaks: noise stretched vertically (world Z), strongest just under the parapet
+        st = N.new('ShaderNodeMapping'); st.inputs['Scale'].default_value = (3.0, 3.0, 0.12); L.new(tc.outputs['Object'], st.inputs['Vector'])
+        nz_ = N.new('ShaderNodeTexNoise'); nz_.inputs['Scale'].default_value = 2.0; nz_.inputs['Detail'].default_value = 4
+        L.new(st.outputs['Vector'], nz_.inputs['Vector'])
+        sr = N.new('ShaderNodeMapRange'); sr.inputs['From Min'].default_value = 0.45; sr.inputs['From Max'].default_value = 0.75
+        L.new(nz_.outputs['Fac'], sr.inputs['Value'])
+        sepw = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sepw.inputs['Vector'])
+        top = N.new('ShaderNodeMapRange'); top.inputs['From Min'].default_value = EAVE - 6.0; top.inputs['From Max'].default_value = EAVE - 1.0
+        top.inputs['To Min'].default_value = 0.35; L.new(sepw.outputs['Z'], top.inputs['Value'])
+        sm = N.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; L.new(sr.outputs['Result'], sm.inputs[0]); L.new(top.outputs['Result'], sm.inputs[1])
+        col = darken(sm.outputs[0], weather)
+        # per-panel tone variation (1 m wide panels, +-4 %)
+        for axis in ('X', 'Y'):
+            dv = N.new('ShaderNodeMath'); dv.operation = 'FLOOR'; L.new(sepw.outputs[axis], dv.inputs[0])
+            wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '1D'; L.new(dv.outputs[0], wn.inputs['W'])
+            col = darken(wn.outputs['Value'], weather * 0.35)
+    if splash:
+        # mud splash / damp along the foot of the wall
+        sepz = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sepz.inputs['Vector'])
+        ft = N.new('ShaderNodeMapRange'); ft.inputs['From Min'].default_value = 0.45; ft.inputs['From Max'].default_value = 0.0
+        L.new(sepz.outputs['Z'], ft.inputs['Value'])
+        col = darken(ft.outputs['Result'], splash)
+    L.new(col, p.inputs['Base Color'])
     r = img('rough', True)
     mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = rough_mul
     L.new(r.outputs['Color'], mm.inputs[0]); L.new(mm.outputs[0], p.inputs['Roughness'])
@@ -230,9 +260,9 @@ def worn_paint(name, rgb, wear_scale=2.5):
     return m
 
 # ------------------------------------------------------------------ MATERIALS
-M_CLAD = pbr_box('WallCladding', 'box_profile_metal_sheet', 1.0, tint=(3.15, 3.25, 3.4), rough_mul=0.75, metal=0.35, sat=0.0)
+M_CLAD = pbr_box('WallCladding', 'box_profile_metal_sheet', 1.0, tint=(3.15, 3.25, 3.4), rough_mul=0.75, metal=0.35, sat=0.0, weather=0.35)
 M_ROOFM = pbr_box('RoofSheet', 'box_profile_metal_sheet', 1.0, tint=(2.1, 2.15, 2.2), rough_mul=0.8, metal=0.5, sat=0.0)
-M_PLINTH = pbr_box('PlinthConcrete', 'concrete_wall_008', 2.0, tint=(0.78, 0.76, 0.72), rough_mul=1.0)
+M_PLINTH = pbr_box('PlinthConcrete', 'concrete_wall_008', 2.0, tint=(0.78, 0.76, 0.72), rough_mul=1.0, splash=0.4)
 M_FASCIA = solid('NavyFascia', NAVY, 0.38, metal=0.3, coat=0.2)
 M_DOOR = pbr_box('SectionalDoor', 'painted_metal_shutter', 1.6, tint=(0.82, 0.85, 0.9), rough_mul=0.8, metal=0.2)
 M_SHELTER = solid('DockShelter', (0.025, 0.025, 0.027), 0.8)
