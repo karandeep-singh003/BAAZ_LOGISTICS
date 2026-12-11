@@ -53,7 +53,7 @@ const SEGS: Seg[] = [
   { o0: O_FRONT_AT_GATE, o1: O_REAR_PAST_GATE + 4, w: 0.10, label: 'through the barrier' },
   { o0: O_REAR_PAST_GATE + 4, o1: O_FWD_END, w: 0.12, label: 'yard' },
   { o0: O_FWD_END, o1: O_FWD_END, w: 0.03, label: 'stop - select reverse' },
-  { o0: O_FWD_END, o1: O_END, w: 0.18, label: 'reversing into bay 7' },
+  { o0: O_FWD_END, o1: O_END, w: 0.18, label: 'reversing into the hero bay' },
   { o0: O_END, o1: O_END, w: 0.06, label: 'parked' },
 ];
 // per segment: cumulative driving-time table so scroll -> time -> odometer
@@ -124,7 +124,7 @@ export function heroStateAt(progress: number): HeroState {
   const close = ease((o - (O_REAR_PAST_GATE + 3)) / 10);
   return {
     pose, speed: v, brake: braking,
-    reverseLights: label === 'stop - select reverse' ? (progress - segStart[seg]) / SEGS[seg].w > 0.4 : label === 'reversing into bay 7',
+    reverseLights: label === 'stop - select reverse' ? (progress - segStart[seg]) / SEGS[seg].w > 0.4 : label === 'reversing into the hero bay',
     indicatorLeft,
     barrier: Math.max(0, open - close),
     segment: label,

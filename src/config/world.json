@@ -7,8 +7,8 @@
       1.7,
       10
     ],
-    "lookAngleFromRoadDeg": 33,
-    "verticalFovDeg": 45,
+    "lookAngleFromRoadDeg": 27,
+    "verticalFovDeg": 35,
     "aspect": 1.7778
   },
   "sun": {
@@ -27,7 +27,7 @@
   },
   "compound": {
     "_note": "Fully cleared commercial plot. No trees inside the fence.",
-    "fenceFrontZ": -18,
+    "fenceFrontZ": -17,
     "fenceBackZ": -170,
     "fenceLeftX": -215,
     "fenceRightX": 25,
@@ -36,15 +36,15 @@
   },
   "gate": {
     "_note": "Single lane, exactly ONE boom barrier.",
-    "centreX": -25,
-    "z": -18,
-    "clearWidth": 7.5,
+    "centreX": -38,
+    "z": -17,
+    "clearWidth": 9.5,
     "barrierArmLength": 8.5,
     "barrierPivotSide": "right",
     "barrierArmHeight": 1,
     "securityCabin": {
-      "centreX": -11,
-      "z": -24,
+      "centreX": -19,
+      "z": -21,
       "size": [
         3,
         2.8,
@@ -56,19 +56,19 @@
     "_note": "Very long and wide, NOT tall.",
     "leftX": -205,
     "rightX": 15,
-    "frontZ": -72,
+    "frontZ": -56,
     "depth": 80,
     "eaveHeight": 11,
     "ridgeHeight": 13
   },
   "docks": {
-    "_note": "One dock door per bay on the road-facing facade. Bay 7 is RESERVED (empty) for the hero truck.",
+    "_note": "One dock door per bay on the road-facing facade. Bay 1 (next to the gate, nearest the camera) is RESERVED (empty) for the hero truck.",
     "count": 13,
-    "firstBayX": -35,
+    "firstBayX": -50,
     "spacing": -4.5,
     "doorWidth": 3,
     "doorHeight": 3.2,
-    "reservedBay": 7
+    "reservedBay": 1
   },
   "truck": {
     "_note": "Tractor (cab-over) + 40 ft container trailer. Same model for all fleet trucks and the hero truck.",
@@ -84,12 +84,12 @@
   "fleet": {
     "_note": "Parked trucks. Fixed forever. Cab faces the road (+Z), container rear against its dock door.",
     "bays": [
-      1,
       2,
       3,
       4,
       5,
       6,
+      7,
       8,
       9,
       10,
@@ -105,8 +105,8 @@
     "turnIntoGateRadius": 13,
     "turnRamp": 5,
     "yardTurnRadius": 13,
-    "insideLaneZ": -44,
-    "dockStraight": 6,
+    "insideLaneZ": -33,
+    "dockStraight": 7.5,
     "reverseRamp": 8,
     "reverseLeadIn": 3
   }

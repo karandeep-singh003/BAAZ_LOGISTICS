@@ -23,7 +23,7 @@ export const CONTENT = {
     { from: 0.12, to: 0.27, kicker: 'On the highway', title: 'Every load, every mile.', body: '' },
     { from: 0.39, to: 0.5, kicker: 'Arriving', title: 'BAAZ LOGISTICS', body: '' },
     { from: 0.52, to: 0.62, kicker: 'Secure entry', title: 'One gate. Every truck accounted for.', body: '' },
-    { from: 0.76, to: 0.93, kicker: 'Docking', title: 'Backed in. Bay 7. Right on time.', body: '' },
+    { from: 0.76, to: 0.93, kicker: 'Docking', title: 'Backed in. Bay 01. Right on time.', body: '' },
     { from: 0.95, to: 1.01, kicker: 'Home base', title: 'The BAAZ fleet.', body: 'Scroll on to get in touch.' },
   ],
   about: {

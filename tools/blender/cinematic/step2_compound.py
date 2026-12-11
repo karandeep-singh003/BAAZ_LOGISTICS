@@ -4,8 +4,8 @@
 # any detailed modelling:
 #   concrete yard (no plants inside the fence), paved driveway road -> gate, short mown grass strip between
 #   road and fence, fence + posts, single-lane gate with ONE boom barrier, security cabin, yard lights,
-#   warehouse (220 m x 80 m, 11/13 m high) with 13 dock doors, 12 parked trucks (bay 7 empty),
-#   and the hero truck as an ORANGE ghost at 3 moments (on the road / turning in at the gate / parked in bay 7).
+#   warehouse (220 m x 80 m, 11/13 m high) with 13 dock doors, 12 parked trucks (the hero bay - bay 1, next to the gate - stays empty),
+#   and the hero truck as an ORANGE ghost at 3 moments (on the road / turning in at the gate / parked in its bay).
 # All positions come from src/config/world.json and cinematic/data/hero_poses.json
 # (node --experimental-strip-types scripts/export-poses.ts).
 #
@@ -83,13 +83,14 @@ plane('YardConcrete', FL, FR, FB, FF, 0.02, M_YARD)
 GL, GR = G['centreX'] - G['clearWidth'] / 2, G['centreX'] + G['clearWidth'] / 2
 ROAD_EDGE = -SH                                               # far edge of the paved shoulder
 # flared driveway: wide at the road (the trailer swings wide when turning in), gate width at the fence
-DRIVE = [(-50, ROAD_EDGE), (-12, ROAD_EDGE), (-17, -10.5), (GR + 0.8, FF), (GL - 0.8, FF), (-34, -11.5)]
+GX = G['centreX']; MIDZ = (ROAD_EDGE + FF) / 2
+DRIVE = [(GX - 25, ROAD_EDGE), (GX + 13, ROAD_EDGE), (GX + 8, MIDZ), (GR + 0.8, FF), (GL - 0.8, FF), (GX - 9, MIDZ - 1)]
 bm = bmesh.new(); add_poly(bm, DRIVE, 0.035); mesh_obj('Driveway', bm, M_DRIVE, C_CMP)
 # mown lawn strip between the road verge and the fence (both sides of the driveway) + 6 m around the fence
 LAWN_Z0 = ROAD_EDGE - 0.9
 lawn_parts = [
-    [(FL - 6, LAWN_Z0), (-50, LAWN_Z0), (-34, -11.5), (GL - 0.8, FF), (FL - 6, FF)],
-    [(-12, LAWN_Z0), (FR + 6, LAWN_Z0), (FR + 6, FF), (GR + 0.8, FF), (-17, -10.5)],
+    [(FL - 6, LAWN_Z0), (GX - 25, LAWN_Z0), (GX - 9, MIDZ - 1), (GL - 0.8, FF), (FL - 6, FF)],
+    [(GX + 13, LAWN_Z0), (FR + 6, LAWN_Z0), (FR + 6, FF), (GR + 0.8, FF), (GX + 8, MIDZ)],
 ]
 bm = bmesh.new()
 for part in lawn_parts: add_poly(bm, part, 0.01)
@@ -126,7 +127,7 @@ bm = bmesh.new(); add_box(bm, pivot_x - G['barrierArmLength'] / 2, pivot_z, 0, G
 mesh_obj('BoomBarrier', bm, M_ARM, C_CMP)
 # yard light poles just inside the front fence
 bm = bmesh.new(); bm_l = bmesh.new()
-for x in (-200, -160, -120, -84, -45, 5):
+for x in (-200, -165, -130, -95, -12, 12):          # clear of the hero's swept path
     add_cyl(bm, x, FF - 3, 0.09, 0, 10, 10)
     add_box(bm, x, FF - 4, math.pi / 2, 1.0, 0.06, 9.9, 10.0)
     add_box(bm_l, x, FF - 4.9, 0, 0.25, 0.35, 9.78, 9.9)
@@ -188,9 +189,9 @@ def first(pred): return next(p for p in fwd if pred(p))
 GHOSTS = {
     'Hero_road': first(lambda p: p['x'] >= -140),                         # driving towards the camera
     'Hero_gate': first(lambda p: p['heading'] <= math.radians(-79)),      # turning in at the gate (brand side)
-    'Hero_bay7': POSES['bayParkedPose'][str(POSES['heroBay'])],           # parked in the reserved bay
+    'Hero_parked': POSES['bayParkedPose'][str(POSES['heroBay'])],           # parked in the reserved bay
 }
-SHOW = os.environ.get('BAAZ_GHOSTS', 'road,gate,bay7').split(',')     # which hero moments to show
+SHOW = os.environ.get('BAAZ_GHOSTS', 'road,gate,parked').split(',')     # which hero moments to show
 for name, p in GHOSTS.items():
     if name.split('_')[1] in SHOW: TRUCK_OBJS[name] = truck(name, p, M_HERO)
 log2('trucks ready:', len(POSES['fleetBays']), 'parked + hero ghosts', [k for k in TRUCK_OBJS if k.startswith('Hero')])
@@ -207,7 +208,7 @@ def screen_box(objs):
     pts = [world_to_camera_view(sc, sc.camera, o.matrix_world @ Vector(c)) for o in objs for c in o.bound_box]
     xs = [p.x for p in pts]; ys = [p.y for p in pts]; d = min(p.z for p in pts)
     return round((max(xs) - min(xs)) * 1920), round((max(ys) - min(ys)) * 1080), round(d, 1)
-for key in [k for k in ('Hero_road', 'Hero_gate', 'Hero_bay7', 'T01', 'T13') if k in TRUCK_OBJS]:
+for key in [k for k in ('Hero_road', 'Hero_gate', 'Hero_parked', 'T02', 'T13') if k in TRUCK_OBJS]:
     w_, h_, d_ = screen_box(TRUCK_OBJS[key]); log2(f'on screen {key:9s}: {w_:4d} x {h_:3d} px, {d_} m away')
 w_, h_, d_ = screen_box([bpy.data.objects['Warehouse']]); log2(f'on screen warehouse: {w_} x {h_} px, nearest {d_} m')
 
