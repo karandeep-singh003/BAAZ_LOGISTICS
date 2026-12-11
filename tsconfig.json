@@ -14,5 +14,6 @@
     "noUnusedLocals": false,
     "types": ["vite/client"]
   },
-  "include": ["src", "scripts"]
+  "include": ["src", "scripts"],
+  "exclude": ["scripts/export-poses.ts", "scripts/export-frames.ts"]
 }

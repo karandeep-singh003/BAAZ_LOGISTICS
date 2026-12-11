@@ -16,6 +16,8 @@ a { color: inherit; }
 
 /* the 3D world sits behind everything, fixed */
 .scene { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 0; }
+.seq { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; background: #1a2230; --focus-x: 0.5; }
+@media (max-aspect-ratio: 1/1) { .seq { --focus-x: 0.42; } }
 .poster { position: fixed; inset: 0; background: #1a2230 center / cover no-repeat; z-index: 0; }
 
 /* navigation */

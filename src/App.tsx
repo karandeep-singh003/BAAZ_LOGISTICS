@@ -1,26 +1,14 @@
-import { Component, lazy, memo, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useProgress } from '@react-three/drei';
 import { CONTENT, BRAND } from './config/content.ts';
-import { settings, setQuality, story, debug } from './state.ts';
+import { settings, story, debug } from './state.ts';
 import { asset } from './config/world.ts';
+import { FrameSequence } from './FrameSequence.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
-const LazyExperience = lazy(() => import('./scene/Experience.tsx').then((m) => ({ default: m.Experience })));
-// memo: scroll updates must never re-render the 3D tree (the scene reads story.progress every frame itself)
-const Experience = memo(LazyExperience);
-
-function webglOK() {
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
-}
-
-class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(e: unknown) { console.error('[BAAZ] 3D scene failed:', e); this.props.onError(); }
-  render() { return this.state.failed ? null : this.props.children; }
-}
+// memo: scroll updates must never re-render the canvas component (it reads story.progress itself)
+const Frames = memo(FrameSequence);
 
 /** Subscribes to scroll progress without re-rendering the rest of the app. */
 function useStoryProgress() {
@@ -35,11 +23,13 @@ function useStoryProgress() {
 
 export function App() {
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(!webglOK());
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(0);
   const [motion, setMotion] = useState(!settings.reducedMotion);
   const track = useRef<HTMLElement>(null);
   const onReady = useCallback(() => { story.ready = true; setReady(true); }, []);
   const onError = useCallback(() => setFailed(true), []);
+  const onProgress = useCallback((p: number) => setLoaded(p), []);
 
   // scroll -> story progress (GSAP ScrollTrigger, scrubbed so it eases smoothly in both directions)
   useEffect(() => {
@@ -63,15 +53,9 @@ export function App() {
 
   return (
     <div className={debug.includes('clean') ? 'clean' : undefined}>
-      {!failed && (
-        <SceneBoundary onError={onError}>
-          <Suspense fallback={null}>
-            <Experience onReady={onReady} />
-          </Suspense>
-        </SceneBoundary>
-      )}
+      {!failed && <Frames onProgress={onProgress} onReady={onReady} onError={onError} />}
       {failed && <div className="poster" style={{ backgroundImage: `url(${asset('poster.jpg')})` }} role="img" aria-label="BAAZ LOGISTICS warehouse with its truck fleet at sunset" />}
-      {!ready && !failed && <Loader />}
+      {!ready && !failed && <Loader progress={loaded} />}
 
       <header className="nav">
         <a className="logo" href="#top" aria-label={`${BRAND.name} ${BRAND.sub} home`}>
@@ -106,11 +90,6 @@ export function App() {
         <footer className="footer">
           <span>{CONTENT.footer}</span>
           <span className="footer-tools">
-            {!failed && (
-              <button type="button" onClick={() => setQuality(settings.quality === 'ultra' ? 'high' : settings.quality === 'high' ? 'low' : 'ultra')}>
-                Graphics: {settings.quality === 'ultra' ? 'Ultra' : settings.quality === 'high' ? 'High' : 'Light'}
-              </button>
-            )}
             <button type="button" onClick={() => setMotion((m) => !m)}>{motion ? 'Reduce motion' : 'Play animation'}</button>
           </span>
         </footer>
@@ -148,13 +127,13 @@ function ProgressBar() {
   );
 }
 
-function Loader() {
-  const { progress } = useProgress();
+function Loader({ progress: p }: { progress: number }) {
+  const progress = p * 100;
   return (
     <div className="loader" role="status" aria-live="polite">
       <div className="loader-logo"><span>{BRAND.name}</span><small>{BRAND.sub}</small></div>
       <div className="loader-bar"><div style={{ transform: `scaleX(${progress / 100})` }} /></div>
-      <p>Loading the world… {Math.round(progress)}%</p>
+      <p>Loading… {Math.round(progress)}%</p>
     </div>
   );
 }
