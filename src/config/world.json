@@ -62,13 +62,13 @@
     "ridgeHeight": 13
   },
   "docks": {
-    "_note": "One dock door per bay on the road-facing facade. Bay 1 (next to the gate, nearest the camera) is RESERVED (empty) for the hero truck.",
+    "_note": "One dock door per bay on the road-facing facade. Bay 3 (two bays left of the gate-side bay 1, clear of the gate pillar + security cabin in the closing shot) is RESERVED (empty) for the hero truck.",
     "count": 13,
     "firstBayX": -50,
     "spacing": -4.5,
     "doorWidth": 3,
     "doorHeight": 3.2,
-    "reservedBay": 1
+    "reservedBay": 3
   },
   "truck": {
     "_note": "Tractor (cab-over) + 40 ft container trailer. Same model for all fleet trucks and the hero truck.",
@@ -84,8 +84,8 @@
   "fleet": {
     "_note": "Parked trucks. Fixed forever. Cab faces the road (+Z), container rear against its dock door.",
     "bays": [
+      1,
       2,
-      3,
       4,
       5,
       6,
