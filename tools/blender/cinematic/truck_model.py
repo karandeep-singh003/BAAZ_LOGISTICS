@@ -551,4 +551,4 @@ def place_truck(parts, pose, ground=0.0):
     parts['trailer'].location = B(pose['tx'], ground, pose['tz']); parts['trailer'].rotation_euler = (0, 0, -pose['tHeading'])
     st = pose.get('steer', 0.0)
     for k in ('FL', 'FR'):
-        if k in parts['wheels']: parts['wheels'][k].rotation_euler = (0, 0, st)
+        if k in parts['wheels']: parts['wheels'][k].rotation_euler = (0, 0, -st)   # sim steer + = towards +z = Blender -yaw

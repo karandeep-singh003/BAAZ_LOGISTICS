@@ -486,6 +486,22 @@ if os.environ.get('BAAZ_TRUCKS') == 'clay':
     for n in POSES['fleetBays']: truck(f'Truck_bay{n:02d}', POSES['bayParkedPose'][str(n)], M_TRUCK)
     truck('Hero_parked', POSES['bayParkedPose'][str(POSES['heroBay'])], M_HERO)
     log2('clay trucks on')
+if os.environ.get('BAAZ_TRUCKS') == 'real':
+    # Step 3 truck model: 12 fleet trucks parked at their docks + the hero at one moment of its drive
+    exec(open(os.path.join(HERE, 'truck_model.py'), encoding='utf-8').read())
+    def real_truck(name, pose):
+        parts = build_truck(name, C_TRK); place_truck(parts, pose); return parts
+    for n in POSES['fleetBays']: real_truck(f'Fleet{n:02d}', POSES['bayParkedPose'][str(n)])
+    _fwd = [q for q in POSES['hero']['poses'] if not q['reverse']]
+    _hero_at = {
+        'road': lambda: next(q for q in _fwd if q['x'] >= -140),
+        'gate': lambda: next(q for q in _fwd if q['heading'] <= math.radians(-79)),
+        'parked': lambda: POSES['bayParkedPose'][str(POSES['heroBay'])],
+    }
+    HERO_AT = os.environ.get('BAAZ_HERO', 'gate')
+    if HERO_AT in _hero_at: real_truck('Hero', _hero_at[HERO_AT]())
+    for m_ in set(TRUCK_MATS.values()): add_haze(m_)
+    log2('real trucks on: fleet', len(POSES['fleetBays']), '+ hero at', HERO_AT)
 
 for m in NEW_MATS: add_haze(m)
 
@@ -498,6 +514,6 @@ if os.environ.get('BAAZ_CAM') == 'inspect':
     sc.camera = co_i
 
 stamp = time.strftime('%H%M')
-tag = 'inspect' if os.environ.get('BAAZ_CAM') == 'inspect' else ('trucks' if os.environ.get('BAAZ_TRUCKS') == 'clay' else 'empty')
+tag = 'inspect' if os.environ.get('BAAZ_CAM') == 'inspect' else ({'clay': 'trucks', 'real': 'real-' + os.environ.get('BAAZ_HERO', 'gate')}.get(os.environ.get('BAAZ_TRUCKS'), 'empty'))
 sc.render.filepath = os.path.join(OUT2, f'step2_detail_{tag}_{MODE}_{stamp}.png')
 render_shot(None)
