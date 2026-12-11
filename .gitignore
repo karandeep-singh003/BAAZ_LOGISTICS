@@ -2,3 +2,5 @@ node_modules
 dist
 *.blend1
 tools/.cache
+cinematic/**/*.blend
+cinematic/**/*.blend1

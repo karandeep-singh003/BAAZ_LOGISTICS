@@ -12,8 +12,8 @@
     "aspect": 1.7778
   },
   "sun": {
-    "_note": "Golden hour, low sun front-left of the viewer (70 deg left of the view): warm light on the facade and truck fronts, glow over the forest.",
-    "azimuthFromRoadDeg": -37,
+    "_note": "Golden hour: low sun just left of the frame, towards the far end of the road (backlit, warm glow + glints on the wet road).",
+    "azimuthFromRoadDeg": -12,
     "elevationDeg": 7
   },
   "road": {
