@@ -535,6 +535,15 @@ if os.environ.get('BAAZ_GUI'):
     # Blender app mode: look through the fixed camera, then start the render in the Render window so
     # progress is visible live (the image is saved automatically when finished; the app stays open).
     # (no .blend save here - saving the 400 MB scene from the app crashed it once)
+    # Keep the GPU free for Cycles: drawing 23k trees + grass in the 3D viewport while Cycles renders on the
+    # same Apple GPU reset the GPU on the Mac ("victim of GPU error/recovery"). Hide the heavy layers in the
+    # VIEWPORT only (eye icon / modifier viewport toggle - the render still contains everything) and lock the UI.
+    sc.render.use_lock_interface = True
+    for lc in bpy.context.view_layer.layer_collection.children:
+        if lc.name == 'Instances': lc.hide_viewport = True
+    for o in C_ENV.objects:
+        for md in o.modifiers:
+            if md.type == 'NODES': md.show_viewport = False
     def _setup_and_render():
         for win in bpy.context.window_manager.windows:
             for area in win.screen.areas:
