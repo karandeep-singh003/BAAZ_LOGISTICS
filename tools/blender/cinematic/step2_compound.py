@@ -193,7 +193,7 @@ GHOSTS = {
 SHOW = os.environ.get('BAAZ_GHOSTS', 'road,gate,bay7').split(',')     # which hero moments to show
 for name, p in GHOSTS.items():
     if name.split('_')[1] in SHOW: TRUCK_OBJS[name] = truck(name, p, M_HERO)
-log2('trucks ready:', len(POSES['fleetBays']), 'parked +', len(GHOSTS), 'hero ghosts')
+log2('trucks ready:', len(POSES['fleetBays']), 'parked + hero ghosts', [k for k in TRUCK_OBJS if k.startswith('Hero')])
 
 for m in NEW_MATS:
     if m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value < 1:
