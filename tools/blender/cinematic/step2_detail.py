@@ -516,4 +516,5 @@ if os.environ.get('BAAZ_CAM') == 'inspect':
 stamp = time.strftime('%H%M')
 tag = 'inspect' if os.environ.get('BAAZ_CAM') == 'inspect' else ({'clay': 'trucks', 'real': 'real-' + os.environ.get('BAAZ_HERO', 'gate')}.get(os.environ.get('BAAZ_TRUCKS'), 'empty'))
 sc.render.filepath = os.path.join(OUT2, f'step2_detail_{tag}_{MODE}_{stamp}.png')
-render_shot(None)
+if not os.environ.get('BAAZ_STEP2_LIB'):     # step4 execs this file as a library and renders itself
+    render_shot(None)

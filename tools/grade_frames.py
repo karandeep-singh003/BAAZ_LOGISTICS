@@ -67,6 +67,12 @@ def grade(path, look, seed=0):
 
 if __name__ == '__main__':
     look = sys.argv[1]
+    if len(sys.argv) == 3 and os.path.isdir(sys.argv[2]):      # a frames folder -> <folder>_<look>/ (same names)
+        src = sys.argv[2].rstrip('/'); dst = f'{src}_{look}'; os.makedirs(dst, exist_ok=True)
+        names = sorted(f for f in os.listdir(src) if f.endswith('.png') and os.path.getsize(os.path.join(src, f)) > 1024)
+        for i, f in enumerate(names):
+            if not os.path.exists(os.path.join(dst, f)): grade(os.path.join(src, f), look, seed=i).save(os.path.join(dst, f))
+        print('graded', len(names), 'frames ->', dst); sys.exit(0)
     for i, pth in enumerate(sys.argv[2:]):
         out = pth.replace('.png', f'_{look}.png')
         grade(pth, look, seed=i).save(out); print('graded', look, '->', out)

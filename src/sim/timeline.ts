@@ -30,7 +30,7 @@ const O_BRAKE1 = O_TURN1 - 95;                       // start braking for the tu
 
 // planned speed (m/s) as a function of odometer
 const CRUISE = 19, TURN = 4.8, GATE = 3.0, YARD = 3.6, REV = 1.25, VMIN = 0.25;
-function speedAt(o: number): number {
+export function speedAt(o: number): number {
   if (o < O_BRAKE1) return CRUISE;
   if (o < O_TURN1) return lerp(CRUISE, TURN, ease((o - O_BRAKE1) / (O_TURN1 - O_BRAKE1)));
   if (o < O_FRONT_AT_GATE - 6) return lerp(TURN, GATE, (o - O_TURN1) / Math.max(1, O_FRONT_AT_GATE - 6 - O_TURN1));
@@ -83,7 +83,7 @@ export function odometerAt(progress: number): { o: number; seg: number } {
   return { o: tab.os[lo] + (tab.os[hi] - tab.os[lo]) * f, seg: k };
 }
 
-function poseAt(o: number): Pose {
+export function poseAt(o: number): Pose {
   let lo = 0, hi = poses.length - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (odo[m] <= o) lo = m; else hi = m; }
   const a = poses[lo], b = poses[hi];
