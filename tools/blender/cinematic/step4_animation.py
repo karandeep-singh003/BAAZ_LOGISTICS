@@ -114,6 +114,55 @@ if os.environ.get('BAAZ_DEBUG_EMIT'):
     sys.exit(0)
 log4('hero keyed:', len(FRAMES), 'frames, motion blur' if BLUR else 'no motion blur')
 
+# ------------------------------------------------------------------ camera: fixed position, the eye follows the truck
+# Opening (until the truck brakes): a longer lens (BAAZ_LENS, 65 mm) showing the LEFT part of the old 38 mm view
+# (cut only from the right: the tree, the sun glow and the long road stay). Then, with the scroll, the camera stays
+# where it is and only turns (pan + a little tilt) to watch the truck - like a person at the roadside following
+# it with their eyes - through the gate, the yard and the reverse into the bay. Smoothed like a camera operator.
+CAM = sc.camera
+LENS = float(os.environ.get('BAAZ_LENS', '65'))
+if LENS > 0:
+    _eye = CAM.matrix_world.translation.copy()
+    _f0 = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1))
+    yaw0, pitch0 = math.atan2(_f0.y, _f0.x), math.asin(max(-1, min(1, _f0.z)))
+    _asp = sc.render.resolution_x / sc.render.resolution_y if False else 16 / 9
+    _a = 12.0 / CAM.data.lens * _asp; _b = 12.0 / LENS * _asp          # half-width (tan) of old / new view
+    yaw_open = yaw0 + math.atan(_a - _b)                                  # turn left so the new view starts at the old left edge
+    CAM.data.lens = LENS
+    def _target(p):                                                        # middle of the whole rig, container height
+        a_, b_ = B(p['x'], 2.2, p['z']), B(p['tx'], 2.2, p['tz'])
+        return (a_ + b_) / 2
+    raw = []
+    for fr in FRAMES:
+        d = _target(fr['pose']) - _eye
+        raw.append((math.atan2(d.y, d.x), math.atan2(d.z, math.hypot(d.x, d.y))))
+    # unwrap yaw, zero-phase gaussian smoothing (operator lag without overshoot)
+    ys = [raw[0][0]]
+    for y_, _p in raw[1:]: ys.append(ys[-1] + math.atan2(math.sin(y_ - ys[-1]), math.cos(y_ - ys[-1])))
+    ps = [p_ for _, p_ in raw]
+    def smooth(v, sig=float(os.environ.get('BAAZ_CAM_SMOOTH', '7'))):
+        R = int(3 * sig); out = []
+        for i in range(len(v)):
+            ws = [(math.exp(-0.5 * (k / sig) ** 2), v[min(len(v) - 1, max(0, i + k))]) for k in range(-R, R + 1)]
+            out.append(sum(w * x for w, x in ws) / sum(w for w, _ in ws))
+        return out
+    ys, ps = smooth(ys), smooth(ps)
+    F0, F1 = (int(v) for v in os.environ.get('BAAZ_FOLLOW', '138-178').split('-'))   # the eye starts following
+    TILT = 0.6                                                                       # follow the height only partly
+    CAM_YAW, CAM_PITCH = [], []
+    for i, fr in enumerate(FRAMES):
+        w = min(1.0, max(0.0, (fr['frame'] - F0) / (F1 - F0))); w = w * w * (3 - 2 * w)
+        yw = yaw_open + w * (ys[i] - yaw_open)
+        pt = pitch0 + w * TILT * (ps[i] - pitch0)
+        CAM_YAW.append(yw); CAM_PITCH.append(pt)
+        dv = Vector((math.cos(pt) * math.cos(yw), math.cos(pt) * math.sin(yw), math.sin(pt)))
+        CAM.rotation_mode = 'XYZ'; CAM.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler()
+        CAM.keyframe_insert('rotation_euler', frame=fr['frame'])
+    CAM.data.keyframe_insert('lens', frame=1)
+    for fc in _fcurves(CAM):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    log4(f'camera: {LENS:.0f} mm, opening turned {math.degrees(yaw_open - yaw0):.1f} deg left, follows the truck from frame {F0} (full at {F1})')
+
 # ------------------------------------------------------------------ render settings
 sc.frame_start, sc.frame_end = 1, len(FRAMES)
 if len(_ARGV) > 1 and '-' in _ARGV[1]:
@@ -122,7 +171,7 @@ sc.frame_set(sc.frame_start)
 if STEP4_MODE == 'final':
     sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 else:
-    sc.render.resolution_x, sc.render.resolution_y = 640, 360
+    sc.render.resolution_x, sc.render.resolution_y = (int(v) for v in os.environ.get('BAAZ_TEST_RES', '640x360').split('x'))
     sc.cycles.samples = int(os.environ.get('BAAZ_TEST_SAMPLES', '16'))
 sc.cycles.use_denoising = True
 sc.render.use_motion_blur = BLUR
@@ -136,6 +185,11 @@ sc.render.filepath = os.path.join(OUT4, '')
 sc.render.image_settings.file_format = 'PNG'
 log4('frames', sc.frame_start, '-', sc.frame_end, '->', OUT4, f'{sc.render.resolution_x}x{sc.render.resolution_y}', sc.cycles.samples, 'spp')
 
+if os.environ.get('BAAZ_PICK'):            # e.g. 100,150,185 -> stills (headless preview of single moments)
+    for f in (int(v) for v in os.environ['BAAZ_PICK'].split(',')):
+        sc.frame_set(f); sc.render.filepath = os.path.join(OUT4, f'pick_{f:04d}.png')
+        bpy.ops.render.render(write_still=True); log4('saved', sc.render.filepath)
+    sys.exit(0)
 if os.environ.get('BAAZ_GUI'):
     sc.render.use_lock_interface = True
     for lc in bpy.context.view_layer.layer_collection.children:
