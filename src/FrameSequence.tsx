@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 import { story } from './state.ts';
 import { asset } from './config/world.ts';
 
-type Manifest = { count: number; sizes: Record<string, [number, number]>; ext: string; label?: string };
+type Manifest = { count: number; sizes: Record<string, [number, number]>; ext: string; label?: string; focusX?: number[] };
 
 export function FrameSequence({ onProgress, onReady, onError }: {
   onProgress: (p: number) => void; onReady: () => void; onError: () => void;
@@ -17,6 +17,7 @@ export function FrameSequence({ onProgress, onReady, onError }: {
     let alive = true;
     const imgs: (HTMLImageElement | null)[] = [];
     let N = 0, shown = -1, raf = 0;
+    let focus: number[] = [];
     const cv = canvas.current!;
     const ctx = cv.getContext('2d', { alpha: false })!;
 
@@ -40,11 +41,13 @@ export function FrameSequence({ onProgress, onReady, onError }: {
       const k = nearest(Math.min(N - 1, Math.max(0, want)));
       if (k < 0 || k === shown) return;
       const im = imgs[k]!;
-      // object-fit: cover (wide screens crop top/bottom, tall screens crop the sides around --focus-x)
+      // object-fit: cover. Wide screens crop top/bottom; tall screens (phones) crop the sides, centred on the
+      // truck (manifest focusX, measured per frame) so it never leaves the picture
       const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
       const w = im.naturalWidth * s, h = im.naturalHeight * s;
-      const fx = parseFloat(getComputedStyle(cv).getPropertyValue('--focus-x')) || 0.5;
-      ctx.drawImage(im, (cv.width - w) * fx, (cv.height - h) / 2, w, h);
+      const u = focus[k] ?? 0.5;
+      const x = Math.min(0, Math.max(cv.width - w, cv.width / 2 - u * w));
+      ctx.drawImage(im, x, (cv.height - h) / 2, w, h);
       shown = k;
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(draw); };
@@ -54,7 +57,7 @@ export function FrameSequence({ onProgress, onReady, onError }: {
     (async () => {
       try {
         const m: Manifest = await (await fetch(asset('frames/manifest.json'))).json();
-        N = m.count; imgs.length = N; imgs.fill(null);
+        N = m.count; imgs.length = N; imgs.fill(null); focus = m.focusX ?? [];
         // big frames only where they are worth the download
         const wantBig = Math.max(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1) > 1300;
         const size = (wantBig && m.sizes.lg) ? 'lg' : (m.sizes.sm ? 'sm' : Object.keys(m.sizes)[0]);
