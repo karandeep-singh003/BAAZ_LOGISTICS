@@ -488,7 +488,23 @@ co.rotation_euler = (rad(90), 0, math.atan2(-Fx, -Fz))
 
 # ------------------------------------------------------------------ RENDER
 sc.render.engine = 'CYCLES'
-sc.cycles.device = 'CPU'
+def use_gpu():
+    """Mac: render on the Apple GPU (Metal). Falls back to CPU if no GPU is found. BAAZ_DEVICE=CPU forces CPU."""
+    if os.environ.get('BAAZ_DEVICE', '').upper() == 'CPU': return 'CPU'
+    cp = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('METAL', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+        try:
+            cp.compute_device_type = kind
+        except TypeError:
+            continue
+        cp.get_devices()
+        gpus = [d for d in cp.devices if d.type == kind]
+        if gpus:
+            for d in cp.devices: d.use = (d.type == kind)
+            return 'GPU'
+    return 'CPU'
+sc.cycles.device = use_gpu()
+log('render device', sc.cycles.device)
 sc.cycles.use_denoising = True
 sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.use_adaptive_sampling = True
