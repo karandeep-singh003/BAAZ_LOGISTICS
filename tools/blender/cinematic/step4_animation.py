@@ -57,7 +57,9 @@ for s in (1, -1):
 _arm = bpy.data.objects['BoomArm']
 _piv = bpy.data.objects.new('BoomPivot', None); _arm.users_collection[0].objects.link(_piv)
 _piv.location = B(pivot_x, 1.04, pivot_z)
-_arm.parent = _piv; _arm.matrix_parent_inverse = _piv.matrix_world.inverted()
+# (the arm mesh is modelled in world coordinates at the origin, so the inverse is just "minus the pivot";
+#  _piv.matrix_world is NOT valid yet here - using it left the inverse at identity and threw the arm out of the scene)
+_arm.parent = _piv; _arm.matrix_parent_inverse = Matrix.Translation(-_piv.location)
 
 # ------------------------------------------------------------------ keyframes
 def unwrap(prev, a):
