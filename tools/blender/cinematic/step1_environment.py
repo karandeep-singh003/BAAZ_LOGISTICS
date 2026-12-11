@@ -473,6 +473,15 @@ def add_haze(m):
     L.new(f.outputs[0], k.inputs[0]); L.new(lp.outputs['Is Camera Ray'], k.inputs[1])
     L.new(k.outputs[0], mix.inputs['Fac']); L.new(src, mix.inputs[1]); L.new(em.outputs['Emission'], mix.inputs[2])
     L.new(mix.outputs['Shader'], out.inputs['Surface'])
+    # the haze emission is camera-ray only, it never lights anything: keep it out of light sampling, otherwise every
+    # triangle in the scene becomes an emitter (10M-emitter light tree, ~10 s rebuild per animation frame)
+    real_emit = any(n.bl_idname == 'ShaderNodeEmission' and n.name != em.name for n in N) or any(
+        n.bl_idname == 'ShaderNodeBsdfPrincipled'
+        and (n.inputs['Emission Strength'].is_linked or n.inputs['Emission Strength'].default_value > 0)
+        and (n.inputs['Emission Color'].is_linked or max(n.inputs['Emission Color'].default_value[:3]) > 0)
+        for n in N)
+    try: m.cycles.emission_sampling = 'AUTO' if real_emit else 'NONE'
+    except Exception: pass
 for m in list(bpy.data.materials):
     add_haze(m)
 log('aerial perspective on', len(bpy.data.materials), 'materials')

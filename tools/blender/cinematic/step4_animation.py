@@ -41,6 +41,7 @@ for root in (hero['tractor'], hero['trailer']):
             o.data = o.data.copy(); o.data.materials[0] = src_to_hero[o.data.materials[0]]
 # wheel meshes are shared with the fleet but carry no lamps; hero lamps only live on tractor/trailer bodies
 # (copies already carry the haze nodes of their source materials)
+for m_ in hero_lamps.values(): m_.cycles.emission_sampling = 'AUTO'   # these really light up
 def lamp(k): return hero_lamps[k].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 
 # headlight beams: two warm spots in the cab-corner lamps (they light the wet road a little at golden hour)
@@ -86,6 +87,7 @@ for fr in FRAMES:
     blink = fr['indicatorLeft'] and (f % BLINK) < BLINK // 2
     vals = {'head': 9.0, 'tail': 2.5, 'brake': 30.0 if fr['brake'] else 0.0, 'reverse': 20.0 if fr['reverse'] else 0.0,
             'indL': 40.0 if blink else 0.0, 'indR': 0.0}
+    if os.environ.get('BAAZ_NO_LAMPKEYS'): continue
     for k, v in vals.items():
         lamp(k).default_value = v; lamp(k).keyframe_insert('default_value', frame=f)
 
@@ -103,6 +105,13 @@ for idb in [hero['tractor'], hero['trailer'], _piv, *hero['wheels'].values()] + 
     for fc in _fcurves(idb):
         for kp in fc.keyframe_points:
             kp.interpolation = 'LINEAR' if (BLUR and idb not in [m_.node_tree for m_ in hero_lamps.values()]) else 'CONSTANT'
+if os.environ.get('BAAZ_DEBUG_EMIT'):
+    exec(open(os.environ['BAAZ_DEBUG_EMIT']).read()) if os.path.isfile(os.environ['BAAZ_DEBUG_EMIT']) else None
+    from collections import Counter
+    print('EMIT', Counter(getattr(m_.cycles, 'emission_sampling', '?') for m_ in bpy.data.materials))
+    for m_ in bpy.data.materials:
+        if getattr(m_.cycles, 'emission_sampling', '') != 'NONE': print('EMIT', m_.name, m_.cycles.emission_sampling, m_.users)
+    sys.exit(0)
 log4('hero keyed:', len(FRAMES), 'frames, motion blur' if BLUR else 'no motion blur')
 
 # ------------------------------------------------------------------ render settings
@@ -122,7 +131,7 @@ if BLUR:
     try: sc.cycles.motion_blur_position = 'CENTER'
     except Exception: pass
 sc.render.use_overwrite = False; sc.render.use_placeholder = True
-OUT4 = os.path.join(ROOT, 'cinematic', 'step4', STEP4_MODE); os.makedirs(OUT4, exist_ok=True)
+OUT4 = os.environ.get('BAAZ_OUT4') or os.path.join(ROOT, 'cinematic', 'step4', STEP4_MODE); os.makedirs(OUT4, exist_ok=True)
 sc.render.filepath = os.path.join(OUT4, '')
 sc.render.image_settings.file_format = 'PNG'
 log4('frames', sc.frame_start, '-', sc.frame_end, '->', OUT4, f'{sc.render.resolution_x}x{sc.render.resolution_y}', sc.cycles.samples, 'spp')
