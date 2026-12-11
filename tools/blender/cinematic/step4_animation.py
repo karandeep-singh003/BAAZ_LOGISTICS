@@ -167,7 +167,7 @@ if LENS > 0:
 sc.frame_start, sc.frame_end = 1, len(FRAMES)
 if len(_ARGV) > 1 and '-' in _ARGV[1]:
     a_, b_ = _ARGV[1].split('-'); sc.frame_start, sc.frame_end = int(a_), int(b_)
-sc.frame_set(sc.frame_start)
+sc.frame_set(sc.frame_start); sc.frame_step = int(os.environ.get('BAAZ_STEP', '1'))   # test: every 2nd frame is enough
 if STEP4_MODE == 'final':
     sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 else:
