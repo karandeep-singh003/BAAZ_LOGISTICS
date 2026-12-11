@@ -151,10 +151,14 @@ def _mud(m, z_top, amount=1.0):
     h = _range(N, L, sep.outputs['Z'], z_top, 0.2)
     val = _m(N, L, 'ADD', _m(N, L, 'MULTIPLY', h, 0.8), _m(N, L, 'MULTIPLY', _noise(N, L, obj, 4.0, 10, 0.6), 0.6))
     mask = _range(N, L, val, 0.78, 0.98, 0.0, amount)
-    L.new(_mix(N, L, col, mud, mask), p.inputs['Base Color'])
+    wet = _m(N, L, 'MULTIPLY', _range(N, L, sep.outputs['Z'], z_top * 0.75, 0.3), _range(N, L, _noise(N, L, obj, 2.2, 4), 0.4, 0.6, 0.4, 1.0))
+    col = _mix(N, L, col, mud, mask)
+    col = _mix(N, L, col, (0.62, 0.62, 0.62, 1), wet, 'MULTIPLY')                  # damp = darker
+    L.new(col, p.inputs['Base Color'])
     r0 = p.inputs['Roughness'].default_value
     if not p.inputs['Roughness'].is_linked:
-        L.new(_range(N, L, mask, 0.0, 1.0, r0, 0.95), p.inputs['Roughness'])
+        dry = _range(N, L, mask, 0.0, 1.0, r0, 0.95)
+        L.new(_range(N, L, wet, 0.0, 1.0, 0.0, 1.0) if False else _m(N, L, 'SUBTRACT', dry, _m(N, L, 'MULTIPLY', wet, 0.45), clamp=True), p.inputs['Roughness'])
     return m
 
 def _treadplate(m):
@@ -165,6 +169,27 @@ def _treadplate(m):
     r = _img(N, L, 'metal_plate', 'rough', v, data=True)
     _add_bump(N, L, p, d.outputs['Color'], 0.8, 0.004)
     L.new(_range(N, L, r.outputs['Color'], 0.0, 1.0, 0.2, 0.55), p.inputs['Roughness'])
+    return m
+
+_SMUDGED = set()
+def _smudge(m, amount=0.12, tone=0.05, size=1.3):
+    """Real-world roughness variation (smudges, wipe marks, water spots) from a scanned roughness map
+    (blue_metal_plate) + low-frequency tone variation, so no surface has one perfectly even sheen."""
+    if m.name in _SMUDGED: return m
+    _SMUDGED.add(m.name)
+    nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
+    v, obj = _objvec(N, L, size, (0.29, 0.53, 0.17))
+    rt = _img(N, L, 'blue_metal_plate', 'rough', v, data=True)
+    dv = _range(N, L, _lum(N, L, rt.outputs['Color']), 0.227, 0.341, -amount, amount, clamp=False)
+    rs = p.inputs['Roughness']
+    base = rs.links[0].from_socket if rs.is_linked else rs.default_value
+    L.new(_m(N, L, 'ADD', base, dv, clamp=True), rs)
+    t = _range(N, L, _noise(N, L, obj, 0.9, 3), 0.35, 0.65, 1.0 - tone, 1.0 + tone)
+    tv = N.new('ShaderNodeCombineXYZ')
+    for k in 'XYZ': L.new(t, tv.inputs[k])
+    L.new(_mix(N, L, _base(N, L, p), tv.outputs['Vector'], 1.0, 'MULTIPLY'), p.inputs['Base Color'])
+    if m.name.startswith(('T_Cab', 'T_Container', 'T_Bumper')):
+        _add_bump(N, L, p, _noise(N, L, obj, 320.0, 2), 0.05, 0.0004)
     return m
 
 def truck_materials():
@@ -197,6 +222,10 @@ def truck_materials():
     M['bumper'] = _tm('bumper', lambda: _mud(_weathered(_solid('T_Bumper', (0.022, 0.023, 0.025), 0.55), 0.1, 0.3, (0.5, 1.1)), 0.95))
     M['lens'] = _tm('lens', lambda: _solid('T_LampLens', (0.9, 0.9, 0.9), 0.02, transmission=1.0, ior=1.49, spec=0.6))
     M['tread'] = _tm('tread', lambda: _treadplate(_solid('T_StepTread', (0.4, 0.41, 0.42), 0.35, metal=1.0)))
+    for k, amt, tone in (('cab', 0.1, 0.03), ('navy', 0.1, 0.04), ('plastic', 0.15, 0.08), ('grey', 0.12, 0.06), ('chassis', 0.15, 0.1),
+                         ('alu', 0.1, 0.05), ('chrome', 0.05, 0.02), ('bumper', 0.12, 0.08), ('ct_paint', 0.12, 0.0),
+                         ('ct_side', 0.12, 0.0), ('ct_steel', 0.12, 0.08), ('nut', 0.1, 0.05), ('interior', 0.1, 0.1)):
+        _smudge(M[k], amt, tone)
     return M
 
 def _polar(N, L):
@@ -222,10 +251,10 @@ def _tyre_material():
     nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
     r, ang, y, obj = _polar(N, L)
     ay = _m(N, L, 'ABSOLUTE', y)
-    tread = _m(N, L, 'GREATER_THAN', r, 0.508)
+    tread = _m(N, L, 'GREATER_THAN', r, 0.497)
     side = _m(N, L, 'SUBTRACT', 1.0, tread)
     lugc = _m(N, L, 'FRACT', _m(N, L, 'MULTIPLY', ang, 40 / (2 * math.pi)))
-    lug = _m(N, L, 'MULTIPLY', _m(N, L, 'LESS_THAN', lugc, 0.28), _m(N, L, 'GREATER_THAN', ay, 0.086))
+    lug = _m(N, L, 'MULTIPLY', _m(N, L, 'LESS_THAN', lugc, 0.3), _m(N, L, 'GREATER_THAN', ay, 0.088))
     zz = _m(N, L, 'PINGPONG', ay, 0.02)
     sc_ = _m(N, L, 'FRACT', _m(N, L, 'ADD', _m(N, L, 'MULTIPLY', ang, 80 / (2 * math.pi)), _m(N, L, 'MULTIPLY', zz, 18.0)))
     sipe = _m(N, L, 'MULTIPLY', _m(N, L, 'LESS_THAN', sc_, 0.07), _m(N, L, 'LESS_THAN', ay, 0.07))
@@ -234,9 +263,22 @@ def _tyre_material():
     ring2 = _m(N, L, 'LESS_THAN', _m(N, L, 'ABSOLUTE', _m(N, L, 'SUBTRACT', r, 0.33)), 0.005)
     serr_band = _m(N, L, 'MULTIPLY', _m(N, L, 'GREATER_THAN', r, 0.478), _m(N, L, 'LESS_THAN', r, 0.503))
     serr = _m(N, L, 'MULTIPLY', _m(N, L, 'LESS_THAN', _m(N, L, 'FRACT', _m(N, L, 'MULTIPLY', ang, 160 / (2 * math.pi))), 0.5), serr_band)
-    raised = _m(N, L, 'MULTIPLY', _m(N, L, 'ADD', _m(N, L, 'MAXIMUM', ring1, ring2), _m(N, L, 'MULTIPLY', serr, 0.5)), side)
+    # raised generic lettering in the band r 0.385..0.445 (reads correctly on both faces: u flips with the normal)
+    tcl = N.new('ShaderNodeTexCoord'); nsp = N.new('ShaderNodeSeparateXYZ'); L.new(tcl.outputs['Normal'], nsp.inputs['Vector'])
+    face = _m(N, L, 'GREATER_THAN', nsp.outputs['Y'], 0.0)
+    u0 = _m(N, L, 'DIVIDE', ang, 2 * math.pi)
+    uu = N.new('ShaderNodeMix'); uu.data_type = 'FLOAT'; L.new(face, uu.inputs['Factor'])
+    L.new(_m(N, L, 'MULTIPLY', u0, -1.0), uu.inputs['A']); L.new(u0, uu.inputs['B'])
+    vv = _m(N, L, 'DIVIDE', _m(N, L, 'SUBTRACT', r, 0.385), 0.06)
+    uvl = N.new('ShaderNodeCombineXYZ'); L.new(uu.outputs['Result'], uvl.inputs['X']); L.new(vv, uvl.inputs['Y'])
+    lt_ = N.new('ShaderNodeTexImage'); lt_.extension = 'CLIP'
+    lt_.image = bpy.data.images.load(os.path.join(ROOT, 'cinematic', 'data', 'tyre_sidewall.png'), check_existing=True)
+    lt_.image.colorspace_settings.name = 'Non-Color'; L.new(uvl.outputs['Vector'], lt_.inputs['Vector'])
+    letters = lt_.outputs['Color']
+    raised = _m(N, L, 'MULTIPLY', _m(N, L, 'ADD', _m(N, L, 'ADD', _m(N, L, 'MAXIMUM', ring1, ring2), _m(N, L, 'MULTIPLY', serr, 0.5)),
+                                    _m(N, L, 'MULTIPLY', letters, 2.2)), side)
     h = _m(N, L, 'ADD', _m(N, L, 'SUBTRACT', 1.0, cut), _m(N, L, 'MULTIPLY', raised, 0.5))
-    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.008
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.01
     L.new(h, bp.inputs['Height'])
     mn = N.new('ShaderNodeTexNoise'); mn.inputs['Scale'].default_value = 900; mn.inputs['Detail'].default_value = 2; L.new(obj, mn.inputs['Vector'])
     bp2 = N.new('ShaderNodeBump'); bp2.inputs['Strength'].default_value = 0.15; bp2.inputs['Distance'].default_value = 0.0005
@@ -246,8 +288,11 @@ def _tyre_material():
     dm = N.new('ShaderNodeMapRange'); dm.inputs['From Min'].default_value = 0.42; dm.inputs['From Max'].default_value = 0.68
     dm.inputs['To Max'].default_value = 0.4; L.new(dn.outputs['Fac'], dm.inputs['Value'])
     dust = _m(N, L, 'MULTIPLY', dm.outputs['Result'], side)
-    c1 = N.new('ShaderNodeMix'); c1.data_type = 'RGBA'; c1.inputs['A'].default_value = (0.022, 0.022, 0.024, 1)
-    c1.inputs['B'].default_value = (0.034, 0.034, 0.035, 1); L.new(tread, c1.inputs['Factor'])
+    c1 = N.new('ShaderNodeMix'); c1.data_type = 'RGBA'; c1.inputs['A'].default_value = (0.026, 0.026, 0.027, 1)
+    c1.inputs['B'].default_value = (0.05, 0.047, 0.044, 1); L.new(tread, c1.inputs['Factor'])      # worn, dusty tread
+    cav = N.new('ShaderNodeMix'); cav.data_type = 'RGBA'; cav.inputs['B'].default_value = (0.008, 0.008, 0.009, 1)
+    L.new(_m(N, L, 'MULTIPLY', cut, 0.85), cav.inputs['Factor']); L.new(c1.outputs['Result'], cav.inputs['A'])   # dark groove cavities
+    c1 = cav
     c2 = N.new('ShaderNodeMix'); c2.data_type = 'RGBA'; c2.inputs['B'].default_value = (0.085, 0.077, 0.066, 1)
     L.new(c1.outputs['Result'], c2.inputs['A']); L.new(dust, c2.inputs['Factor']); L.new(c2.outputs['Result'], p.inputs['Base Color'])
     rg = N.new('ShaderNodeMapRange'); rg.inputs['To Min'].default_value = 0.8; rg.inputs['To Max'].default_value = 0.55; L.new(tread, rg.inputs['Value'])
@@ -256,7 +301,7 @@ def _tyre_material():
 
 def _rim_material():
     """Painted steel disc wheel: 10 real hand holes (alpha cut-outs), brake-dust grime towards the hub."""
-    m = _solid('T_Rim', (0.6, 0.61, 0.62), 0.32, metal=0.75, coat=0.3)
+    m = _solid('T_Rim', (0.4, 0.405, 0.41), 0.42, metal=0.55, coat=0.15)
     nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
     r, ang, y, obj = _polar(N, L)
     a10 = _m(N, L, 'SUBTRACT', _m(N, L, 'FRACT', _m(N, L, 'ADD', _m(N, L, 'MULTIPLY', ang, 10 / (2 * math.pi)), 0.5)), 0.5)
@@ -264,16 +309,16 @@ def _rim_material():
     rad_ = _m(N, L, 'DIVIDE', _m(N, L, 'SUBTRACT', r, 0.207), 0.026)
     d = _m(N, L, 'ADD', _m(N, L, 'MULTIPLY', arc, arc), _m(N, L, 'MULTIPLY', rad_, rad_))
     hole = _m(N, L, 'MULTIPLY', _m(N, L, 'LESS_THAN', d, 1.0), _m(N, L, 'LESS_THAN', r, 0.25))
-    gn = N.new('ShaderNodeTexNoise'); gn.inputs['Scale'].default_value = 70; gn.inputs['Detail'].default_value = 8; L.new(obj, gn.inputs['Vector'])
+    gn = N.new('ShaderNodeTexNoise'); gn.inputs['Scale'].default_value = 22; gn.inputs['Detail'].default_value = 3; L.new(obj, gn.inputs['Vector'])
     near_hub = N.new('ShaderNodeMapRange'); near_hub.inputs['From Min'].default_value = 0.26; near_hub.inputs['From Max'].default_value = 0.1
     L.new(r, near_hub.inputs['Value'])
-    g = _m(N, L, 'MULTIPLY', _m(N, L, 'ADD', near_hub.outputs['Result'], 0.15), gn.outputs['Fac'], clamp=True)
+    g = _m(N, L, 'MULTIPLY', _m(N, L, 'ADD', near_hub.outputs['Result'], 0.3), gn.outputs['Fac'], clamp=True)
     gm = N.new('ShaderNodeMapRange'); gm.inputs['From Min'].default_value = 0.3; gm.inputs['From Max'].default_value = 0.55; L.new(g, gm.inputs['Value'])
-    col = N.new('ShaderNodeMix'); col.data_type = 'RGBA'; col.inputs['A'].default_value = (0.6, 0.61, 0.62, 1)
-    col.inputs['B'].default_value = (0.13, 0.1, 0.075, 1); L.new(gm.outputs['Result'], col.inputs['Factor']); L.new(col.outputs['Result'], p.inputs['Base Color'])
-    ro = N.new('ShaderNodeMapRange'); ro.inputs['To Min'].default_value = 0.32; ro.inputs['To Max'].default_value = 0.7; L.new(gm.outputs['Result'], ro.inputs['Value'])
+    col = N.new('ShaderNodeMix'); col.data_type = 'RGBA'; col.inputs['A'].default_value = (0.4, 0.405, 0.41, 1)
+    col.inputs['B'].default_value = (0.17, 0.1, 0.055, 1); L.new(gm.outputs['Result'], col.inputs['Factor']); L.new(col.outputs['Result'], p.inputs['Base Color'])
+    ro = N.new('ShaderNodeMapRange'); ro.inputs['To Min'].default_value = 0.42; ro.inputs['To Max'].default_value = 0.75; L.new(gm.outputs['Result'], ro.inputs['Value'])
     L.new(ro.outputs['Result'], p.inputs['Roughness'])
-    mt = N.new('ShaderNodeMapRange'); mt.inputs['To Min'].default_value = 0.75; mt.inputs['To Max'].default_value = 0.2; L.new(gm.outputs['Result'], mt.inputs['Value'])
+    mt = N.new('ShaderNodeMapRange'); mt.inputs['To Min'].default_value = 0.55; mt.inputs['To Max'].default_value = 0.15; L.new(gm.outputs['Result'], mt.inputs['Value'])
     L.new(mt.outputs['Result'], p.inputs['Metallic'])
     out = next(n for n in N if n.bl_idname == 'ShaderNodeOutputMaterial')
     tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
@@ -322,11 +367,12 @@ class Part:
         return self.bms[key]
     def box(self, key, x0, x1, y0, y1, z0, z1, bevel=0.0):
         b = self.bm(key)
+        dims = (abs(x1 - x0), abs(y1 - y0), abs(z1 - z0))
         r = bmesh.ops.create_cube(b, size=1.0, matrix=Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @
-                                  Matrix.Diagonal((abs(x1 - x0), abs(y1 - y0), abs(z1 - z0), 1)))
-        if bevel:
-            edges = list({e for v in r['verts'] for e in v.link_edges})
-            bmesh.ops.bevel(b, geom=edges, offset=bevel, segments=2, affect='EDGES', profile=0.5)
+                                  Matrix.Diagonal((*dims, 1)))
+        if not bevel: bevel = min(0.012, 0.3 * min(dims))     # automatic small round-over on every edge
+        edges = list({e for v in r['verts'] for e in v.link_edges})
+        bmesh.ops.bevel(b, geom=edges, offset=bevel, segments=3, affect='EDGES', profile=0.5)
     def cyl(self, key, center, r, length, axis='X', segs=20, r2=None, caps=True):
         rot = {'X': Matrix.Rotation(math.pi / 2, 4, 'Y'), 'Y': Matrix.Rotation(math.pi / 2, 4, 'X'), 'Z': Matrix.Identity(4)}[axis]
         bmesh.ops.create_cone(self.bm(key), cap_ends=caps, segments=segs, radius1=r, radius2=r if r2 is None else r2, depth=length,
@@ -338,10 +384,9 @@ class Part:
         for key, b in self.bms.items():
             me = bpy.data.meshes.new(f'{name}_{key}'); b.normal_update(); b.to_mesh(me); b.free()
             me.materials.append(M[key])
-            if key in smooth_keys:
-                for pl in me.polygons: pl.use_smooth = True
-                try: me.set_sharp_from_angle(angle=math.radians(50))
-                except Exception: pass
+            for pl in me.polygons: pl.use_smooth = True                  # smooth bevels, flats stay crisp
+            try: me.set_sharp_from_angle(angle=math.radians(50 if key in smooth_keys else 35))
+            except Exception: pass
             o = bpy.data.objects.new(f'{name}_{key}', me); coll_.objects.link(o)
             if parent: o.parent = parent
             objs.append(o)
@@ -360,9 +405,9 @@ def lathe(b, profile, segs, center, flip=False):
         for j in range(len(profile) - 1):
             q = (r0[j], r0[j + 1], r1[j + 1], r1[j]); b.faces.new(q[::-1] if flip else q)
 
-_TYRE_HALF = [(0.523, 0.0), (0.523, 0.023), (0.511, 0.024), (0.511, 0.035), (0.523, 0.036), (0.523, 0.071), (0.511, 0.072),
-              (0.511, 0.083), (0.523, 0.084), (0.523, 0.092), (0.521, 0.103), (0.516, 0.116), (0.507, 0.128), (0.492, 0.138),
-              (0.465, 0.146), (0.42, 0.149), (0.37, 0.142), (0.33, 0.13), (0.305, 0.116), (0.292, 0.108)]
+_TYRE_HALF = [(0.5225, 0.0), (0.5225, 0.024), (0.5085, 0.025), (0.5085, 0.036), (0.5225, 0.037), (0.5225, 0.069), (0.5085, 0.07),
+              (0.5085, 0.081), (0.5225, 0.082), (0.5225, 0.11), (0.521, 0.12), (0.516, 0.128), (0.508, 0.134), (0.497, 0.138),
+              (0.48, 0.142), (0.44, 0.146), (0.4, 0.148), (0.36, 0.147), (0.33, 0.143), (0.31, 0.135), (0.298, 0.122), (0.29, 0.112)]
 TYRE_PROFILE = [(r, -y) for r, y in reversed(_TYRE_HALF[1:])] + _TYRE_HALF          # y ascending over the tread
 RIM_BARREL = [(0.302, -0.114), (0.293, -0.106), (0.27, -0.094), (0.262, -0.07), (0.262, 0.06), (0.27, 0.09), (0.284, 0.099),
               (0.294, 0.106), (0.302, 0.112), (0.299, 0.118), (0.289, 0.114)]

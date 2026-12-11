@@ -535,6 +535,10 @@ def render_shot(save_blend=None):
     """Render sc.render.filepath. BAAZ_GUI=1: live in the Blender app's Render window. Headless: render, then
     (final mode) save the scene to save_blend. Later steps exec() this file with BAAZ_NO_RENDER=1 to reuse
     the approved environment, add their own objects, then call render_shot() themselves."""
+    if os.environ.get('BAAZ_GRADE'):        # photographic finishing grade (compositor), see grade.py
+        exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'grade.py'), encoding='utf-8').read(), globals())
+        apply_grade(sc, sc.frame_current)
+        sc.render.filepath = sc.render.filepath.replace('.png', '_graded.png')
     if os.environ.get('BAAZ_GUI'):
         # Blender app mode: look through the fixed camera, then start the render in the Render window so
         # progress is visible live (the image is saved automatically when finished; the app stays open).
