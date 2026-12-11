@@ -531,32 +531,39 @@ if os.environ.get('BAAZ_BORDER'):     # e.g. "0.1,1.0,0.0,0.6" = xmin,xmax,ymin,
 sc.render.image_settings.file_format = 'PNG'
 stamp = time.strftime('%H%M')
 sc.render.filepath = os.path.join(OUTDIR, f'step1_{MODE}_{VARIANT}_{HDRI.split("_puresky")[0]}_{stamp}.png')
-if os.environ.get('BAAZ_GUI'):
-    # Blender app mode: look through the fixed camera, then start the render in the Render window so
-    # progress is visible live (the image is saved automatically when finished; the app stays open).
-    # (no .blend save here - saving the 400 MB scene from the app crashed it once)
-    # Keep the GPU free for Cycles: drawing 23k trees + grass in the 3D viewport while Cycles renders on the
-    # same Apple GPU reset the GPU on the Mac ("victim of GPU error/recovery"). Hide the heavy layers in the
-    # VIEWPORT only (eye icon / modifier viewport toggle - the render still contains everything) and lock the UI.
-    sc.render.use_lock_interface = True
-    for lc in bpy.context.view_layer.layer_collection.children:
-        if lc.name == 'Instances': lc.hide_viewport = True
-    for o in C_ENV.objects:
-        for md in o.modifiers:
-            if md.type == 'NODES': md.show_viewport = False
-    def _setup_and_render():
-        for win in bpy.context.window_manager.windows:
-            for area in win.screen.areas:
-                if area.type == 'VIEW_3D':
-                    area.spaces[0].region_3d.view_perspective = 'CAMERA'
-                    area.spaces[0].shading.type = 'SOLID'
-        log('rendering (live in the Render window)', sc.render.filepath)
-        bpy.ops.render.render('INVOKE_DEFAULT', write_still=True)
-        return None
-    bpy.app.timers.register(_setup_and_render, first_interval=3.0)
-else:
-    log('rendering', sc.render.filepath)
-    bpy.ops.render.render(write_still=True)
-    log('done', sc.render.filepath)
-    if MODE == 'final':
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUTDIR, 'step1_scene.blend'))
+def render_shot(save_blend=None):
+    """Render sc.render.filepath. BAAZ_GUI=1: live in the Blender app's Render window. Headless: render, then
+    (final mode) save the scene to save_blend. Later steps exec() this file with BAAZ_NO_RENDER=1 to reuse
+    the approved environment, add their own objects, then call render_shot() themselves."""
+    if os.environ.get('BAAZ_GUI'):
+        # Blender app mode: look through the fixed camera, then start the render in the Render window so
+        # progress is visible live (the image is saved automatically when finished; the app stays open).
+        # (no .blend save here - saving the 400 MB scene from the app crashed it once)
+        # Keep the GPU free for Cycles: drawing 23k trees + grass in the 3D viewport while Cycles renders on the
+        # same Apple GPU reset the GPU on the Mac ("victim of GPU error/recovery"). Hide the heavy layers in the
+        # VIEWPORT only (eye icon / modifier viewport toggle - the render still contains everything) and lock the UI.
+        sc.render.use_lock_interface = True
+        for lc in bpy.context.view_layer.layer_collection.children:
+            if lc.name == 'Instances': lc.hide_viewport = True
+        for o in sc.objects:
+            for md in o.modifiers:
+                if md.type == 'NODES': md.show_viewport = False
+        def _setup_and_render():
+            for win in bpy.context.window_manager.windows:
+                for area in win.screen.areas:
+                    if area.type == 'VIEW_3D':
+                        area.spaces[0].region_3d.view_perspective = 'CAMERA'
+                        area.spaces[0].shading.type = 'SOLID'
+            log('rendering (live in the Render window)', sc.render.filepath)
+            bpy.ops.render.render('INVOKE_DEFAULT', write_still=True)
+            return None
+        bpy.app.timers.register(_setup_and_render, first_interval=3.0)
+    else:
+        log('rendering', sc.render.filepath)
+        bpy.ops.render.render(write_still=True)
+        log('done', sc.render.filepath)
+        if MODE == 'final' and save_blend:
+            bpy.ops.wm.save_as_mainfile(filepath=save_blend)
+
+if not os.environ.get('BAAZ_NO_RENDER'):
+    render_shot(os.path.join(OUTDIR, 'step1_scene.blend'))
