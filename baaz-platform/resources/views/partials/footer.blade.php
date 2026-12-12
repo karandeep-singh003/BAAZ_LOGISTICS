@@ -69,6 +69,7 @@
                 <a href="{{ lroute('legal', 'cookies') }}">{{ __('Cookies') }}</a>
                 <a href="#" data-cookie-settings>{{ __('Cookie settings') }}</a>
                 <a href="{{ lroute('data-request') }}">{{ __('Your data rights (DPDP)') }}</a>
+                <a href="{{ lroute('credits') }}">{{ __('Photo credits') }}</a>
                 <a href="{{ route('sitemap') }}">{{ __('Sitemap') }}</a>
             </div>
         </div>

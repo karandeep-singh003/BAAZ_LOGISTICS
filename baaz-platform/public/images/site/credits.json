@@ -1,0 +1,100 @@
+{
+  "svc-express": {
+    "photographer": "Kent Lâm",
+    "profile": "https://unsplash.com/@kentlam?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-person-standing-next-to-an-airplane-e3pdZ99J2Uo?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "a person standing next to an airplane",
+    "licence": "Unsplash License"
+  },
+  "svc-warehousing": {
+    "photographer": "AFINIS Group ® - AFINIS GASKET® Production",
+    "profile": "https://unsplash.com/@afinisgroup?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-pallets-OnbSOhz0oig?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "a large warehouse filled with lots of pallets",
+    "licence": "Unsplash License"
+  },
+  "svc-cold-chain": {
+    "photographer": "Artem Balashevsky",
+    "profile": "https://unsplash.com/@abalashevsky?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-white-semi-truck-driving-down-a-rural-road-ZhNYKwjRMh4?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "a white semi truck driving down a rural road",
+    "licence": "Unsplash License"
+  },
+  "svc-forwarding": {
+    "photographer": "Andy Li",
+    "profile": "https://unsplash.com/@andylid0?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/cargo-ships-docked-at-the-pier-during-day-CpsTAUPoScw?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "cargo ships docked at the pier during day",
+    "licence": "Unsplash License"
+  },
+  "svc-customs": {
+    "photographer": "Daniel Miksha",
+    "profile": "https://unsplash.com/@danielmiksha?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-busy-port-4ZornyPnGlA?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "Cargo ship loaded with colorful containers at a busy port",
+    "licence": "Unsplash License"
+  },
+  "svc-ptl": {
+    "photographer": "chansu shin",
+    "profile": "https://unsplash.com/@xinchan?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/man-loading-boxes-from-a-truck-onto-a-dolly-YjjAU8eQjDc?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "Man loading boxes from a truck onto a dolly",
+    "licence": "Unsplash License"
+  },
+  "ind-pharma": {
+    "photographer": "Árpád Czapp",
+    "profile": "https://unsplash.com/@czapp_arpad?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-room-filled-with-lots-of-shelves-filled-with-boxes-and-boxes-tvP6pCnq9iI?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "a room filled with lots of shelves filled with boxes and boxes",
+    "licence": "Unsplash License"
+  },
+  "ind-fmcg": {
+    "photographer": "Fikri Rasyid",
+    "profile": "https://unsplash.com/@fikrirasyid?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/grocery-store-aisle-with-food-products-ezeC8-clZSs?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "A grocery store aisle with metal shelves stocked with various packaged food products",
+    "licence": "Unsplash License"
+  },
+  "ind-ecommerce": {
+    "photographer": "Remy Gieling",
+    "profile": "https://unsplash.com/@gieling?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/man-in-gray-shirt-standing-beside-brown-cardboard-boxes-qqtE2yX7POI?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "man in gray shirt standing beside brown cardboard boxes",
+    "licence": "Unsplash License"
+  },
+  "ind-auto": {
+    "photographer": "Lenny Kuhne",
+    "profile": "https://unsplash.com/@lennykuhne?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/gray-vehicle-being-fixed-inside-factory-using-robot-machines-jHZ70nRk7Ns?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "gray vehicle being fixed inside factory using robot machines",
+    "licence": "Unsplash License"
+  },
+  "careers-driver": {
+    "photographer": "Bernd 📷 Dittrich",
+    "profile": "https://unsplash.com/@hdbernd?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-man-standing-next-to-a-truck-with-a-tarp-on-it-XyVLcjBstQs?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "a man standing next to a truck with a tarp on it",
+    "licence": "Unsplash License"
+  },
+  "esg-solar": {
+    "photographer": "Jeroen van de Water",
+    "profile": "https://unsplash.com/@joenevdw?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/black-and-white-solar-panels-aQOzmgcT6sI?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "black and white solar panels",
+    "licence": "Unsplash License"
+  },
+  "esg-ev": {
+    "photographer": "JUICE",
+    "profile": "https://unsplash.com/@juice_world?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/a-man-walking-a-dog-in-front-of-a-black-van-bqiVXPlafUU?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "A man walking a dog in front of a black van",
+    "licence": "Unsplash License"
+  },
+  "about-ops": {
+    "photographer": "CDC",
+    "profile": "https://unsplash.com/@cdc?utm_source=baaz_logistics&utm_medium=referral",
+    "photo": "https://unsplash.com/photos/man-in-black-and-white-checkered-dress-shirt-using-computer-_XLJy3h77cw?utm_source=baaz_logistics&utm_medium=referral",
+    "alt": "man in black and white checkered dress shirt using computer",
+    "licence": "Unsplash License"
+  }
+}

@@ -277,7 +277,7 @@
             <div class="row g-4">
                 <div class="col-lg-6" data-reveal>
                     <a class="card-img" href="{{ lroute('careers.index') }}" style="min-height:300px">
-                        <img src="{{ img('fleet-cab', 1024) }}" alt="" loading="lazy"><span class="overlay"></span>
+                        <img src="{{ img('careers-driver', 1024) }}" alt="" loading="lazy"><span class="overlay"></span>
                         <span class="body"><span class="badge-amber">{{ __('Hiring 150+ drivers') }}</span><h3 class="mt-3">{{ __('Drive with BAAZ') }}</h3><p>{{ __('Salary on the 1st, insurance for your family, home every 10–12 days. Apply in Hindi, Punjabi, Marathi or Gujarati.') }}</p></span>
                     </a>
                 </div>

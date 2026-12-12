@@ -11,7 +11,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'kicker' => $job->department, 'image' => $job->category === 'driver' ? 'fleet-cab' : 'yard-empty', 'compact' => true,
+        'kicker' => $job->department, 'image' => $job->category === 'driver' ? 'careers-driver' : 'svc-warehousing', 'compact' => true,
         'title' => tr($job, 'title'),
         'lead' => tr($job, 'summary'),
         'crumbs' => [[__('Careers'), lroute('careers.index')], [tr($job, 'title'), null]],

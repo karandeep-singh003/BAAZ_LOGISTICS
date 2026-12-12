@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'kicker' => __('Careers'), 'image' => 'fleet-cab',
+        'kicker' => __('Careers'), 'image' => 'careers-driver',
         'title' => __('Good drivers deserve a good company.'),
         'lead' => __('Salary on the 1st of every month. Insurance for your family. Home every 10–12 days. Apply in Hindi, Punjabi, Marathi, Gujarati or English.'),
         'crumbs' => [[__('Careers'), null]],

@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'kicker' => __('Network'), 'image' => 'road-dawn', 'compact' => true,
+        'kicker' => __('Network'), 'image' => 'about-ops', 'compact' => true,
         'title' => __('A national network, run like one fleet.'),
         'lead' => __('Click any hub or branch to see what it handles. Check whether we deliver to your pincode.'),
         'crumbs' => [[__('Network'), null]],

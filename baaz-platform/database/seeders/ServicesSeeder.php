@@ -61,7 +61,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => 'Dedicated FTL trucks from 14 ft to 40 ft across 650+ lanes. GPS tracking, verified drivers, 6-hour placement and digital POD.'],
             ],
             [
-                'slug' => 'part-truck-load', 'code' => 'ptl', 'icon' => 'boxes', 'image' => 'yard-docks',
+                'slug' => 'part-truck-load', 'code' => 'ptl', 'icon' => 'boxes', 'image' => 'svc-ptl',
                 'title' => ['en' => 'Part Truck Load (PTL)', 'hi' => 'पार्ट ट्रक लोड (PTL)', 'pa' => 'ਪਾਰਟ ਟਰੱਕ ਲੋਡ (PTL)', 'mr' => 'पार्ट ट्रक लोड (PTL)', 'gu' => 'પાર્ટ ટ્રક લોડ (PTL)'],
                 'tagline' => ['en' => 'Pay only for the space your cargo uses.', 'hi' => 'सिर्फ उतनी जगह का भुगतान, जितना आपका माल ले।', 'pa' => 'ਸਿਰਫ਼ ਓਨੀ ਥਾਂ ਦਾ ਭੁਗਤਾਨ ਜਿੰਨੀ ਤੁਹਾਡਾ ਮਾਲ ਲਵੇ।', 'mr' => 'तुमच्या मालाने घेतलेल्या जागेचेच पैसे द्या.', 'gu' => 'તમારા માલ જેટલી જગ્યા, એટલું જ ભાડું.'],
                 'summary' => [
@@ -99,7 +99,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => 'Scheduled PTL surface network across 48 hubs. Fixed transit times, barcoded handling, COD and OTP-based proof of delivery.'],
             ],
             [
-                'slug' => 'express-delivery', 'code' => 'express', 'icon' => 'lightning-charge', 'image' => 'road-truck',
+                'slug' => 'express-delivery', 'code' => 'express', 'icon' => 'lightning-charge', 'image' => 'svc-express',
                 'title' => ['en' => 'Express & Air Cargo', 'hi' => 'एक्सप्रेस और एयर कार्गो', 'pa' => 'ਐਕਸਪ੍ਰੈਸ ਅਤੇ ਏਅਰ ਕਾਰਗੋ', 'mr' => 'एक्सप्रेस आणि एअर कार्गो', 'gu' => 'એક્સપ્રેસ અને એર કાર્ગો'],
                 'tagline' => ['en' => 'Metro to metro by tomorrow.', 'hi' => 'मेट्रो से मेट्रो, कल तक।', 'pa' => 'ਮੈਟਰੋ ਤੋਂ ਮੈਟਰੋ, ਕੱਲ੍ਹ ਤੱਕ।', 'mr' => 'मेट्रो ते मेट्रो, उद्यापर्यंत.', 'gu' => 'મેટ્રો થી મેટ્રો, આવતીકાલ સુધી.'],
                 'summary' => [
@@ -127,7 +127,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => 'Next-day air express between 22 Indian metros, same-day intra-city in 12 cities and DGR-certified handling.'],
             ],
             [
-                'slug' => 'warehousing-3pl', 'code' => 'warehousing', 'icon' => 'buildings', 'image' => 'yard-empty',
+                'slug' => 'warehousing-3pl', 'code' => 'warehousing', 'icon' => 'buildings', 'image' => 'svc-warehousing',
                 'title' => ['en' => 'Warehousing & 3PL', 'hi' => 'वेयरहाउसिंग और 3PL', 'pa' => 'ਵੇਅਰਹਾਊਸਿੰਗ ਅਤੇ 3PL', 'mr' => 'वेअरहाउसिंग आणि 3PL', 'gu' => 'વેરહાઉસિંગ અને 3PL'],
                 'tagline' => ['en' => '4.2 million sq ft, run on one WMS.', 'hi' => '42 लाख वर्ग फीट, एक ही WMS पर।', 'pa' => '42 ਲੱਖ ਵਰਗ ਫੁੱਟ, ਇੱਕ WMS ਤੇ।', 'mr' => '42 लाख चौरस फूट, एकाच WMS वर.', 'gu' => '42 લાખ ચોરસ ફૂટ, એક જ WMS પર.'],
                 'summary' => [
@@ -157,7 +157,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => '4.2 million sq ft of Grade-A warehousing with bin-level visibility, 99.8% order accuracy and omnichannel fulfilment.'],
             ],
             [
-                'slug' => 'cold-chain', 'code' => 'cold-chain', 'icon' => 'thermometer-snow', 'image' => 'fleet-side',
+                'slug' => 'cold-chain', 'code' => 'cold-chain', 'icon' => 'thermometer-snow', 'image' => 'svc-cold-chain',
                 'title' => ['en' => 'Cold Chain Logistics', 'hi' => 'कोल्ड चेन लॉजिस्टिक्स', 'pa' => 'ਕੋਲਡ ਚੇਨ ਲੌਜਿਸਟਿਕਸ', 'mr' => 'कोल्ड चेन लॉजिस्टिक्स', 'gu' => 'કોલ્ડ ચેઇન લોજિસ્ટિક્સ'],
                 'tagline' => ['en' => '−25 °C to +25 °C, logged every minute.', 'hi' => '−25 °C से +25 °C, हर मिनट रिकॉर्ड।', 'pa' => '−25 °C ਤੋਂ +25 °C, ਹਰ ਮਿੰਟ ਰਿਕਾਰਡ।', 'mr' => '−25 °C ते +25 °C, दर मिनिटाला नोंद.', 'gu' => '−25 °C થી +25 °C, દર મિનિટે નોંધ.'],
                 'summary' => [
@@ -185,7 +185,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => 'Reefer trucks and cold rooms from −25 °C to +25 °C with minute-level temperature logging and excursion alerts.'],
             ],
             [
-                'slug' => 'freight-forwarding', 'code' => 'forwarding', 'icon' => 'globe-central-south-asia', 'image' => 'fleet-rear',
+                'slug' => 'freight-forwarding', 'code' => 'forwarding', 'icon' => 'globe-central-south-asia', 'image' => 'svc-forwarding',
                 'title' => ['en' => 'Freight Forwarding', 'hi' => 'फ्रेट फॉरवर्डिंग', 'pa' => 'ਫ੍ਰੇਟ ਫਾਰਵਰਡਿੰਗ', 'mr' => 'फ्रेट फॉरवर्डिंग', 'gu' => 'ફ્રેટ ફોરવર્ડિંગ'],
                 'tagline' => ['en' => 'Ocean and air freight, one partner end to end.', 'hi' => 'समुद्री और हवाई माल, शुरू से अंत तक एक ही पार्टनर।', 'pa' => 'ਸਮੁੰਦਰੀ ਅਤੇ ਹਵਾਈ ਮਾਲ, ਇੱਕ ਹੀ ਸਾਥੀ।', 'mr' => 'सागरी आणि हवाई माल, एकच भागीदार.', 'gu' => 'દરિયાઈ અને હવાઈ માલ, એક જ ભાગીદાર.'],
                 'summary' => [
@@ -211,7 +211,7 @@ class ServicesSeeder extends Seeder
                 'meta_description' => ['en' => 'FCL, LCL and air freight from Indian gateways to 140 countries, with inland haulage and customs handled in-house.'],
             ],
             [
-                'slug' => 'customs-clearance', 'code' => 'customs', 'icon' => 'file-earmark-check', 'image' => 'gate-barrier',
+                'slug' => 'customs-clearance', 'code' => 'customs', 'icon' => 'file-earmark-check', 'image' => 'svc-customs',
                 'title' => ['en' => 'Customs Clearance', 'hi' => 'कस्टम्स क्लीयरेंस', 'pa' => 'ਕਸਟਮਜ਼ ਕਲੀਅਰੈਂਸ', 'mr' => 'कस्टम्स क्लिअरन्स', 'gu' => 'કસ્ટમ્સ ક્લિયરન્સ'],
                 'tagline' => ['en' => 'Licensed brokers, AEO-certified, cleared in hours.', 'hi' => 'लाइसेंस्ड ब्रोकर, AEO-सर्टिफाइड, घंटों में क्लीयरेंस।', 'pa' => 'ਲਾਇਸੰਸਸ਼ੁਦਾ ਬ੍ਰੋਕਰ, AEO-ਪ੍ਰਮਾਣਿਤ।', 'mr' => 'परवानाधारक ब्रोकर, AEO-प्रमाणित.', 'gu' => 'લાઇસન્સ બ્રોકર, AEO-પ્રમાણિત.'],
                 'summary' => [

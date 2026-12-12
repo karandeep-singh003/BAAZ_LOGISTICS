@@ -29,7 +29,7 @@ class IndustriesSeeder extends Seeder
     {
         return [
             [
-                'slug' => 'pharma-healthcare', 'icon' => 'capsule', 'image' => 'fleet-cab',
+                'slug' => 'pharma-healthcare', 'icon' => 'capsule', 'image' => 'ind-pharma',
                 'title' => ['en' => 'Pharma & Healthcare', 'hi' => 'फार्मा और हेल्थकेयर', 'pa' => 'ਫਾਰਮਾ ਅਤੇ ਹੈਲਥਕੇਅਰ', 'mr' => 'फार्मा आणि हेल्थकेअर', 'gu' => 'ફાર્મા અને હેલ્થકેર'],
                 'tagline' => ['en' => 'Every degree accounted for. Every batch traceable.', 'hi' => 'हर डिग्री का हिसाब। हर बैच ट्रेस करने योग्य।'],
                 'summary' => [
@@ -71,7 +71,7 @@ class IndustriesSeeder extends Seeder
                 'meta_description' => ['en' => 'GDP-compliant pharma logistics: validated reefer lanes, batch-level warehousing and temperature reports for QA release.'],
             ],
             [
-                'slug' => 'fmcg', 'icon' => 'basket2', 'image' => 'yard-docks',
+                'slug' => 'fmcg', 'icon' => 'basket2', 'image' => 'ind-fmcg',
                 'title' => ['en' => 'FMCG & Consumer Goods', 'hi' => 'FMCG और कंज़्यूमर गुड्स', 'pa' => 'FMCG ਅਤੇ ਖਪਤਕਾਰ ਸਮਾਨ', 'mr' => 'FMCG आणि ग्राहक वस्तू', 'gu' => 'FMCG અને ગ્રાહક વસ્તુઓ'],
                 'tagline' => ['en' => 'Full shelves, lean inventory, on-time to every distributor.', 'hi' => 'भरी शेल्फ, कम इन्वेंटरी, हर डिस्ट्रीब्यूटर तक समय पर।'],
                 'summary' => [
@@ -109,7 +109,7 @@ class IndustriesSeeder extends Seeder
                 'meta_description' => ['en' => 'Primary and secondary FMCG distribution with surge capacity, modern-trade appointment management and milk-run routing.'],
             ],
             [
-                'slug' => 'e-commerce', 'icon' => 'bag-check', 'image' => 'fleet-rear',
+                'slug' => 'e-commerce', 'icon' => 'bag-check', 'image' => 'ind-ecommerce',
                 'title' => ['en' => 'E-commerce & D2C', 'hi' => 'ई-कॉमर्स और D2C', 'pa' => 'ਈ-ਕਾਮਰਸ ਅਤੇ D2C', 'mr' => 'ई-कॉमर्स आणि D2C', 'gu' => 'ઈ-કોમર્સ અને D2C'],
                 'tagline' => ['en' => 'From warehouse to doorstep, and back again.', 'hi' => 'वेयरहाउस से दरवाज़े तक, और वापस भी।'],
                 'summary' => [
@@ -147,7 +147,7 @@ class IndustriesSeeder extends Seeder
                 'meta_description' => ['en' => 'Omnichannel fulfilment, marketplace FC line-haul and 48-hour returns processing for D2C brands.'],
             ],
             [
-                'slug' => 'automotive', 'icon' => 'gear-wide-connected', 'image' => 'fleet-wheel',
+                'slug' => 'automotive', 'icon' => 'gear-wide-connected', 'image' => 'ind-auto',
                 'title' => ['en' => 'Automotive & Engineering', 'hi' => 'ऑटोमोटिव और इंजीनियरिंग', 'pa' => 'ਆਟੋਮੋਟਿਵ ਅਤੇ ਇੰਜੀਨੀਅਰਿੰਗ', 'mr' => 'ऑटोमोटिव्ह आणि इंजिनिअरिंग', 'gu' => 'ઓટોમોટિવ અને એન્જિનિયરિંગ'],
                 'tagline' => ['en' => 'Just-in-time, every time the line needs it.', 'hi' => 'जस्ट-इन-टाइम, जब भी लाइन को ज़रूरत हो।'],
                 'summary' => [
@@ -191,7 +191,7 @@ class IndustriesSeeder extends Seeder
     {
         return [
             [
-                'slug' => 'generics-maker-cuts-transit-time', 'industry' => 'pharma-healthcare', 'service' => 'cold-chain', 'image' => 'fleet-front', 'is_featured' => true,
+                'slug' => 'generics-maker-cuts-transit-time', 'industry' => 'pharma-healthcare', 'service' => 'cold-chain', 'image' => 'svc-cold-chain', 'is_featured' => true,
                 'title' => ['en' => 'A generics maker cut North-South transit from 3 days to 2, with zero excursions', 'hi' => 'एक जेनेरिक दवा निर्माता का उत्तर-दक्षिण ट्रांज़िट 3 दिन से 2 दिन, बिना किसी तापमान चूक के'],
                 'client_alias' => 'Top-10 Indian generics manufacturer',
                 'summary' => ['en' => 'Re-engineering the Baddi → Hyderabad → Chennai reefer lane with team drivers and a pre-cooled relay at our Nagpur hub.', 'hi' => 'टीम ड्राइवर और नागपुर हब पर प्री-कूल्ड रिले से बद्दी → हैदराबाद → चेन्नई रीफर रूट को नए सिरे से बनाया।'],
@@ -207,7 +207,7 @@ class IndustriesSeeder extends Seeder
                 'published_on' => '2026-08-14',
             ],
             [
-                'slug' => 'fmcg-festive-peak', 'industry' => 'fmcg', 'service' => 'ftl', 'image' => 'yard-docks', 'is_featured' => true,
+                'slug' => 'fmcg-festive-peak', 'industry' => 'fmcg', 'service' => 'ftl', 'image' => 'ind-fmcg', 'is_featured' => true,
                 'title' => ['en' => 'An FMCG brand shipped 2.1× festive volume without a single stock-out', 'hi' => 'एक FMCG ब्रांड ने त्योहारी सीज़न में 2.1 गुना वॉल्यूम बिना किसी स्टॉक-आउट के भेजा'],
                 'client_alias' => 'National packaged-foods brand',
                 'summary' => ['en' => 'Surge capacity planning across 11 depots for the Navratri–Diwali peak.'],
@@ -223,7 +223,7 @@ class IndustriesSeeder extends Seeder
                 'published_on' => '2026-01-20',
             ],
             [
-                'slug' => 'd2c-returns-48-hours', 'industry' => 'e-commerce', 'service' => 'warehousing', 'image' => 'yard-empty', 'is_featured' => true,
+                'slug' => 'd2c-returns-48-hours', 'industry' => 'e-commerce', 'service' => 'warehousing', 'image' => 'ind-ecommerce', 'is_featured' => true,
                 'title' => ['en' => 'A D2C fashion label got returns back on sale in 48 hours instead of 11 days', 'hi' => 'एक D2C फैशन ब्रांड के रिटर्न 11 दिन की जगह 48 घंटे में फिर से बिक्री के लिए तैयार'],
                 'client_alias' => 'Fast-growing D2C apparel brand',
                 'summary' => ['en' => 'Moving fulfilment and returns into one BAAZ centre near Bhiwandi.'],
@@ -239,7 +239,7 @@ class IndustriesSeeder extends Seeder
                 'published_on' => '2026-05-03',
             ],
             [
-                'slug' => 'auto-milk-run-jit', 'industry' => 'automotive', 'service' => 'ftl', 'image' => 'fleet-side', 'is_featured' => false,
+                'slug' => 'auto-milk-run-jit', 'industry' => 'automotive', 'service' => 'ftl', 'image' => 'ind-auto', 'is_featured' => false,
                 'title' => ['en' => 'A tier-1 supplier reached 99.6% JIT slot adherence at a Manesar assembly plant', 'hi' => 'एक टियर-1 सप्लायर ने मानेसर प्लांट पर 99.6% JIT स्लॉट पालन हासिल किया'],
                 'client_alias' => 'Tier-1 auto components supplier',
                 'summary' => ['en' => 'A control-tower-run milk-run network of 24 suppliers feeding one line.'],
@@ -255,7 +255,7 @@ class IndustriesSeeder extends Seeder
                 'published_on' => '2025-11-08',
             ],
             [
-                'slug' => 'hospital-chain-express', 'industry' => 'pharma-healthcare', 'service' => 'express', 'image' => 'road-truck', 'is_featured' => false,
+                'slug' => 'hospital-chain-express', 'industry' => 'pharma-healthcare', 'service' => 'express', 'image' => 'svc-express', 'is_featured' => false,
                 'title' => ['en' => 'A hospital chain cut emergency stock-outs by 82% with next-day express', 'hi' => 'एक अस्पताल चेन के इमरजेंसी स्टॉक-आउट नेक्स्ट-डे एक्सप्रेस से 82% कम'],
                 'client_alias' => 'Multi-city hospital chain (34 hospitals)',
                 'summary' => ['en' => 'Central pharmacy replenishment to 34 hospitals with next-day air express.'],
@@ -270,7 +270,7 @@ class IndustriesSeeder extends Seeder
                 'published_on' => '2026-03-11',
             ],
             [
-                'slug' => 'exporter-customs-clearance', 'industry' => 'automotive', 'service' => 'customs', 'image' => 'gate-barrier', 'is_featured' => false,
+                'slug' => 'exporter-customs-clearance', 'industry' => 'automotive', 'service' => 'customs', 'image' => 'svc-customs', 'is_featured' => false,
                 'title' => ['en' => 'An engineering exporter cut port dwell time from 5.5 days to 2', 'hi' => 'एक इंजीनियरिंग एक्सपोर्टर का पोर्ट पर रुकने का समय 5.5 दिन से 2 दिन'],
                 'client_alias' => 'Engineering goods exporter, Pune',
                 'summary' => ['en' => 'Pre-filed shipping bills, AEO facilitation and our own port trailers at Nhava Sheva.'],

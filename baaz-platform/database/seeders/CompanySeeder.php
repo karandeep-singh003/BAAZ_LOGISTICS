@@ -131,7 +131,7 @@ class CompanySeeder extends Seeder
     {
         $rows = [
             // code, name, category, tonnes, ft, cft, ₹/km, min, own, attached, reefer, ev, image
-            ['ev-van', 'Electric cargo van', 'ev', 0.75, 7, 180, 16, 1200, 320, 0, false, true, null],
+            ['ev-van', 'Electric cargo van', 'ev', 0.75, 7, 180, 16, 1200, 320, 0, false, true, 'esg-ev'],
             ['14ft', '14 ft LCV (Eicher 14)', 'lcv', 4, 14, 650, 32, 4500, 210, 520, false, false, null],
             ['17ft', '17 ft MCV', 'mcv', 7, 17, 900, 38, 6000, 140, 610, false, false, null],
             ['19ft', '19 ft MCV', 'mcv', 9, 19, 1100, 42, 7000, 120, 480, false, false, null],
@@ -155,13 +155,13 @@ class CompanySeeder extends Seeder
     {
         $rows = [
             ['BAAZ Gurugram Mega Hub', 'Gurugram', 'Haryana', 'hub', 610000, 96, ['Automated sortation', 'WMS + TMS', '24×7 CCTV', 'Fire NOC', 'Solar 2.1 MWp'], null, 'yard-docks'],
-            ['BAAZ Bhiwandi Fulfilment Centre', 'Bhiwandi', 'Maharashtra', 'warehouse', 820000, 74, ['Multi-client', 'Mezzanine pick floor', 'Returns processing', 'Solar 1.6 MWp'], null, 'yard-empty'],
+            ['BAAZ Bhiwandi Fulfilment Centre', 'Bhiwandi', 'Maharashtra', 'warehouse', 820000, 74, ['Multi-client', 'Mezzanine pick floor', 'Returns processing', 'Solar 1.6 MWp'], null, 'svc-warehousing'],
             ['BAAZ Hosur Auto Park', 'Hosur', 'Tamil Nadu', 'warehouse', 340000, 38, ['JIT staging', 'RFID bin pool', 'OEM-audited'], null, 'gate-barrier'],
             ['BAAZ Bilaspur (Haryana) Cross-dock', 'Bilaspur, Gurugram', 'Haryana', 'cross-dock', 280000, 112, ['Through-put 1,800 t/day', 'Line-haul gateway'], null, 'yard-docks'],
-            ['BAAZ Pharma Cold Centre, Hyderabad', 'Hyderabad', 'Telangana', 'cold-storage', 120000, 18, ['2–8 °C and 15–25 °C chambers', 'GDP validated', 'Back-up power 100%'], '−25 °C to +25 °C', 'fleet-cab'],
-            ['BAAZ Chennai Bonded Warehouse', 'Chennai', 'Tamil Nadu', 'bonded', 160000, 22, ['Customs bonded', 'FTWZ adjacent', 'AEO facilitation'], null, 'fleet-rear'],
+            ['BAAZ Pharma Cold Centre, Hyderabad', 'Hyderabad', 'Telangana', 'cold-storage', 120000, 18, ['2–8 °C and 15–25 °C chambers', 'GDP validated', 'Back-up power 100%'], '−25 °C to +25 °C', 'svc-cold-chain'],
+            ['BAAZ Chennai Bonded Warehouse', 'Chennai', 'Tamil Nadu', 'bonded', 160000, 22, ['Customs bonded', 'FTWZ adjacent', 'AEO facilitation'], null, 'svc-customs'],
             ['BAAZ Kolkata Hub', 'Kolkata', 'West Bengal', 'hub', 210000, 48, ['North-East gateway', 'Rail-road transfer'], null, 'road-truck'],
-            ['BAAZ Ahmedabad (Changodar) DC', 'Ahmedabad', 'Gujarat', 'warehouse', 300000, 40, ['FMCG multi-client', 'Mundra port connect'], null, 'fleet-side'],
+            ['BAAZ Ahmedabad (Changodar) DC', 'Ahmedabad', 'Gujarat', 'warehouse', 300000, 40, ['FMCG multi-client', 'Mundra port connect'], null, 'ind-fmcg'],
         ];
         foreach ($rows as $i => [$name, $city, $state, $type, $area, $docks, $features, $temp, $image]) {
             Facility::updateOrCreate(['name' => $name], compact('city', 'state', 'type', 'docks', 'features', 'image') + ['area_sqft' => $area, 'temperature_range' => $temp, 'sort' => $i + 1]);

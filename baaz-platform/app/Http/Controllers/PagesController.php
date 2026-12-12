@@ -148,6 +148,14 @@ class PagesController extends Controller
         return view('pages.developers');
     }
 
+    /** Unsplash photographers (public/images/site/credits.json, written by tools/web_images.py). */
+    public function credits(): View
+    {
+        $file = public_path('images/site/credits.json');
+
+        return view('pages.credits', ['credits' => is_file($file) ? json_decode(file_get_contents($file), true) : []]);
+    }
+
     public function legal(Page $page): View
     {
         abort_unless(in_array($page->slug, ['privacy', 'terms', 'cookies'], true), 404);

@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'kicker' => __('Industries'), 'image' => 'yard-docks',
+        'kicker' => __('Industries'), 'image' => 'ind-ecommerce',
         'title' => __('Logistics that understands your industry.'),
         'lead' => __('Every sector has its own rules: temperature, festive peaks, sale days, line-side slots. We have built a desk for each.'),
         'crumbs' => [[__('Industries'), null]],
