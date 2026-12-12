@@ -5,8 +5,8 @@
                                                     # -> assets/stock/unsplash/<name>.jpg + credits.json
 Then run: python3 tools/web_images.py  (makes the WebP sizes the site uses).
 
-Licence: Unsplash License (free for commercial use, no permission needed). Each pick triggers the API's
-download endpoint as the API guidelines require, and the photographer is credited on /legal/credits.
+Licence: Unsplash License (free for commercial use, no permission or credit needed). Photos are self-hosted.
+Each pick triggers the API's download endpoint; credits.json is kept as an internal licence record only.
 """
 import json, sys, urllib.parse, urllib.request
 from pathlib import Path

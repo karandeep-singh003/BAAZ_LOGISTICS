@@ -32,7 +32,6 @@ $public = function () {
     Route::get('/branches/{branch}', [PagesController::class, 'branch'])->name('branches.show');
     Route::get('/developers', [PagesController::class, 'developers'])->name('developers');
     Route::get('/legal/{page}', [PagesController::class, 'legal'])->name('legal');
-    Route::get('/photo-credits', [PagesController::class, 'credits'])->name('credits');
 
     Route::get('/track', [ToolsController::class, 'track'])->name('track');
     Route::get('/quote', [ToolsController::class, 'quote'])->name('quote');

@@ -16,7 +16,7 @@ class PublicSiteTest extends TestCase
             '/case-studies', '/case-studies/generics-maker-cuts-transit-time', '/about', '/certifications', '/sustainability',
             '/branches', '/branches/gurugram', '/branches/guwahati', '/developers', '/legal/privacy', '/legal/terms', '/legal/cookies',
             '/track', '/quote', '/rfq', '/pickup', '/partner-with-us', '/careers', '/careers/heavy-vehicle-driver-ludhiana',
-            '/contact', '/privacy-request', '/photo-credits', '/portal/login',
+            '/contact', '/privacy-request', '/portal/login',
         ]);
     }
 

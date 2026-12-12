@@ -54,9 +54,6 @@ def main() -> None:
         if name not in RENDERS:
             save(Image.open(path).convert('RGB'), name)
             print('ok', name, '<- stock')
-    credits = ROOT / 'assets/stock/unsplash/credits.json'
-    if credits.exists():  # shown on /photo-credits
-        (OUT / 'credits.json').write_text(credits.read_text())
 
 
 if __name__ == '__main__':
