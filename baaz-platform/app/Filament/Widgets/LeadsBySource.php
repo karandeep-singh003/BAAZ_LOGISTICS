@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+use App\Models\Lead;
+use Filament\Widgets\ChartWidget;
+
+/** Which campaigns and pages bring enquiries (first-touch attribution, last 60 days). */
+class LeadsBySource extends ChartWidget
+{
+    protected static ?int $sort = 2;
+
+    protected ?string $heading = 'Leads by source (60 days)';
+
+    protected ?string $description = 'First-touch UTM source; hot leads in red.';
+
+    protected function getType(): string
+    {
+        return 'bar';
+    }
+
+    protected function getData(): array
+    {
+        $rows = Lead::where('created_at', '>=', now()->subDays(60))
+            ->selectRaw("coalesce(utm_source, 'direct') src, count(*) total, sum(grade = 'hot') hot")
+            ->groupBy('src')->orderByDesc('total')->get();
+
+        return [
+            'labels' => $rows->pluck('src')->all(),
+            'datasets' => [
+                ['label' => 'All leads', 'data' => $rows->pluck('total')->map(fn ($v) => (int) $v)->all(), 'backgroundColor' => '#0b2a6b'],
+                ['label' => 'Hot', 'data' => $rows->pluck('hot')->map(fn ($v) => (int) $v)->all(), 'backgroundColor' => '#d64545'],
+            ],
+        ];
+    }
+}

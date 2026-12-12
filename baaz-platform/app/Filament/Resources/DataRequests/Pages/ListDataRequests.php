@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Resources\DataRequests\Pages;
+
+use App\Filament\Resources\DataRequests\DataRequestResource;
+use Filament\Actions\CreateAction;
+use Filament\Resources\Pages\ListRecords;
+
+class ListDataRequests extends ListRecords
+{
+    protected static string $resource = DataRequestResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            CreateAction::make(),
+        ];
+    }
+}

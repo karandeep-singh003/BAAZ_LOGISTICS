@@ -4,3 +4,10 @@ dist
 tools/.cache
 cinematic/**/*.blend
 cinematic/**/*.blend1
+.DS_Store
+cinematic/step4/*/
+
+# local PHP / MySQL toolchain + credentials (never commit)
+.devtools/
+# 104 MB of film frames: copied from public/frames by tools/sync_frames.sh
+baaz-platform/public/frames/
