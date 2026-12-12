@@ -132,7 +132,7 @@ class OperationsSeeder extends Seeder
             $progress < 1.0 => 'out_for_delivery',
             default => 'delivered',
         };
-        $delivered = $status === 'delivered' ? $eta->copy()->subHours(mt_rand(-20, 30)) : null;
+        $delivered = $status === 'delivered' ? $eta->copy()->subHours(mt_rand(-2, 30)) : null;
         if ($delivered && $delivered->greaterThan($now)) {
             $delivered = $now->copy()->subHours(mt_rand(1, 10));
         }
@@ -200,7 +200,7 @@ class OperationsSeeder extends Seeder
 
         $span = max(6, $pickup->diffInHours($s->expected_delivery_at, true));
         $rows = [
-            ['booked', $origin, 'Shipment booked via '.ucfirst($s->booking_source).'; pickup scheduled', $s->booked_at],
+            ['booked', $origin, 'Shipment booked via '.['portal' => 'customer portal', 'api' => 'API', 'sales' => 'BAAZ sales team', 'web' => 'website'][$s->booking_source].'; pickup scheduled', $s->booked_at],
             ['picked_up', $origin, 'Picked up from consignor; '.$s->pieces.' pcs, '.number_format($s->actual_weight, 1).' kg', $pickup],
             ['in_transit', $origin, 'Departed '.$origin.' hub on line-haul'.($s->vehicle_number ? ' ('.$s->vehicle_number.')' : ''), $pickup->copy()->addHours((int) ($span * 0.12))],
         ];

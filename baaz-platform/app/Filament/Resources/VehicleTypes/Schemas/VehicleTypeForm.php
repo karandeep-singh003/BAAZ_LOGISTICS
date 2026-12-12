@@ -15,7 +15,7 @@ class VehicleTypeForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Vehicle')->columns(4)->schema([
+            Section::make('Vehicle')->columnSpanFull()->columns(4)->schema([
                 TextInput::make('code')->required()->unique(ignoreRecord: true),
                 Select::make('category')->options(['ev' => 'Electric', 'lcv' => 'LCV', 'mcv' => 'MCV', 'hcv' => 'HCV', 'trailer' => 'Trailer', 'reefer' => 'Reefer'])->required(),
                 TextInput::make('capacity_tonnes')->numeric()->suffix('t')->required(),

@@ -15,7 +15,7 @@ class CertificationForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make()->columns(3)->schema([
+            Section::make()->columnSpanFull()->columns(3)->schema([
                 TextInput::make('name')->required(),
                 TextInput::make('issuer'),
                 TextInput::make('certificate_no'),

@@ -12,7 +12,7 @@ class MilestoneForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make()->columns(2)->schema([
+            Section::make()->columnSpanFull()->columns(2)->schema([
                 TextInput::make('year')->numeric()->required()->minValue(1950)->maxValue(2100),
                 TextInput::make('sort')->numeric()->default(0),
             ]),

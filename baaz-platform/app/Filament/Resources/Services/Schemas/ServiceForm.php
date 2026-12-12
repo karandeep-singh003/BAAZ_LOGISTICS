@@ -14,7 +14,7 @@ class ServiceForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Basics')->columns(3)->schema([
+            Section::make('Basics')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('slug')->required()->unique(ignoreRecord: true)->helperText('URL: /services/{slug}'),
                 TextInput::make('code')->required()->unique(ignoreRecord: true)->helperText('Internal code, e.g. ftl'),
                 TextInput::make('icon')->helperText('Bootstrap icon name, e.g. truck-front'),

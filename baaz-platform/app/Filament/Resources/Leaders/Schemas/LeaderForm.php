@@ -14,7 +14,7 @@ class LeaderForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make()->columns(3)->schema([
+            Section::make()->columnSpanFull()->columns(3)->schema([
                 TextInput::make('name')->required(),
                 TextInput::make('initials')->maxLength(4)->helperText('Shown until a photo is uploaded'),
                 TextInput::make('linkedin')->url(),

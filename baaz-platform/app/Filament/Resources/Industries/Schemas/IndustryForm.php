@@ -16,7 +16,7 @@ class IndustryForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Basics')->columns(3)->schema([
+            Section::make('Basics')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('slug')->required()->unique(ignoreRecord: true),
                 TextInput::make('icon')->helperText('Bootstrap icon name'),
                 Select::make('image')->options(ServiceForm::images())->searchable(),

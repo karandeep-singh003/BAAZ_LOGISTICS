@@ -16,12 +16,12 @@ class LeadForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Pipeline')->columns(3)->schema([
+            Section::make('Pipeline')->columnSpanFull()->columns(3)->schema([
                 Select::make('status')->options(self::STATUSES)->required(),
                 TextInput::make('assigned_to')->label('Owner'),
                 Select::make('grade')->options(['hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold']),
             ]),
-            Section::make('Contact')->columns(3)->schema([
+            Section::make('Contact')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('reference')->disabled(),
                 Select::make('type')->options(['rfq' => 'RFQ', 'quote' => 'Instant quote', 'contact' => 'Contact', 'callback' => 'Callback'])->required(),
                 TextInput::make('name')->required(),
@@ -32,7 +32,7 @@ class LeadForm
                 TextInput::make('industry'),
                 TextInput::make('service_code')->label('Service'),
             ]),
-            Section::make('Requirement')->columns(3)->schema([
+            Section::make('Requirement')->columnSpanFull()->columns(3)->schema([
                 TagsInput::make('lanes')->columnSpan(3),
                 TextInput::make('monthly_volume'),
                 TextInput::make('frequency'),

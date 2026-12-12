@@ -12,7 +12,7 @@ class EsgMetricForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make()->columns(3)->schema([
+            Section::make()->columnSpanFull()->columns(3)->schema([
                 TextInput::make('key')->required()->unique(ignoreRecord: true),
                 TextInput::make('value')->required(),
                 TextInput::make('unit'),

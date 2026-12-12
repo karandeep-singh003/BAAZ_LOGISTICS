@@ -61,7 +61,7 @@
                             __('Address') => $s->consignee_address, __('Pieces') => $s->pieces, __('Actual weight') => number_format($s->actual_weight, 1).' kg',
                             __('Chargeable weight') => number_format($s->chargeable_weight, 1).' kg', __('Declared value') => inr($s->declared_value),
                             __('Invoice no.') => $s->invoice_number, __('Vehicle') => $s->vehicle_number ? $s->vehicle_number.' · '.tr($s->vehicleType, 'name') : null,
-                            __('Temperature') => $s->temperature_range, __('Booked via') => ucfirst($s->booking_source), __('POD signed by') => $s->pod_received_by,
+                            __('Temperature') => $s->temperature_range, __('Booked via') => ['portal' => __('Customer portal'), 'api' => 'API', 'sales' => __('Sales'), 'web' => __('Public website')][$s->booking_source] ?? $s->booking_source, __('POD signed by') => $s->pod_received_by,
                         ] as $k => $v)
                             @if ($v !== null && $v !== '')<dt class="col-5 text-steel fw-normal">{{ $k }}</dt><dd class="col-7">{{ $v }}</dd>@endif
                         @endforeach

@@ -17,7 +17,7 @@ class BranchForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Location')->columns(3)->schema([
+            Section::make('Location')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('name')->required(),
                 TextInput::make('slug')->required()->unique(ignoreRecord: true)->helperText('URL: /branches/{slug}'),
                 Select::make('type')->options(['hq' => 'Head office', 'hub' => 'Hub', 'branch' => 'Branch'])->required(),
@@ -30,7 +30,7 @@ class BranchForm
                 TextInput::make('lng')->numeric()->required(),
                 TextInput::make('area_sqft')->numeric(),
             ]),
-            Section::make('Contact')->columns(3)->schema([
+            Section::make('Contact')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('phone')->required(),
                 TextInput::make('email')->email(),
                 TextInput::make('whatsapp'),

@@ -15,7 +15,7 @@ class JobOpeningForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Job')->columns(3)->schema([
+            Section::make('Job')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('slug')->required()->unique(ignoreRecord: true),
                 Select::make('category')->options(['driver' => 'Driver', 'warehouse' => 'Warehouse', 'operations' => 'Operations', 'corporate' => 'Corporate'])->required(),
                 TextInput::make('department')->required(),

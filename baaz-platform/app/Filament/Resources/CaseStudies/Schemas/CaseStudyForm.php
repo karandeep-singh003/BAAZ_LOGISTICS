@@ -17,7 +17,7 @@ class CaseStudyForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Case')->columns(3)->schema([
+            Section::make('Case')->columnSpanFull()->columns(3)->schema([
                 TextInput::make('slug')->required()->unique(ignoreRecord: true),
                 TextInput::make('client_alias')->required()->helperText('Anonymised: "Top-10 generics manufacturer"'),
                 Select::make('image')->options(ServiceForm::images()),
@@ -28,7 +28,7 @@ class CaseStudyForm
                 Toggle::make('is_featured')->label('Feature on home page'),
                 Toggle::make('is_active')->label('Published')->default(true),
             ]),
-            Section::make('Results: the numbers')->schema([
+            Section::make('Results: the numbers')->columnSpanFull()->schema([
                 Repeater::make('results')->schema([
                     TextInput::make('label')->required()->placeholder('Transit time'),
                     TextInput::make('before')->required()->placeholder('3 days'),

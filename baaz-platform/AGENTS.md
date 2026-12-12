@@ -1,47 +1,12 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# BAAZ platform: notes for developers and AI agents
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
-
-## Prerequisites
-
-Verify that PHP and Composer are available:
-
-```sh
-php -v
-composer -V
-```
-
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
-
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- PHP, Composer and MySQL are **local to the project** in `../.devtools` (no system install, no shell-profile changes).
+  Use them per command: `PATH="$PWD/../.devtools/bin:$PATH" PHP_INI_SCAN_DIR="$PWD/../.devtools/bin" php artisan …`.
+  Start MySQL with `bash ../.devtools/start.sh`. Do not run `php.new` installers or `laravel/boost`.
+- Stack: Laravel 13, MySQL 8.4, Bootstrap 5 (Sass) + vanilla JS modules, Filament 5 admin, Sanctum API.
+- Content is translatable JSON (spatie/laravel-translatable); UI strings in `lang/*.json`
+  (`tools/extract_strings.py`, `tools/build_lang.py`, `tools/check_lang.py`).
+- The cache store refuses to unserialize objects (`cache.serializable_classes = false`): cache arrays only.
+- Filament closures receive parameters **by name** (`$query`, `$record`, `$state`, `$get`).
+- Every change: `php artisan test` (72 feature tests, MySQL database `baaz_test`) and `npm run build`.
+- Integrations (Razorpay, WhatsApp, SMS, CRM/ERP/TMS) are placeholders driven by `.env`: see `../docs/platform/INTEGRATIONS.md`.
