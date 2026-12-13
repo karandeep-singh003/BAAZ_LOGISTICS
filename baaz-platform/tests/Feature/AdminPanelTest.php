@@ -51,6 +51,28 @@ class AdminPanelTest extends TestCase
             ->assertMountedActionModalSee([$lead->reference, 'Requirement', 'Source']);
     }
 
+    public function test_flat_cards_are_grouped_into_sections_for_every_resource(): void
+    {
+        $this->actingAs($this->admin());
+        $failures = [];
+        foreach (\Filament\Facades\Filament::getPanel('admin')->getResources() as $resource) {
+            $record = $resource::getModel()::query()->first();
+            $list = $resource::getPages()['index']->getPage();
+            if (! $record) {
+                continue;
+            }
+            try {
+                \Livewire\Livewire::test($list)->mountTableAction('view', $record)->assertMountedActionModalSee(['Edit']);
+            } catch (\Throwable $e) {
+                $failures[] = class_basename($resource).': '.substr($e->getMessage(), 0, 160);
+            }
+        }
+        $this->assertSame([], $failures, implode("\n", $failures));
+        $log = \App\Models\NotificationLog::first();
+        \Livewire\Livewire::test(\App\Filament\Resources\NotificationLogs\Pages\ListNotificationLogs::class)
+            ->mountTableAction('view', $log)->assertMountedActionModalSee(['Details', 'Status & numbers', 'Dates']);
+    }
+
     public function test_operations_staff_get_the_card_without_admin_only_edit(): void
     {
         $ops = \App\Models\User::where('email', 'gurpreet.kaur@baazlogistics.in')->first();
