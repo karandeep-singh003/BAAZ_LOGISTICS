@@ -22,7 +22,7 @@ PHP, Composer and MySQL live in `../.devtools` (nothing installed system-wide; d
 ```bash
 export PATH="$PWD/../.devtools/bin:$PWD/../.devtools/mysql/bin:$PATH" PHP_INI_SCAN_DIR="$PWD/../.devtools/bin"
 php artisan migrate:fresh --seed   # reset to the demo dataset
-php artisan test                   # 72 feature tests against MySQL (database baaz_test)
+php artisan test                   # 102 feature tests against MySQL (database baaz_test)
 npm run build                      # rebuild CSS/JS after changing resources/
 ```
 

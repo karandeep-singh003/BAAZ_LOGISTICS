@@ -1,0 +1,51 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:decisions",
+      "color": {
+        "a": 1,
+        "rgb": 15969867
+      }
+    },
+    {
+      "query": "path:logs",
+      "color": {
+        "a": 1,
+        "rgb": 3112401
+      }
+    },
+    {
+      "query": "path:knowledge",
+      "color": {
+        "a": 1,
+        "rgb": 2071915
+      }
+    },
+    {
+      "query": "file:context",
+      "color": {
+        "a": 1,
+        "rgb": 732779
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": -1,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 1.1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 2.0399857348073756,
+  "close": false
+}

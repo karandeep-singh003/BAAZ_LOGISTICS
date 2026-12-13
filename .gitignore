@@ -11,3 +11,8 @@ cinematic/step4/*/
 .devtools/
 # 104 MB of film frames: copied from public/frames by tools/sync_frames.sh
 baaz-platform/public/frames/
+
+# OS / editor
+*.log
+.idea/
+.vscode/
