@@ -16,3 +16,11 @@ baaz-platform/public/frames/
 *.log
 .idea/
 .vscode/
+
+# brochure build output (large / third-party reference)
+brochure/shots/
+brochure/reference/
+brochure/preview/
+brochure/screenshots/
+brochure/*.pdf
+brochure/*.html

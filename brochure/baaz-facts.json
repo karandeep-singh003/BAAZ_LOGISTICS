@@ -1,0 +1,1709 @@
+{
+    "company": {
+        "name": "BAAZ Logistics",
+        "legal_name": "BAAZ Logistics Private Limited",
+        "tagline": "Built for the long road.",
+        "cin": "U63030HR2009PTC000000",
+        "gstin": "06ABCDE1234F1Z5",
+        "founded": 2009,
+        "hq_city": "Gurugram",
+        "address": "BAAZ House, Plot 42, Sector 37, Pace City II, Gurugram, Haryana 122001",
+        "phone": "1800 210 2229",
+        "phone_hours": "Mon–Sat, 8 AM – 9 PM",
+        "email": "hello@baazlogistics.in",
+        "sales_email": "sales@baazlogistics.in",
+        "careers_email": "careers@baazlogistics.in",
+        "whatsapp": "+91 98100 00000",
+        "grievance_officer": {
+            "name": "Ritu Malhotra",
+            "title": "Grievance Officer & Data Protection Contact",
+            "email": "privacy@baazlogistics.in",
+            "phone": "+91 124 400 0199",
+            "response_days": 30
+        },
+        "social": {
+            "linkedin": "#",
+            "youtube": "#",
+            "instagram": "#"
+        }
+    },
+    "settings": {
+        "stat_years": {
+            "label": "years on the road",
+            "value": "17"
+        },
+        "stat_hubs": {
+            "label": "sorting hubs",
+            "value": "48"
+        },
+        "stat_branches": {
+            "label": "branches",
+            "value": "312"
+        },
+        "stat_pincodes": {
+            "label": "pincodes served",
+            "value": "19,000+"
+        },
+        "stat_fleet": {
+            "label": "own vehicles",
+            "value": "1,250+"
+        },
+        "stat_partner_fleet": {
+            "label": "partner trucks",
+            "value": "3,800"
+        },
+        "stat_warehouse": {
+            "label": "sq ft warehousing",
+            "value": "4.2M"
+        },
+        "stat_ontime": {
+            "label": "on-time delivery",
+            "value": "96.4%"
+        },
+        "stat_clients": {
+            "label": "business customers",
+            "value": "2,600+"
+        },
+        "stat_shipments": {
+            "label": "shipments a year",
+            "value": "38 lakh"
+        },
+        "stat_people": {
+            "label": "people",
+            "value": "6,400"
+        },
+        "stat_states": {
+            "label": "states & UTs",
+            "value": "28"
+        },
+        "hero_captions": [
+            {
+                "to": 0.07,
+                "body": "Scroll to follow one of our trucks home.",
+                "from": 0,
+                "title": "Built for the long road.",
+                "kicker": "BAAZ LOGISTICS"
+            },
+            {
+                "to": 0.28,
+                "body": "",
+                "from": 0.13,
+                "title": "Every load, every mile, tracked.",
+                "kicker": "On the highway"
+            },
+            {
+                "to": 0.5,
+                "body": "",
+                "from": 0.39,
+                "title": "On time. 96.4% of the time.",
+                "kicker": "Arriving"
+            },
+            {
+                "to": 0.63,
+                "body": "",
+                "from": 0.52,
+                "title": "One gate. Every truck accounted for.",
+                "kicker": "Secure entry"
+            },
+            {
+                "to": 0.92,
+                "body": "",
+                "from": 0.76,
+                "title": "Backed in. Bay 03. Right on time.",
+                "kicker": "Docking"
+            },
+            {
+                "to": 1.01,
+                "body": "Scroll on to see what we move.",
+                "from": 0.95,
+                "title": "This is BAAZ.",
+                "kicker": "Home base"
+            }
+        ],
+        "announcement": {
+            "en": "New: next-day express between 22 metros. Book by 6 PM.",
+            "hi": "नया: 22 मेट्रो के बीच नेक्स्ट-डे एक्सप्रेस। शाम 6 बजे तक बुक करें।"
+        },
+        "home_fleet_image": {
+            "image": "fleet-front"
+        }
+    },
+    "services": [
+        {
+            "title": "Full Truck Load (FTL)",
+            "tagline": "A dedicated truck, door to door, on your schedule.",
+            "summary": "From a 14 ft truck to a 40 ft trailer, BAAZ moves full loads across 650+ lanes with GPS-tracked vehicles, verified drivers and a placement guarantee: if we confirm a truck, it reports at your dock.",
+            "stats": [
+                {
+                    "label": "active lanes",
+                    "value": "650+"
+                },
+                {
+                    "label": "on-time delivery",
+                    "value": "96.4%"
+                },
+                {
+                    "label": "average placement",
+                    "value": "6 hrs"
+                }
+            ],
+            "features": [
+                {
+                    "text": "On 120+ trunk routes, guaranteed or the detention is on us.",
+                    "title": "Placement in 6 hours"
+                },
+                {
+                    "text": "Open, closed, container, high-cube and reefer bodies.",
+                    "title": "14 ft to 40 ft"
+                },
+                {
+                    "text": "Stoppage, route-deviation and border alerts in real time.",
+                    "title": "Live GPS + geofencing"
+                },
+                {
+                    "text": "Licence, background and alcohol checks before every contract.",
+                    "title": "Verified drivers"
+                },
+                {
+                    "text": "Signed proof of delivery in your portal within 2 hours.",
+                    "title": "Digital POD"
+                },
+                {
+                    "text": "Carrier-risk and owner-risk cover up to ₹5 crore per load.",
+                    "title": "Transit insurance"
+                }
+            ],
+            "image": "fleet-front",
+            "icon": "truck-front"
+        },
+        {
+            "title": "Part Truck Load (PTL)",
+            "tagline": "Pay only for the space your cargo uses.",
+            "summary": "Scheduled surface network with 48 hubs and fixed transit times. Ship from 20 kg to 5 tonnes, track every docket, and get your POD online.",
+            "stats": [
+                {
+                    "label": "sorting hubs",
+                    "value": "48"
+                },
+                {
+                    "label": "pincodes",
+                    "value": "19,000+"
+                },
+                {
+                    "label": "damage ratio",
+                    "value": "0.08%"
+                }
+            ],
+            "features": [
+                {
+                    "text": "Published TAT for every pincode pair, before you book.",
+                    "title": "Fixed transit times"
+                },
+                {
+                    "text": "Every carton scanned at pickup, hub and delivery.",
+                    "title": "Barcoded handling"
+                },
+                {
+                    "text": "Direct delivery to 11,400; partner network for the rest.",
+                    "title": "19,000+ pincodes"
+                },
+                {
+                    "text": "For modern trade, e-commerce FCs and hospitals.",
+                    "title": "Appointment delivery"
+                },
+                {
+                    "text": "Collect on delivery with remittance in 3 working days.",
+                    "title": "COD & to-pay"
+                },
+                {
+                    "text": "No disputes: every delivery is OTP- or signature-confirmed.",
+                    "title": "OTP-based POD"
+                }
+            ],
+            "image": "svc-ptl",
+            "icon": "boxes"
+        },
+        {
+            "title": "Express & Air Cargo",
+            "tagline": "Metro to metro by tomorrow.",
+            "summary": "Next-day delivery between 22 metros and 2-day delivery to 2,600 cities, using scheduled airline capacity and our own first- and last-mile vans.",
+            "stats": [
+                {
+                    "label": "next-day metros",
+                    "value": "22"
+                },
+                {
+                    "label": "cities in 48 hrs",
+                    "value": "2,600"
+                },
+                {
+                    "label": "on-time (air)",
+                    "value": "98.1%"
+                }
+            ],
+            "features": [
+                {
+                    "text": "Book by 6 PM, delivered next working day.",
+                    "title": "Next-day metros"
+                },
+                {
+                    "text": "In 12 cities, within 4 hours.",
+                    "title": "Same-day intra-city"
+                },
+                {
+                    "text": "IATA-trained staff for batteries, chemicals and samples.",
+                    "title": "DGR certified"
+                },
+                {
+                    "text": "Dedicated express lane at every hub.",
+                    "title": "Priority handling"
+                }
+            ],
+            "image": "svc-express",
+            "icon": "lightning-charge"
+        },
+        {
+            "title": "Warehousing & 3PL",
+            "tagline": "4.2 million sq ft, run on one WMS.",
+            "summary": "Grade-A, GST-compliant warehouses in 21 cities with inventory visibility down to the bin. Storage, pick-pack, kitting, returns and B2B + B2C fulfilment from the same stock.",
+            "stats": [
+                {
+                    "label": "sq ft",
+                    "value": "4.2M"
+                },
+                {
+                    "label": "cities",
+                    "value": "21"
+                },
+                {
+                    "label": "order accuracy",
+                    "value": "99.8%"
+                }
+            ],
+            "features": [
+                {
+                    "text": "FM2-rated, 12 m clear height, fire NOC and 24×7 CCTV.",
+                    "title": "Grade-A facilities"
+                },
+                {
+                    "text": "Live stock, batch and expiry in your portal.",
+                    "title": "Bin-level visibility"
+                },
+                {
+                    "text": "Barcode-driven picking with 2-step verification.",
+                    "title": "99.8% order accuracy"
+                },
+                {
+                    "text": "B2B, marketplace and D2C orders from one inventory.",
+                    "title": "Omnichannel"
+                },
+                {
+                    "text": "Kitting, labelling, re-packing and quality checks.",
+                    "title": "Value-added services"
+                },
+                {
+                    "text": "Customs-bonded space in Chennai and Mumbai.",
+                    "title": "Bonded & FTWZ"
+                }
+            ],
+            "image": "svc-warehousing",
+            "icon": "buildings"
+        },
+        {
+            "title": "Cold Chain Logistics",
+            "tagline": "−25 °C to +25 °C, logged every minute.",
+            "summary": "GDP-compliant reefer trucks and cold rooms for vaccines, biologics, dairy and frozen foods, with continuous temperature logging and excursion alerts.",
+            "stats": [
+                {
+                    "label": "reefer vehicles",
+                    "value": "180"
+                },
+                {
+                    "label": "excursion rate",
+                    "value": "0.3%"
+                },
+                {
+                    "label": "cold warehouses",
+                    "value": "6"
+                }
+            ],
+            "features": [
+                {
+                    "text": "Validated lanes and SOPs audited by pharma clients.",
+                    "title": "GDP compliant"
+                },
+                {
+                    "text": "Dual calibrated loggers on every reefer.",
+                    "title": "Minute-level logging"
+                },
+                {
+                    "text": "Driver call + customer alert within 2 minutes.",
+                    "title": "Excursion alerts"
+                },
+                {
+                    "text": "Delivered with the POD for QA release.",
+                    "title": "Temperature report"
+                }
+            ],
+            "image": "svc-cold-chain",
+            "icon": "thermometer-snow"
+        },
+        {
+            "title": "Freight Forwarding",
+            "tagline": "Ocean and air freight, one partner end to end.",
+            "summary": "FCL, LCL and air freight from Nhava Sheva, Mundra, Chennai and Delhi to 140 countries, with door delivery handled by our own trucks in India.",
+            "stats": [
+                {
+                    "label": "countries",
+                    "value": "140"
+                },
+                {
+                    "label": "TEUs a year",
+                    "value": "18,500"
+                },
+                {
+                    "label": "gateway ports",
+                    "value": "4"
+                }
+            ],
+            "features": [
+                {
+                    "text": "Weekly consolidations to the Gulf, Europe, USA and SE Asia.",
+                    "title": "FCL & LCL"
+                },
+                {
+                    "text": "Consol and charter options for urgent cargo.",
+                    "title": "Air freight"
+                },
+                {
+                    "text": "Port connections with our own container trailers.",
+                    "title": "Inland haulage"
+                },
+                {
+                    "text": "Container and flight milestones in the same portal.",
+                    "title": "Single visibility"
+                }
+            ],
+            "image": "svc-forwarding",
+            "icon": "globe-central-south-asia"
+        },
+        {
+            "title": "Customs Clearance",
+            "tagline": "Licensed brokers, AEO-certified, cleared in hours.",
+            "summary": "Licensed customs brokers at 9 ports, ICDs and air cargo complexes. Import and export filings on ICEGATE, duty optimisation and AEO-T2 facilitation.",
+            "stats": [
+                {
+                    "label": "customs locations",
+                    "value": "9"
+                },
+                {
+                    "label": "avg import clearance",
+                    "value": "26 hrs"
+                },
+                {
+                    "label": "filings a year",
+                    "value": "42,000"
+                }
+            ],
+            "features": [
+                {
+                    "text": "Faster clearance with fewer physical inspections.",
+                    "title": "AEO-T2 certified"
+                },
+                {
+                    "text": "Nhava Sheva, Mundra, Chennai, Kolkata, ICD Tughlakabad and more.",
+                    "title": "9 locations"
+                },
+                {
+                    "text": "HSN reviews, FTA origin claims and drawback.",
+                    "title": "Duty optimisation"
+                },
+                {
+                    "text": "BIS, FSSAI, CDSCO and WPC licences coordinated.",
+                    "title": "Compliance desk"
+                }
+            ],
+            "image": "svc-customs",
+            "icon": "file-earmark-check"
+        }
+    ],
+    "industries": [
+        {
+            "title": "Pharma & Healthcare",
+            "tagline": "Every degree accounted for. Every batch traceable.",
+            "summary": "We move temperature-sensitive medicines, vaccines, APIs and medical devices for 60+ pharma companies, under GDP-validated processes that pass client and regulatory audits.",
+            "stats": [
+                {
+                    "label": "pharma clients",
+                    "value": "60+"
+                },
+                {
+                    "label": "excursion rate",
+                    "value": "0.3%"
+                },
+                {
+                    "label": "audit pass rate (FY25)",
+                    "value": "100%"
+                }
+            ],
+            "challenges": [
+                {
+                    "text": "Summer peaks above 45 °C on North India highways.",
+                    "title": "Temperature excursions"
+                },
+                {
+                    "text": "Every handover must be documented and retrievable.",
+                    "title": "Regulatory audits"
+                },
+                {
+                    "text": "FEFO dispatch and batch recall readiness.",
+                    "title": "Near-expiry stock"
+                },
+                {
+                    "text": "Tight receiving slots at hospitals and C&F agents.",
+                    "title": "Hospital delivery windows"
+                }
+            ],
+            "solutions": [
+                {
+                    "text": "Mapped and qualified for 2–8 °C and 15–25 °C.",
+                    "title": "Validated reefer lanes"
+                },
+                {
+                    "text": "FEFO picking, quarantine bins and recall in minutes.",
+                    "title": "Batch-level WMS"
+                },
+                {
+                    "text": "Ready for your QA release.",
+                    "title": "Temperature report with POD"
+                },
+                {
+                    "text": "QA-trained coordinators for deviations and CAPAs.",
+                    "title": "Dedicated pharma desk"
+                }
+            ],
+            "compliance": [
+                "GDP",
+                "Schedule M",
+                "WHO-GDP",
+                "CDSCO",
+                "21 CFR Part 11 data loggers"
+            ],
+            "image": "ind-pharma",
+            "icon": "capsule"
+        },
+        {
+            "title": "FMCG & Consumer Goods",
+            "tagline": "Full shelves, lean inventory, on-time to every distributor.",
+            "summary": "Primary and secondary distribution for food, beverage, personal-care and home-care brands: plant to depot, depot to distributor and direct to modern trade.",
+            "stats": [
+                {
+                    "label": "distributors served",
+                    "value": "4,000+"
+                },
+                {
+                    "label": "slot adherence",
+                    "value": "97%"
+                },
+                {
+                    "label": "avg. cost per case",
+                    "value": "−14%"
+                }
+            ],
+            "challenges": [
+                {
+                    "text": "Volumes double between Navratri and Diwali.",
+                    "title": "Festive-season peaks"
+                },
+                {
+                    "text": "Strict DC slots with penalties for misses.",
+                    "title": "Modern trade appointments"
+                },
+                {
+                    "text": "Cost per case decides margins.",
+                    "title": "Low ticket, high volume"
+                }
+            ],
+            "solutions": [
+                {
+                    "text": "3,800 partner trucks on call for peak season.",
+                    "title": "Surge capacity"
+                },
+                {
+                    "text": "97% modern-trade slot adherence.",
+                    "title": "Appointment desk"
+                },
+                {
+                    "text": "Multi-drop routes optimised daily.",
+                    "title": "Milk-run routing"
+                }
+            ],
+            "compliance": [
+                "FSSAI",
+                "Legal Metrology",
+                "GST e-way bill"
+            ],
+            "image": "ind-fmcg",
+            "icon": "basket2"
+        },
+        {
+            "title": "E-commerce & D2C",
+            "tagline": "From warehouse to doorstep, and back again.",
+            "summary": "Fulfilment, line-haul to marketplace FCs, B2B replenishment and reverse logistics for D2C brands and marketplaces, integrated with Shopify, Unicommerce and your OMS.",
+            "stats": [
+                {
+                    "label": "orders a month",
+                    "value": "1.1M"
+                },
+                {
+                    "label": "same-day cut-off",
+                    "value": "9 PM"
+                },
+                {
+                    "label": "returns to stock",
+                    "value": "48 hrs"
+                }
+            ],
+            "challenges": [
+                {
+                    "text": "8–10× order volume in 72 hours.",
+                    "title": "Sale-day spikes"
+                },
+                {
+                    "text": "Marketplace inbound slots and labelling norms.",
+                    "title": "FC appointment rules"
+                },
+                {
+                    "text": "High RTO and customer returns eat margins.",
+                    "title": "Returns"
+                }
+            ],
+            "solutions": [
+                {
+                    "text": "Pre-trained seasonal workforce and extra shifts.",
+                    "title": "Elastic fulfilment"
+                },
+                {
+                    "text": "Scheduled trucks to major marketplace FCs.",
+                    "title": "FC line-haul"
+                },
+                {
+                    "text": "Graded, refurbished and back in stock.",
+                    "title": "48-hour returns"
+                }
+            ],
+            "compliance": [
+                "GST e-invoicing",
+                "Marketplace FC SOPs"
+            ],
+            "image": "ind-ecommerce",
+            "icon": "bag-check"
+        },
+        {
+            "title": "Automotive & Engineering",
+            "tagline": "Just-in-time, every time the line needs it.",
+            "summary": "Inbound milk-runs, JIT and JIS supply to assembly lines, aftermarket spares distribution and finished-vehicle support for OEMs and tier-1 suppliers.",
+            "stats": [
+                {
+                    "label": "milk-run routes",
+                    "value": "140"
+                },
+                {
+                    "label": "JIT slot adherence",
+                    "value": "99.6%"
+                },
+                {
+                    "label": "dealers served",
+                    "value": "2,300"
+                }
+            ],
+            "challenges": [
+                {
+                    "text": "A missed slot can halt production.",
+                    "title": "Line-stoppage risk"
+                },
+                {
+                    "text": "Bins and pallets lost across suppliers.",
+                    "title": "Returnable packaging"
+                },
+                {
+                    "text": "Thousands of SKUs to dealers nationwide.",
+                    "title": "Spare-parts reach"
+                }
+            ],
+            "solutions": [
+                {
+                    "text": "Live ETA to the line-side store.",
+                    "title": "Milk-run control tower"
+                },
+                {
+                    "text": "RFID-tagged bins with weekly reconciliation.",
+                    "title": "Packaging pool"
+                },
+                {
+                    "text": "Next-day spares to 2,300 dealers.",
+                    "title": "Dealer network"
+                }
+            ],
+            "compliance": [
+                "IATF 16949 supplier norms",
+                "OEM packaging standards"
+            ],
+            "image": "ind-auto",
+            "icon": "gear-wide-connected"
+        }
+    ],
+    "cases": [
+        {
+            "title": "A generics maker cut North-South transit from 3 days to 2, with zero excursions",
+            "client": "Top-10 Indian generics manufacturer",
+            "industry": "Pharma & Healthcare",
+            "summary": "Re-engineering the Baddi → Hyderabad → Chennai reefer lane with team drivers and a pre-cooled relay at our Nagpur hub.",
+            "results": [
+                {
+                    "after": "2 days",
+                    "label": "Transit time",
+                    "before": "3 days",
+                    "better": "lower"
+                },
+                {
+                    "after": "0",
+                    "label": "Temperature excursions \/ quarter",
+                    "before": "4",
+                    "better": "lower"
+                },
+                {
+                    "after": "₹6,210",
+                    "label": "Freight cost per pallet",
+                    "before": "₹6,850",
+                    "better": "lower"
+                }
+            ],
+            "quote": "BAAZ gave our QA team the data before we even asked for it. Two summers, zero excursions.",
+            "by": "Head of Distribution, Generics Manufacturer",
+            "image": "svc-cold-chain"
+        },
+        {
+            "title": "An FMCG brand shipped 2.1× festive volume without a single stock-out",
+            "client": "National packaged-foods brand",
+            "industry": "FMCG & Consumer Goods",
+            "summary": "Surge capacity planning across 11 depots for the Navratri–Diwali peak.",
+            "results": [
+                {
+                    "after": "2.1×",
+                    "label": "Peak volume handled",
+                    "before": "1×",
+                    "better": "higher"
+                },
+                {
+                    "after": "0",
+                    "label": "Depot stock-outs",
+                    "before": "37",
+                    "better": "lower"
+                },
+                {
+                    "after": "5 hrs",
+                    "label": "Truck placement time",
+                    "before": "19 hrs",
+                    "better": "lower"
+                }
+            ],
+            "quote": "For the first Diwali in five years, sales was not calling supply chain at midnight.",
+            "by": "VP Supply Chain, Packaged-Foods Brand",
+            "image": "ind-fmcg"
+        },
+        {
+            "title": "A D2C fashion label got returns back on sale in 48 hours instead of 11 days",
+            "client": "Fast-growing D2C apparel brand",
+            "industry": "E-commerce & D2C",
+            "summary": "Moving fulfilment and returns into one BAAZ centre near Bhiwandi.",
+            "results": [
+                {
+                    "after": "48 hrs",
+                    "label": "Returns to sellable",
+                    "before": "11 days",
+                    "better": "lower"
+                },
+                {
+                    "after": "99.8%",
+                    "label": "Order accuracy",
+                    "before": "98.2%",
+                    "better": "higher"
+                },
+                {
+                    "after": "₹47",
+                    "label": "Fulfilment cost per order",
+                    "before": "₹61",
+                    "better": "lower"
+                }
+            ],
+            "quote": "Our sell-through on returned stock went up the month we moved.",
+            "by": "Co-founder, D2C Apparel Brand",
+            "image": "ind-ecommerce"
+        },
+        {
+            "title": "A tier-1 supplier reached 99.6% JIT slot adherence at a Manesar assembly plant",
+            "client": "Tier-1 auto components supplier",
+            "industry": "Automotive & Engineering",
+            "summary": "A control-tower-run milk-run network of 24 suppliers feeding one line.",
+            "results": [
+                {
+                    "after": "99.6%",
+                    "label": "Slot adherence",
+                    "before": "91.3%",
+                    "better": "higher"
+                },
+                {
+                    "after": "0",
+                    "label": "Line-stoppage warnings \/ quarter",
+                    "before": "9",
+                    "better": "lower"
+                },
+                {
+                    "after": "22",
+                    "label": "Bin losses \/ month",
+                    "before": "310",
+                    "better": "lower"
+                }
+            ],
+            "quote": "The milk-run now runs like a metronome.",
+            "by": "Plant Logistics Manager, Tier-1 Supplier",
+            "image": "ind-auto"
+        },
+        {
+            "title": "A hospital chain cut emergency stock-outs by 82% with next-day express",
+            "client": "Multi-city hospital chain (34 hospitals)",
+            "industry": "Pharma & Healthcare",
+            "summary": "Central pharmacy replenishment to 34 hospitals with next-day air express.",
+            "results": [
+                {
+                    "after": "6",
+                    "label": "Emergency stock-outs \/ month",
+                    "before": "34",
+                    "better": "lower"
+                },
+                {
+                    "after": "1 day",
+                    "label": "Replenishment lead time",
+                    "before": "3 days",
+                    "better": "lower"
+                }
+            ],
+            "quote": "Our pharmacists stopped making panic calls.",
+            "by": "Director – Supply Chain, Hospital Chain",
+            "image": "svc-express"
+        },
+        {
+            "title": "An engineering exporter cut port dwell time from 5.5 days to 2",
+            "client": "Engineering goods exporter, Pune",
+            "industry": "Automotive & Engineering",
+            "summary": "Pre-filed shipping bills, AEO facilitation and our own port trailers at Nhava Sheva.",
+            "results": [
+                {
+                    "after": "2 days",
+                    "label": "Port dwell time",
+                    "before": "5.5 days",
+                    "better": "lower"
+                },
+                {
+                    "after": "₹0.4 lakh",
+                    "label": "Demurrage per month",
+                    "before": "₹3.4 lakh",
+                    "better": "lower"
+                }
+            ],
+            "quote": "We stopped paying the port to store our containers.",
+            "by": "Head of Exports, Engineering Exporter",
+            "image": "svc-customs"
+        }
+    ],
+    "leaders": [
+        {
+            "name": "Harjeet Singh Bains",
+            "role": "Founder & Managing Director",
+            "bio": "Started BAAZ in 2009 with four trucks on the Ludhiana–Delhi route. Thirty years in road transport, from driver's cabin to boardroom.",
+            "initials": "HB"
+        },
+        {
+            "name": "Ananya Krishnan",
+            "role": "Chief Executive Officer",
+            "bio": "Former supply-chain head at a global consumer company; leads BAAZ's national expansion and technology programme.",
+            "initials": "AK"
+        },
+        {
+            "name": "Rohit Deshmukh",
+            "role": "Chief Operating Officer",
+            "bio": "Runs the 48-hub network and control tower; built the PTL network from 6 to 48 hubs.",
+            "initials": "RD"
+        },
+        {
+            "name": "Farah Siddiqui",
+            "role": "Chief Financial Officer",
+            "bio": "Chartered accountant with 18 years in infrastructure and logistics finance.",
+            "initials": "FS"
+        },
+        {
+            "name": "Vikram Mehta",
+            "role": "Chief Technology Officer",
+            "bio": "Leads the BAAZ platform: TMS, WMS, customer portal and APIs.",
+            "initials": "VM"
+        },
+        {
+            "name": "Dr. Meenal Joshi",
+            "role": "Head – Pharma & Cold Chain",
+            "bio": "Pharmacist and GDP auditor; built BAAZ's validated cold-chain lanes.",
+            "initials": "MJ"
+        }
+    ],
+    "milestones": [
+        {
+            "year": 2009,
+            "title": "Four trucks, one route",
+            "text": "Harjeet Singh Bains starts BAAZ with four trucks between Ludhiana and Delhi."
+        },
+        {
+            "year": 2011,
+            "title": "First hub in Gurugram",
+            "text": "A 40,000 sq ft cross-dock opens in Gurugram; head office moves to NCR."
+        },
+        {
+            "year": 2014,
+            "title": "PTL network launches",
+            "text": "Scheduled part-load services connect 6 hubs across North and West India."
+        },
+        {
+            "year": 2016,
+            "title": "Warehousing & 3PL",
+            "text": "First multi-client warehouse in Bhiwandi; auto and FMCG contracts follow."
+        },
+        {
+            "year": 2018,
+            "title": "Cold chain division",
+            "text": "Reefer fleet and GDP-validated lanes for pharma clients."
+        },
+        {
+            "year": 2020,
+            "title": "Essential services",
+            "text": "Kept vaccines and medicines moving through the lockdown; 0 lanes closed."
+        },
+        {
+            "year": 2022,
+            "title": "AEO-T2 + forwarding",
+            "text": "Customs brokerage at 9 locations and international freight forwarding."
+        },
+        {
+            "year": 2024,
+            "title": "EV first-mile fleet",
+            "text": "120 electric vans for intra-city pickups in Delhi NCR, Bengaluru and Pune."
+        },
+        {
+            "year": 2026,
+            "title": "48 hubs, 19,000+ pincodes",
+            "text": "BAAZ becomes a national network with 312 branches and 6,400 people."
+        }
+    ],
+    "certs": [
+        {
+            "name": "ISO 9001:2015",
+            "cat": "quality",
+            "desc": "Quality management across transport, warehousing and customer service.",
+            "issuer": "NABCB-accredited certification body",
+            "no": "IN-QMS-24-1187"
+        },
+        {
+            "name": "ISO 14001:2015",
+            "cat": "quality",
+            "desc": "Environmental management, including fuel, waste and emissions tracking.",
+            "issuer": "NABCB-accredited certification body",
+            "no": "IN-EMS-24-0642"
+        },
+        {
+            "name": "ISO 45001:2018",
+            "cat": "quality",
+            "desc": "Occupational health and safety for drivers, loaders and warehouse teams.",
+            "issuer": "NABCB-accredited certification body",
+            "no": "OHS-2025-11934"
+        },
+        {
+            "name": "ISO\/IEC 27001:2022",
+            "cat": "security",
+            "desc": "Information security for our portal, APIs and customer data.",
+            "issuer": "NABCB-accredited certification body",
+            "no": "ISMS-2025-4471"
+        },
+        {
+            "name": "AEO-T2",
+            "cat": "compliance",
+            "desc": "Authorised Economic Operator: trusted-trader facilitation at Indian customs.",
+            "issuer": "CBIC, Government of India",
+            "no": "AEO-T2-DEMO-0001"
+        },
+        {
+            "name": "WHO-GDP Compliant",
+            "cat": "compliance",
+            "desc": "Good Distribution Practice for pharmaceutical storage and transport.",
+            "issuer": "Independent third-party audit",
+            "no": "GDP-2026-0318"
+        },
+        {
+            "name": "GPS-enabled fleet",
+            "cat": "technology",
+            "desc": "Every owned vehicle carries an AIS-140 GPS unit with panic button and geofencing.",
+            "issuer": "AIS-140 certified devices",
+            "no": "100% of own fleet"
+        },
+        {
+            "name": "Transit & warehouse insurance",
+            "cat": "insurance",
+            "desc": "Comprehensive carrier-risk, marine-transit and stock-in-warehouse insurance.",
+            "issuer": "Marine cargo + fire policies",
+            "no": "Cover up to ₹5 crore per consignment"
+        }
+    ],
+    "esg": [
+        {
+            "id": 1,
+            "key": "ev_vehicles",
+            "value": "320",
+            "unit": null,
+            "label": {
+                "en": "electric vehicles in first & last mile"
+            },
+            "note": null,
+            "icon": "lightning-charge",
+            "sort": 1,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 2,
+            "key": "co2_intensity",
+            "value": "−22",
+            "unit": "%",
+            "label": {
+                "en": "CO₂ per tonne-km vs FY2022 baseline"
+            },
+            "note": null,
+            "icon": "graph-down-arrow",
+            "sort": 2,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 3,
+            "key": "solar_capacity",
+            "value": "6.8",
+            "unit": "MWp",
+            "label": {
+                "en": "rooftop solar on our warehouses"
+            },
+            "note": null,
+            "icon": "sun",
+            "sort": 3,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 4,
+            "key": "renewable_share",
+            "value": "41",
+            "unit": "%",
+            "label": {
+                "en": "of warehouse electricity from renewables"
+            },
+            "note": null,
+            "icon": "battery-charging",
+            "sort": 4,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 5,
+            "key": "bs6_fleet",
+            "value": "88",
+            "unit": "%",
+            "label": {
+                "en": "of own trucks are BS-VI compliant"
+            },
+            "note": null,
+            "icon": "truck",
+            "sort": 5,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 6,
+            "key": "water_harvest",
+            "value": "14",
+            "unit": "crore L",
+            "label": {
+                "en": "rainwater harvested a year"
+            },
+            "note": null,
+            "icon": "droplet",
+            "sort": 6,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 7,
+            "key": "women_workforce",
+            "value": "19",
+            "unit": "%",
+            "label": {
+                "en": "women in our warehouse workforce"
+            },
+            "note": null,
+            "icon": "people",
+            "sort": 7,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 8,
+            "key": "driver_training",
+            "value": "42,000",
+            "unit": "hrs",
+            "label": {
+                "en": "driver safety training in FY26"
+            },
+            "note": null,
+            "icon": "mortarboard",
+            "sort": 8,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        }
+    ],
+    "fleet": [
+        {
+            "name": "Electric cargo van",
+            "t": 0.75,
+            "ft": 7,
+            "own": 320,
+            "att": 0,
+            "image": "esg-ev"
+        },
+        {
+            "name": "14 ft LCV (Eicher 14)",
+            "t": 4,
+            "ft": 14,
+            "own": 210,
+            "att": 520,
+            "image": null
+        },
+        {
+            "name": "17 ft MCV",
+            "t": 7,
+            "ft": 17,
+            "own": 140,
+            "att": 610,
+            "image": null
+        },
+        {
+            "name": "19 ft MCV",
+            "t": 9,
+            "ft": 19,
+            "own": 120,
+            "att": 480,
+            "image": null
+        },
+        {
+            "name": "22 ft HCV",
+            "t": 12,
+            "ft": 22,
+            "own": 150,
+            "att": 560,
+            "image": null
+        },
+        {
+            "name": "24 ft HCV (10-wheeler)",
+            "t": 16,
+            "ft": 24,
+            "own": 110,
+            "att": 470,
+            "image": null
+        },
+        {
+            "name": "32 ft container SXL",
+            "t": 7,
+            "ft": 32,
+            "own": 85,
+            "att": 390,
+            "image": "fleet-side"
+        },
+        {
+            "name": "32 ft container MXL",
+            "t": 15,
+            "ft": 32,
+            "own": 95,
+            "att": 420,
+            "image": "fleet-front"
+        },
+        {
+            "name": "40 ft trailer (semi)",
+            "t": 27,
+            "ft": 40,
+            "own": 40,
+            "att": 350,
+            "image": "fleet-rear"
+        },
+        {
+            "name": "20 ft reefer (2–8 °C \/ frozen)",
+            "t": 8,
+            "ft": 20,
+            "own": 180,
+            "att": 60,
+            "image": "fleet-cab"
+        }
+    ],
+    "facilities": [
+        {
+            "id": 1,
+            "name": "BAAZ Gurugram Mega Hub",
+            "city": "Gurugram",
+            "state": "Haryana",
+            "type": "hub",
+            "area_sqft": 610000,
+            "docks": 96,
+            "features": [
+                "Automated sortation",
+                "WMS + TMS",
+                "24×7 CCTV",
+                "Fire NOC",
+                "Solar 2.1 MWp"
+            ],
+            "temperature_range": null,
+            "image": "yard-docks",
+            "sort": 1,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 2,
+            "name": "BAAZ Bhiwandi Fulfilment Centre",
+            "city": "Bhiwandi",
+            "state": "Maharashtra",
+            "type": "warehouse",
+            "area_sqft": 820000,
+            "docks": 74,
+            "features": [
+                "Multi-client",
+                "Mezzanine pick floor",
+                "Returns processing",
+                "Solar 1.6 MWp"
+            ],
+            "temperature_range": null,
+            "image": "svc-warehousing",
+            "sort": 2,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 3,
+            "name": "BAAZ Hosur Auto Park",
+            "city": "Hosur",
+            "state": "Tamil Nadu",
+            "type": "warehouse",
+            "area_sqft": 340000,
+            "docks": 38,
+            "features": [
+                "JIT staging",
+                "RFID bin pool",
+                "OEM-audited"
+            ],
+            "temperature_range": null,
+            "image": "gate-barrier",
+            "sort": 3,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 4,
+            "name": "BAAZ Bilaspur (Haryana) Cross-dock",
+            "city": "Bilaspur, Gurugram",
+            "state": "Haryana",
+            "type": "cross-dock",
+            "area_sqft": 280000,
+            "docks": 112,
+            "features": [
+                "Through-put 1,800 t\/day",
+                "Line-haul gateway"
+            ],
+            "temperature_range": null,
+            "image": "yard-docks",
+            "sort": 4,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 5,
+            "name": "BAAZ Pharma Cold Centre, Hyderabad",
+            "city": "Hyderabad",
+            "state": "Telangana",
+            "type": "cold-storage",
+            "area_sqft": 120000,
+            "docks": 18,
+            "features": [
+                "2–8 °C and 15–25 °C chambers",
+                "GDP validated",
+                "Back-up power 100%"
+            ],
+            "temperature_range": "−25 °C to +25 °C",
+            "image": "svc-cold-chain",
+            "sort": 5,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 6,
+            "name": "BAAZ Chennai Bonded Warehouse",
+            "city": "Chennai",
+            "state": "Tamil Nadu",
+            "type": "bonded",
+            "area_sqft": 160000,
+            "docks": 22,
+            "features": [
+                "Customs bonded",
+                "FTWZ adjacent",
+                "AEO facilitation"
+            ],
+            "temperature_range": null,
+            "image": "svc-customs",
+            "sort": 6,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 7,
+            "name": "BAAZ Kolkata Hub",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "type": "hub",
+            "area_sqft": 210000,
+            "docks": 48,
+            "features": [
+                "North-East gateway",
+                "Rail-road transfer"
+            ],
+            "temperature_range": null,
+            "image": "road-truck",
+            "sort": 7,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        },
+        {
+            "id": 8,
+            "name": "BAAZ Ahmedabad (Changodar) DC",
+            "city": "Ahmedabad",
+            "state": "Gujarat",
+            "type": "warehouse",
+            "area_sqft": 300000,
+            "docks": 40,
+            "features": [
+                "FMCG multi-client",
+                "Mundra port connect"
+            ],
+            "temperature_range": null,
+            "image": "ind-fmcg",
+            "sort": 8,
+            "created_at": "2026-12-12T07:21:41.000000Z",
+            "updated_at": "2026-12-12T07:21:41.000000Z"
+        }
+    ],
+    "branches": [
+        {
+            "name": "BAAZ Gurugram (Head Office)",
+            "city": "Gurugram",
+            "state": "Haryana",
+            "type": "hq",
+            "phone": "+91 124 400 0100",
+            "address": "BAAZ House, Plot 42, Sector 37, Pace City II, Gurugram, Haryana 122001",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Ahmedabad Hub",
+            "city": "Ahmedabad",
+            "state": "Gujarat",
+            "type": "hub",
+            "phone": "+91 79 4100 0900",
+            "address": "Survey 412, Changodar Industrial Estate, Ahmedabad, Gujarat 382213",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Delhi Hub",
+            "city": "Delhi",
+            "state": "Delhi",
+            "type": "hub",
+            "phone": "+91 11 4100 0200",
+            "address": "Plot 18, Okhla Industrial Area Phase II, New Delhi 110020",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Kolkata Hub",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "type": "hub",
+            "phone": "+91 33 4100 1400",
+            "address": "NH-16, Dhulagarh Truck Terminal, Howrah, West Bengal 711302",
+            "region": "east"
+        },
+        {
+            "name": "BAAZ Manesar Hub",
+            "city": "Manesar",
+            "state": "Haryana",
+            "type": "hub",
+            "phone": "+91 124 400 0150",
+            "address": "Plot 7, Sector 8, IMT Manesar, Gurugram, Haryana 122050",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Ludhiana Hub",
+            "city": "Ludhiana",
+            "state": "Punjab",
+            "type": "hub",
+            "phone": "+91 161 400 0400",
+            "address": "Focal Point Phase VIII, Ludhiana, Punjab 141010",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Chandigarh (Regional HQ – North)",
+            "city": "Chandigarh",
+            "state": "Chandigarh",
+            "type": "hub",
+            "phone": "+91 172 400 0410",
+            "address": "Plot 312, Industrial Area Phase I, Chandigarh 160002",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Hyderabad Hub",
+            "city": "Hyderabad",
+            "state": "Telangana",
+            "type": "hub",
+            "phone": "+91 40 4100 1300",
+            "address": "Plot 6, Phase IV, IDA Jeedimetla, Hyderabad, Telangana 500055",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Lucknow Hub",
+            "city": "Lucknow",
+            "state": "Uttar Pradesh",
+            "type": "hub",
+            "phone": "+91 522 400 0600",
+            "address": "Plot C-9, Transport Nagar, Lucknow, Uttar Pradesh 226012",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Chennai Hub",
+            "city": "Chennai",
+            "state": "Tamil Nadu",
+            "type": "hub",
+            "phone": "+91 44 4100 1200",
+            "address": "Plot B-12, SIPCOT Industrial Park, Sriperumbudur, Tamil Nadu 602105",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Bengaluru Hub",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "type": "hub",
+            "phone": "+91 80 4100 1100",
+            "address": "No. 47, Peenya Industrial Area 2nd Stage, Bengaluru, Karnataka 560058",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Mumbai Hub",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "type": "hub",
+            "phone": "+91 22 4100 0700",
+            "address": "Unit 4, Andheri–Kurla Road, Marol, Mumbai, Maharashtra 400059",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Bhiwandi Hub",
+            "city": "Bhiwandi",
+            "state": "Maharashtra",
+            "type": "hub",
+            "phone": "+91 2522 400 070",
+            "address": "Gala 12–18, BAAZ Logistics Park, Vahuli, Bhiwandi, Maharashtra 421302",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Pune Hub",
+            "city": "Pune",
+            "state": "Maharashtra",
+            "type": "hub",
+            "phone": "+91 20 4100 0800",
+            "address": "Plot A-41, MIDC Chakan Phase II, Pune, Maharashtra 410501",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Noida",
+            "city": "Noida",
+            "state": "Uttar Pradesh",
+            "type": "branch",
+            "phone": "+91 120 400 0300",
+            "address": "B-71, Sector 63, Noida, Uttar Pradesh 201301",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Nashik",
+            "city": "Nashik",
+            "state": "Maharashtra",
+            "type": "branch",
+            "phone": "+91 253 400 0820",
+            "address": "Plot D-22, MIDC Ambad, Nashik, Maharashtra 422010",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Nagpur",
+            "city": "Nagpur",
+            "state": "Maharashtra",
+            "type": "branch",
+            "phone": "+91 712 400 0810",
+            "address": "Plot 88, MIDC Butibori, Nagpur, Maharashtra 441122",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Surat",
+            "city": "Surat",
+            "state": "Gujarat",
+            "type": "branch",
+            "phone": "+91 261 400 0910",
+            "address": "Plot 610, Sachin GIDC, Surat, Gujarat 394230",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Vadodara",
+            "city": "Vadodara",
+            "state": "Gujarat",
+            "type": "branch",
+            "phone": "+91 265 400 0920",
+            "address": "Plot 23, Makarpura GIDC, Vadodara, Gujarat 390010",
+            "region": "west"
+        },
+        {
+            "name": "BAAZ Indore",
+            "city": "Indore",
+            "state": "Madhya Pradesh",
+            "type": "branch",
+            "phone": "+91 731 400 1000",
+            "address": "Plot 9, Sector F, Sanwer Road Industrial Area, Indore, Madhya Pradesh 452015",
+            "region": "central"
+        },
+        {
+            "name": "BAAZ Bhopal",
+            "city": "Bhopal",
+            "state": "Madhya Pradesh",
+            "type": "branch",
+            "phone": "+91 755 400 1010",
+            "address": "Plot 34, Govindpura Industrial Area, Bhopal, Madhya Pradesh 462023",
+            "region": "central"
+        },
+        {
+            "name": "BAAZ Raipur",
+            "city": "Raipur",
+            "state": "Chhattisgarh",
+            "type": "branch",
+            "phone": "+91 771 400 1020",
+            "address": "Plot 112, Urla Industrial Area, Raipur, Chhattisgarh 493221",
+            "region": "central"
+        },
+        {
+            "name": "BAAZ Jammu",
+            "city": "Jammu",
+            "state": "Jammu & Kashmir",
+            "type": "branch",
+            "phone": "+91 191 400 0620",
+            "address": "Lane 3, Transport Nagar, Narwal, Jammu 180006",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Dehradun",
+            "city": "Dehradun",
+            "state": "Uttarakhand",
+            "type": "branch",
+            "phone": "+91 135 400 0610",
+            "address": "Plot 55, Selaqui Industrial Area, Dehradun, Uttarakhand 248011",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Hosur",
+            "city": "Hosur",
+            "state": "Tamil Nadu",
+            "type": "branch",
+            "phone": "+91 4344 400 120",
+            "address": "Plot 18, SIPCOT Phase II, Hosur, Tamil Nadu 635109",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Coimbatore",
+            "city": "Coimbatore",
+            "state": "Tamil Nadu",
+            "type": "branch",
+            "phone": "+91 422 400 1210",
+            "address": "SF 221, SIDCO Industrial Estate, Kurichi, Coimbatore, Tamil Nadu 641021",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Kochi",
+            "city": "Kochi",
+            "state": "Kerala",
+            "type": "branch",
+            "phone": "+91 484 400 1220",
+            "address": "KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Jaipur",
+            "city": "Jaipur",
+            "state": "Rajasthan",
+            "type": "branch",
+            "phone": "+91 141 400 0500",
+            "address": "G-18, Sitapura Industrial Area, Jaipur, Rajasthan 302022",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Visakhapatnam",
+            "city": "Visakhapatnam",
+            "state": "Andhra Pradesh",
+            "type": "branch",
+            "phone": "+91 891 400 1310",
+            "address": "Plot 14, Autonagar, Gajuwaka, Visakhapatnam, Andhra Pradesh 530012",
+            "region": "south"
+        },
+        {
+            "name": "BAAZ Faridabad",
+            "city": "Faridabad",
+            "state": "Haryana",
+            "type": "branch",
+            "phone": "+91 129 400 0310",
+            "address": "Plot 214, Sector 24, Faridabad, Haryana 121005",
+            "region": "north"
+        },
+        {
+            "name": "BAAZ Bhubaneswar",
+            "city": "Bhubaneswar",
+            "state": "Odisha",
+            "type": "branch",
+            "phone": "+91 674 400 1410",
+            "address": "Plot 32, Mancheswar Industrial Estate, Bhubaneswar, Odisha 751010",
+            "region": "east"
+        },
+        {
+            "name": "BAAZ Patna",
+            "city": "Patna",
+            "state": "Bihar",
+            "type": "branch",
+            "phone": "+91 612 400 1420",
+            "address": "Plot 6, Patliputra Industrial Area, Patna, Bihar 800013",
+            "region": "east"
+        },
+        {
+            "name": "BAAZ Guwahati",
+            "city": "Guwahati",
+            "state": "Assam",
+            "type": "branch",
+            "phone": "+91 361 400 1430",
+            "address": "Amingaon Transport Hub, Guwahati, Assam 781031",
+            "region": "northeast"
+        }
+    ],
+    "jobs": [
+        {
+            "title": {
+                "en": "Heavy Vehicle Driver (32 ft container)",
+                "gu": "ભારે વાહન ડ્રાઈવર (32 ફૂટ કન્ટેનર)",
+                "hi": "भारी वाहन ड्राइवर (32 फीट कंटेनर)",
+                "mr": "अवजड वाहन चालक (32 फूट कंटेनर)",
+                "pa": "ਭਾਰੀ ਵਾਹਨ ਡਰਾਈਵਰ (32 ਫੁੱਟ ਕੰਟੇਨਰ)"
+            },
+            "location": "Ludhiana, Punjab",
+            "salary_range": "₹28,000 – ₹38,000 \/ month + trip allowance",
+            "openings": 24,
+            "category": "driver"
+        },
+        {
+            "title": {
+                "en": "Heavy Vehicle Driver (Auto milk-run)",
+                "gu": "ભારે વાહન ડ્રાઈવર (ઓટો મિલ્ક-રન)",
+                "hi": "भारी वाहन ड्राइवर (ऑटो मिल्क-रन)",
+                "mr": "अवजड वाहन चालक (ऑटो मिल्क-रन)",
+                "pa": "ਭਾਰੀ ਵਾਹਨ ਡਰਾਈਵਰ (ਆਟੋ ਮਿਲਕ-ਰਨ)"
+            },
+            "location": "Chakan, Pune",
+            "salary_range": "₹27,000 – ₹36,000 \/ month + trip allowance",
+            "openings": 18,
+            "category": "driver"
+        },
+        {
+            "title": {
+                "en": "Reefer Truck Driver (Pharma)",
+                "gu": "રીફર ટ્રક ડ્રાઈવર (ફાર્મા)",
+                "hi": "रीफर ट्रक ड्राइवर (फार्मा)",
+                "mr": "रीफर ट्रक चालक (फार्मा)",
+                "pa": "ਰੀਫਰ ਟਰੱਕ ਡਰਾਈਵਰ (ਫਾਰਮਾ)"
+            },
+            "location": "Ahmedabad, Gujarat",
+            "salary_range": "₹30,000 – ₹40,000 \/ month + trip allowance",
+            "openings": 10,
+            "category": "driver"
+        },
+        {
+            "title": {
+                "en": "Electric Van Delivery Driver",
+                "gu": "ઇલેક્ટ્રિક વેન ડિલિવરી ડ્રાઈવર",
+                "hi": "इलेक्ट्रिक वैन डिलीवरी ड्राइवर",
+                "mr": "इलेक्ट्रिक व्हॅन डिलिव्हरी चालक",
+                "pa": "ਇਲੈਕਟ੍ਰਿਕ ਵੈਨ ਡਿਲੀਵਰੀ ਡਰਾਈਵਰ"
+            },
+            "location": "Gurugram, Haryana",
+            "salary_range": "₹21,000 – ₹26,000 \/ month + incentives",
+            "openings": 30,
+            "category": "driver"
+        },
+        {
+            "title": {
+                "en": "Warehouse Associate (Pick & Pack)",
+                "gu": "વેરહાઉસ એસોસિએટ (પિક અને પેક)",
+                "hi": "वेयरहाउस एसोसिएट (पिक और पैक)",
+                "mr": "वेअरहाउस सहयोगी (पिक आणि पॅक)",
+                "pa": "ਵੇਅਰਹਾਊਸ ਐਸੋਸੀਏਟ"
+            },
+            "location": "Bhiwandi, Maharashtra",
+            "salary_range": "₹16,500 – ₹19,000 \/ month + PF, ESIC",
+            "openings": 60,
+            "category": "warehouse"
+        },
+        {
+            "title": {
+                "en": "Forklift \/ Reach-Truck Operator",
+                "hi": "फोर्कलिफ्ट \/ रीच-ट्रक ऑपरेटर"
+            },
+            "location": "Gurugram, Haryana",
+            "salary_range": "₹20,000 – ₹24,000 \/ month + PF, ESIC",
+            "openings": 8,
+            "category": "warehouse"
+        },
+        {
+            "title": {
+                "en": "Control Tower Executive (24×7)",
+                "hi": "कंट्रोल टावर एग्ज़िक्यूटिव (24×7)"
+            },
+            "location": "Gurugram, Haryana",
+            "salary_range": "₹4.5 – ₹6 LPA",
+            "openings": 4,
+            "category": "operations"
+        },
+        {
+            "title": {
+                "en": "Key Account Manager – Pharma",
+                "hi": "की अकाउंट मैनेजर – फार्मा"
+            },
+            "location": "Mumbai, Maharashtra",
+            "salary_range": "₹14 – ₹20 LPA",
+            "openings": 2,
+            "category": "corporate"
+        }
+    ]
+}

@@ -73,6 +73,15 @@ class AdminPanelTest extends TestCase
             ->mountTableAction('view', $log)->assertMountedActionModalSee(['Details', 'Status & numbers', 'Dates']);
     }
 
+    public function test_clicking_a_row_opens_the_card_not_a_page(): void
+    {
+        $this->actingAs($this->admin());
+        $s = \App\Models\Shipment::first();
+        $table = \Livewire\Livewire::test(\App\Filament\Resources\Shipments\Pages\ListShipments::class)->instance()->getTable();
+        $this->assertNull($table->getRecordUrl($s));
+        $this->assertSame('view', $table->getRecordAction($s));
+    }
+
     public function test_operations_staff_get_the_card_without_admin_only_edit(): void
     {
         $ops = \App\Models\User::where('email', 'gurpreet.kaur@baazlogistics.in')->first();

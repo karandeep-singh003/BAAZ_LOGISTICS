@@ -11,6 +11,7 @@ use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Tables\Table;
 
 /**
  * List pages: "View" (and clicking a row) opens the record as a large pop-up card instead of a new page.
@@ -22,6 +23,12 @@ trait OpensRecordsInModal
     private const STATUS_FIELDS = ['status', 'grade', 'type', 'channel', 'role', 'category', 'driver', 'template', 'gateway', 'method', 'purpose', 'request_type', 'service_code', 'region'];
 
     private const MONEY_HINTS = ['amount', 'total', 'price', 'rate', 'value', 'budget', 'spend', 'salary', 'charge', 'score', 'count', 'sort', 'capacity', 'tonnes', 'openings', 'year', 'version'];
+
+    /** Clicking a row opens the pop-up card (the "view" action) instead of navigating to a page. */
+    protected function makeTable(): Table
+    {
+        return parent::makeTable()->recordUrl(fn () => null);
+    }
 
     public function getDefaultActionUrl(Action $action): ?string
     {
