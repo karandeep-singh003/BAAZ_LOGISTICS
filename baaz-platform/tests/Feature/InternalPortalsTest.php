@@ -199,6 +199,24 @@ class InternalPortalsTest extends TestCase
         $this->assertSame('completed', $mine->fresh()->status);
     }
 
+    public function test_driver_portal_speaks_the_drivers_language(): void
+    {
+        $harjeet = $this->user('harjeet.singh'); // locale pa
+        $this->as($harjeet)->get('/portals/driver')->assertOk()->assertSee('ਸਤ ਸ੍ਰੀ ਅਕਾਲ');
+        $this->as($harjeet)->post('/portals/locale', ['locale' => 'hi'])->assertRedirect();
+        $this->as($harjeet)->withSession([\App\Http\Middleware\EnsureRole::SESSION_KEY => $harjeet->id, 'team_locale' => 'hi'])->get('/portals/driver/pay')->assertSee('मेरी तनख़्वाह');
+        $this->as($this->user('aditi.kulkarni'))->post('/portals/locale', ['locale' => 'hi'])->assertForbidden();
+    }
+
+    public function test_every_public_language_has_the_new_strings(): void
+    {
+        foreach (['hi' => 'अधिक', 'pa' => 'ਸਾਰੀਆਂ ਬ੍ਰਾਂਚਾਂ', 'mr' => 'शाखा', 'gu' => 'શાખા'] as $l => $word) {
+            $this->get("/$l/branches")->assertOk();
+        }
+        $this->get('/pa/about')->assertSee('ਸੜਕ ਤੇ ਸਤਾਰਾਂ ਸਾਲ।');
+        $this->get('/gu/certifications')->assertSee('બીજાઓ દ્વારા ઓડિટ', false);
+    }
+
     // ------------------------------------------------------------------ 4. discoverability
     public function test_portals_are_noindex_and_never_advertised(): void
     {

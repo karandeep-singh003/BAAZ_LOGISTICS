@@ -10,7 +10,7 @@
     $q = $u->isAdmin() && request('driver') ? ['driver' => request('driver')] : [];
 @endphp
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="{{ app()->getLocale() }}-IN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,6 +55,11 @@
             <div class="small text-steel d-none d-md-block"><i class="bi bi-lock me-1"></i>{{ __('Internal · do not share screenshots outside BAAZ') }}</div>
             <div class="d-flex align-items-center gap-2 ms-auto">
                 @yield('actions')
+                @if ($team === 'driver')
+                    <form method="post" action="{{ route('internal.locale') }}">@csrf
+                        <select class="form-select form-select-sm" name="locale" data-autosubmit aria-label="{{ __('Language') }}">@foreach (config('baaz.locales') as $code => $l)<option value="{{ $code }}" @selected(app()->getLocale() === $code)>{{ $l['native'] }}</option>@endforeach</select>
+                    </form>
+                @endif
                 <div class="dropdown">
                     <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown" type="button"><i class="bi bi-person-circle me-1"></i>{{ explode(' ', $u->name)[0] }}</button>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">

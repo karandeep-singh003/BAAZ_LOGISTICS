@@ -134,6 +134,15 @@ Route::prefix('portals')->name('internal.')->group(function () {
     Route::get('/verify', [TeamAuthController::class, 'verifyForm'])->name('verify');
     Route::post('/verify', [TeamAuthController::class, 'verify'])->middleware('throttle:otp')->name('verify.attempt');
     Route::post('/logout', [TeamAuthController::class, 'logout'])->name('logout');
+    Route::post('/locale', function (\Illuminate\Http\Request $request) {
+        $request->validate(['locale' => ['required', \Illuminate\Validation\Rule::in(array_keys(config('baaz.locales')))]]);
+        $request->session()->put('team_locale', $request->input('locale'));
+        if ($request->user()?->hasRole('driver')) {
+            $request->user()->forceFill(['locale' => $request->input('locale')])->save();
+        }
+
+        return back();
+    })->middleware('role:driver')->name('locale');
 
     Route::middleware('role:sales')->prefix('sales')->name('sales.')->group(function () {
         Route::get('/', [SalesController::class, 'dashboard'])->name('dashboard');

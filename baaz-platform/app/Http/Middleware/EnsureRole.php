@@ -37,6 +37,11 @@ class EnsureRole
         if (! $user->hasRole('admin', ...$roles)) {
             abort(403, 'This area is not part of your role.');
         }
+        // drivers see their portal in their own language (switchable); office portals stay in English
+        if ($user->hasRole('driver') || in_array('driver', $roles, true) && $request->session()->has('team_locale')) {
+            $locale = $request->session()->get('team_locale', $user->locale ?: 'hi');
+            app()->setLocale(array_key_exists($locale, config('baaz.locales')) ? $locale : 'en');
+        }
 
         return $next($request);
     }
