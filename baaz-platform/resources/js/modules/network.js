@@ -17,7 +17,7 @@ export default function network(root) {
           <p class="mb-3 opacity-75">${b.address}</p>
           <div class="d-flex gap-4 mb-3 small"><div><div class="font-display fs-4 text-amber">${b.pincodes}</div>pincodes served</div>${b.sqft ? `<div><div class="font-display fs-4 text-amber">${Number(b.sqft).toLocaleString('en-IN')}</div>sq ft</div>` : ''}</div>
           <p class="small mb-3"><i class="bi bi-telephone me-2"></i><a href="tel:${b.phone.replace(/\s/g, '')}" data-event="call_click">${b.phone}</a><br><i class="bi bi-clock me-2"></i>${b.hours}</p>
-          <a class="btn btn-amber btn-sm" href="${b.url}">Branch page <i class="bi bi-arrow-right ms-1"></i></a>`;
+          <a class="btn btn-amber" href="${b.url}"><i class="bi bi-shop me-1"></i>Branch page <i class="bi bi-arrow-right ms-1"></i></a>`;
     };
     nodes.forEach((n) => {
         n.addEventListener('click', () => select(n.dataset.id));

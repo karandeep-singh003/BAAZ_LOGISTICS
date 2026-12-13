@@ -322,8 +322,9 @@ h3, .h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
     &.rhq .halo { fill: rgba(255, 255, 255, .22); }
 }
 .map-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .82rem; color: rgba(255, 255, 255, .8); span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: .45rem; vertical-align: -1px; } .l-hub::before { background: $amber; } .l-branch::before { background: $surface; } .l-lane::before { border-radius: 0; height: 2px; width: 18px; vertical-align: 3px; background: $amber; } }
-.map-side { position: sticky; top: 110px; }
-.map-panel { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); color: #fff; border-radius: $border-radius-lg; padding: 1.4rem; h3 { color: #fff; } a { color: $amber; } }
+.map-side { position: sticky; top: 135px; }
+.map-panel { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); color: #fff; border-radius: $border-radius-lg; padding: 1.4rem; h3 { color: #fff; } a:not(.btn) { color: $amber; }
+    .btn-amber { color: #1b2433; font-weight: 800; padding: .55rem 1.1rem; &:hover { color: #1b2433; filter: brightness(1.06); } } }
 .region-filter .btn { --bs-btn-padding-y: .35rem; --bs-btn-padding-x: .8rem; --bs-btn-font-size: .82rem; }
 
 // ---------------------------------------------------------------- forms
