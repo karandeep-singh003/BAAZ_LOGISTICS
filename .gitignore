@@ -23,4 +23,5 @@ brochure/reference/
 brochure/preview/
 brochure/screenshots/
 brochure/*.pdf
+!brochure/BAAZ-Platform-Brochure.pdf
 brochure/*.html
