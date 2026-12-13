@@ -25,3 +25,6 @@ brochure/screenshots/
 brochure/*.pdf
 !brochure/BAAZ-Platform-Brochure.pdf
 brochure/*.html
+
+# easy-access copy of the brochure at the top level (the tracked copy is brochure/BAAZ-Platform-Brochure.pdf)
+/BAAZ Platform Brochure.pdf
