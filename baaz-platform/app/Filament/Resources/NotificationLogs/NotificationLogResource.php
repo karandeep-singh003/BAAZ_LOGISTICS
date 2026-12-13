@@ -11,6 +11,7 @@ use App\Filament\Resources\NotificationLogs\Schemas\NotificationLogInfolist;
 use App\Filament\Resources\NotificationLogs\Tables\NotificationLogsTable;
 use App\Models\NotificationLog;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class NotificationLogResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = NotificationLog::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;

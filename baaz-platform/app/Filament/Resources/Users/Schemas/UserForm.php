@@ -15,7 +15,17 @@ class UserForm
         return $schema->columns(2)->components([
             TextInput::make('name')->required(),
             TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
-            Select::make('role')->options(['admin' => 'Admin (everything)', 'staff' => 'Staff (operations & leads)', 'customer' => 'Customer (portal + API)'])->required()->live(),
+            Select::make('role')->options([
+                'admin' => 'Owner / Admin (everything, only role that edits here)',
+                'staff' => 'Operations (operations screens of this panel)',
+                'sales' => 'Sales (sales portal: own leads + accounts)',
+                'marketing' => 'Marketing (marketing portal: campaigns + aggregates)',
+                'driver' => 'Driver (driver portal: own trips + pay)',
+                'customer' => 'Customer (customer portal + API)',
+            ])->required()->live()->helperText('Team members sign in at their own unlisted portal with an emailed code. There is no public sign-up.'),
+            TextInput::make('department')->visible(fn ($get) => $get('role') && $get('role') !== 'customer'),
+            TextInput::make('designation')->visible(fn ($get) => $get('role') && $get('role') !== 'customer')->helperText('Sales: a designation starting with "Head" sees the whole team.'),
+            TextInput::make('employee_code')->unique(ignoreRecord: true)->visible(fn ($get) => $get('role') && $get('role') !== 'customer'),
             Select::make('customer_id')->relationship('customer', 'company_name')->searchable()->preload()
                 ->visible(fn ($get) => $get('role') === 'customer')->required(fn ($get) => $get('role') === 'customer'),
             TextInput::make('phone')->tel(),

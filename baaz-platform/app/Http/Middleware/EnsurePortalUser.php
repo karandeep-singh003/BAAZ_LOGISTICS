@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Only active customer accounts use the portal; staff are sent to the admin panel. */
+/** Only active customer accounts use the customer portal; employee accounts get 403 (they have their own portals). */
 class EnsurePortalUser
 {
     public function handle(Request $request, Closure $next): Response
@@ -16,9 +16,6 @@ class EnsurePortalUser
             auth()->logout();
 
             return redirect()->route('portal.login');
-        }
-        if ($user->isStaff()) {
-            return redirect('/admin');
         }
         if (! $user->isCustomer()) {
             abort(403);

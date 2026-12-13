@@ -11,6 +11,7 @@ use App\Filament\Resources\Certifications\Schemas\CertificationInfolist;
 use App\Filament\Resources\Certifications\Tables\CertificationsTable;
 use App\Models\Certification;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class CertificationResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = Certification::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCheckBadge;

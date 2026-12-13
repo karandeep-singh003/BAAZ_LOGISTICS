@@ -59,6 +59,7 @@ class AdminPanelProvider extends PanelProvider
                 AuthenticateSession::class,
                 SubstituteBindings::class,
                 DispatchServingFilamentEvent::class,
+                \App\Http\Middleware\SecurityHeaders::class, // X-Robots-Tag: noindex on every admin response
             ])
             ->authMiddleware([
                 Authenticate::class,

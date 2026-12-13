@@ -11,6 +11,7 @@ use App\Filament\Resources\JobOpenings\Schemas\JobOpeningInfolist;
 use App\Filament\Resources\JobOpenings\Tables\JobOpeningsTable;
 use App\Models\JobOpening;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class JobOpeningResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = JobOpening::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;

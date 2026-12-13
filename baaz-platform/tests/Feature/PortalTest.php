@@ -98,8 +98,8 @@ class PortalTest extends TestCase
         $this->assertStringStartsWith('AWB,LR,Service', $csv->streamedContent());
     }
 
-    public function test_staff_are_sent_to_admin(): void
+    public function test_employee_accounts_get_403_in_the_customer_portal(): void
     {
-        $this->actingAs($this->admin())->get('/portal')->assertRedirect('/admin');
+        $this->actingAs($this->admin())->get('/portal')->assertForbidden();
     }
 }

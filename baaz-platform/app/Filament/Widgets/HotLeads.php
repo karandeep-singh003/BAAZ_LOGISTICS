@@ -10,6 +10,12 @@ use Filament\Widgets\TableWidget;
 
 class HotLeads extends TableWidget
 {
+    /** Business and lead figures are for the owner only (operations staff see their own screens). */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';

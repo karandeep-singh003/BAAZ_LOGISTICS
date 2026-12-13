@@ -171,7 +171,7 @@ class PortalController extends Controller
             return $s;
         });
 
-        $notifier->whatsapp($shipment->consignee_phone, 'shipment_booked', ['awb' => $shipment->awb, 'origin' => $shipment->origin_city, 'destination' => $shipment->destination_city, 'link' => lroute('track', ['numbers' => $shipment->awb])], $shipment);
+        $notifier->whatsapp($shipment->consignee_phone, 'shipment_booked', ['awb' => $shipment->awb, 'origin' => $shipment->origin_city, 'destination' => $shipment->destination_city, 'link' => route('track.short', $shipment->awb)], $shipment);
         $connectors->pushBooking($shipment);
 
         return redirect()->route('portal.shipments.show', $shipment)->with('flash', __('Booked! AWB :awb · estimated freight :amt', ['awb' => $shipment->awb, 'amt' => inr($shipment->freight_amount)]));

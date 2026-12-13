@@ -11,6 +11,12 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class BusinessOverview extends StatsOverviewWidget
 {
+    /** Business and lead figures are for the owner only (operations staff see their own screens). */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     protected static ?int $sort = 1;
 
     protected function getStats(): array

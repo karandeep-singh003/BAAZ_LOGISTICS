@@ -45,8 +45,10 @@ class SeoController extends Controller
 
     public function robots(): Response
     {
+        // internal areas are deliberately NOT listed here (robots.txt is public and would advertise them);
+        // they send X-Robots-Tag: noindex instead and sit behind sign-in + role checks.
         $body = app()->isProduction()
-            ? "User-agent: *\nDisallow: /portal\nDisallow: /admin\nDisallow: /tools/\nSitemap: ".route('sitemap')."\n"
+            ? "User-agent: *\nDisallow: /portal\nDisallow: /tools/\nSitemap: ".route('sitemap')."\n"
             : "User-agent: *\nDisallow: /\n"; // never index staging / local
 
         return response($body, 200, ['Content-Type' => 'text/plain']);

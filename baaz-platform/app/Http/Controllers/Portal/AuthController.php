@@ -11,9 +11,15 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function show(): View
+    public function show(Request $request): View|RedirectResponse
     {
-        return view('portal.login');
+        $user = $request->user();
+        if ($user?->isCustomer()) {
+            return redirect()->route('portal.dashboard');
+        }
+
+        // a staff member signed in to the admin panel still gets the customer form (with a note)
+        return view('portal.login', ['signedInStaff' => $user?->isInternal() ? $user : null]);
     }
 
     public function login(Request $request): RedirectResponse
@@ -27,11 +33,16 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => __('These details do not match our records.')]);
         }
 
-        $request->session()->regenerate();
         $user = $request->user();
+        if (! $user->isCustomer()) {
+            // employee accounts never use the customer portal (they sign in on their own, unlisted portal)
+            Auth::logout();
+            throw ValidationException::withMessages(['email' => __('These details do not match our records.')]);
+        }
+        $request->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->save();
 
-        return $user->isStaff() ? redirect('/admin') : redirect()->intended(route('portal.dashboard'));
+        return redirect()->intended(route('portal.dashboard'));
     }
 
     public function logout(Request $request): RedirectResponse

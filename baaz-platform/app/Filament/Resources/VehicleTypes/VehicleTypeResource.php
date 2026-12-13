@@ -11,6 +11,7 @@ use App\Filament\Resources\VehicleTypes\Schemas\VehicleTypeInfolist;
 use App\Filament\Resources\VehicleTypes\Tables\VehicleTypesTable;
 use App\Models\VehicleType;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class VehicleTypeResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = VehicleType::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTruck;

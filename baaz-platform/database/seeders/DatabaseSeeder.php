@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             NetworkSeeder::class,
             OperationsSeeder::class,
             PeopleSeeder::class,
+            InternalTeamSeeder::class,
         ]);
     }
 }

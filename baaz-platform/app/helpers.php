@@ -66,6 +66,22 @@ if (! function_exists('inr')) {
     }
 }
 
+if (! function_exists('inr_short')) {
+    /** Compact rupees for dashboards: ₹4.2 L, ₹1.35 Cr, ₹85,000. */
+    function inr_short(int|float|null $amount): string
+    {
+        $a = (float) $amount;
+        if (abs($a) >= 1e7) {
+            return '₹'.rtrim(rtrim(number_format($a / 1e7, 2), '0'), '.').' Cr';
+        }
+        if (abs($a) >= 1e5) {
+            return '₹'.rtrim(rtrim(number_format($a / 1e5, 1), '0'), '.').' L';
+        }
+
+        return inr($a);
+    }
+}
+
 if (! function_exists('tr')) {
     /** Translated attribute of a translatable model, falling back to English. */
     function tr(?\Illuminate\Database\Eloquent\Model $model, string $attribute): mixed

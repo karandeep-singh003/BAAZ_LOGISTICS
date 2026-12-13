@@ -33,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('forms', fn (Request $r) => [Limit::perMinute(6)->by($r->ip()), Limit::perDay(60)->by($r->ip())]);
         RateLimiter::for('tools', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
         RateLimiter::for('login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
+        // emailed-code step: per pending sign-in (one office IP may have many staff signing in at once)
+        RateLimiter::for('otp', fn (Request $r) => Limit::perMinute(6)->by('otp|'.$r->session()->get('otp_user_id', 'none').'|'.$r->ip()));
         RateLimiter::for('api-public', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
         RateLimiter::for('api-private', fn (Request $r) => Limit::perMinute(240)->by($r->user()?->id ?: $r->ip()));
 

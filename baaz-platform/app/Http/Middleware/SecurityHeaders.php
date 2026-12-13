@@ -16,7 +16,8 @@ class SecurityHeaders
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->is('admin*', 'livewire*', 'filament*')) {
-            return $next($request); // Filament manages its own assets/inline scripts
+            // Filament manages its own assets/inline scripts; it still must never be indexed
+            return $this->private($next($request));
         }
 
         $nonce = Vite::useCspNonce();
@@ -43,9 +44,21 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), payment=(self)');
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        if ($request->is('portal', 'portal/*', 'portals', 'portals/*', 'api/*', 't/*')) {
+            $this->private($response);
+        }
         if ($request->isSecure()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         }
+
+        return $response;
+    }
+
+    /** Internal and personal pages: never indexed, cached or followed by search engines. */
+    private function private(Response $response): Response
+    {
+        $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+        $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;
     }

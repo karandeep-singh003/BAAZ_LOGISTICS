@@ -8,6 +8,12 @@ use Filament\Widgets\ChartWidget;
 /** Which campaigns and pages bring enquiries (first-touch attribution, last 60 days). */
 class LeadsBySource extends ChartWidget
 {
+    /** Business and lead figures are for the owner only (operations staff see their own screens). */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     protected static ?int $sort = 2;
 
     protected ?string $heading = 'Leads by source (60 days)';

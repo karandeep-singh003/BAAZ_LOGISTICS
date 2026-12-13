@@ -11,6 +11,7 @@ use App\Filament\Resources\VendorApplications\Schemas\VendorApplicationInfolist;
 use App\Filament\Resources\VendorApplications\Tables\VendorApplicationsTable;
 use App\Models\VendorApplication;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class VendorApplicationResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = VendorApplication::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTruck;

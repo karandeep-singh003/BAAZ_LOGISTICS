@@ -23,6 +23,7 @@ export function initNav() {
     }));
 
     // portal sidebar on small screens
+    document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
     document.querySelectorAll('[data-side-toggle]').forEach((b) => b.addEventListener('click', () => document.querySelector('.portal-side')?.classList.toggle('is-open')));
 }
 

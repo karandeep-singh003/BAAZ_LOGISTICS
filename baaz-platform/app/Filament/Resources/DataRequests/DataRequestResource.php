@@ -11,6 +11,7 @@ use App\Filament\Resources\DataRequests\Schemas\DataRequestInfolist;
 use App\Filament\Resources\DataRequests\Tables\DataRequestsTable;
 use App\Models\DataRequest;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class DataRequestResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = DataRequest::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;

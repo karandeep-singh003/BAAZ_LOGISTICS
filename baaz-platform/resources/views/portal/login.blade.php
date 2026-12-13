@@ -32,6 +32,12 @@
             <h1 class="h2 mb-2">{{ __('Sign in') }}</h1>
             <p class="text-steel mb-4">{{ __('For BAAZ business customers. New here?') }} <a href="{{ lroute('rfq') }}">{{ __('Open an account') }}</a></p>
             @if (session('flash'))<div class="alert alert-success">{{ session('flash') }}</div>@endif
+            @if (! empty($signedInStaff))
+                <div class="alert alert-warning small">
+                    <i class="bi bi-person-badge me-1"></i>{{ __('You are signed in to the admin panel as :email. Signing in here switches to the customer account.', ['email' => $signedInStaff->email]) }}
+                    <a href="/admin">{{ __('Back to admin') }}</a>
+                </div>
+            @endif
             <form method="post" action="{{ route('portal.login.attempt') }}">
                 @csrf
                 <div class="mb-3">

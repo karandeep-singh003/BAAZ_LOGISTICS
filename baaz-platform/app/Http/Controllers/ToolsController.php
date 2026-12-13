@@ -40,6 +40,19 @@ class ToolsController extends Controller
         ]);
     }
 
+    /** The page a client's customer opens from an SMS / WhatsApp link: one shipment, nothing else. */
+    public function shortTrack(Request $request, string $awb): View
+    {
+        $lang = $request->query('lang');
+        if (in_array($lang, array_keys(config('baaz.locales')), true)) {
+            app()->setLocale($lang);
+        }
+        $number = Str::upper($awb);
+        $shipment = Shipment::with('events')->where('awb', $number)->orWhere('lr_number', $number)->first();
+
+        return view('tools.tracking-page', ['number' => $number, 's' => $shipment]);
+    }
+
     /** Opt in to WhatsApp / SMS updates for one shipment (placeholder channel until the API is live). */
     public function subscribe(Request $request, Notifier $notifier, ConsentRecorder $consents): RedirectResponse
     {
@@ -53,7 +66,7 @@ class ToolsController extends Controller
         $consents->record($request, 'whatsapp_updates', null, $data['phone']);
         $notifier->whatsapp($data['phone'], 'shipment_booked', [
             'awb' => $shipment->awb, 'origin' => $shipment->origin_city, 'destination' => $shipment->destination_city,
-            'link' => lroute('track', ['numbers' => $shipment->awb]),
+            'link' => route('track.short', $shipment->awb),
         ], $shipment);
 
         return back()->with('flash', __('Done! You will get updates for :awb on WhatsApp.', ['awb' => $shipment->awb]));

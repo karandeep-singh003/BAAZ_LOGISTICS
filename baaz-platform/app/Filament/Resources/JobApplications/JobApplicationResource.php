@@ -11,6 +11,7 @@ use App\Filament\Resources\JobApplications\Schemas\JobApplicationInfolist;
 use App\Filament\Resources\JobApplications\Tables\JobApplicationsTable;
 use App\Models\JobApplication;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class JobApplicationResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = JobApplication::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;

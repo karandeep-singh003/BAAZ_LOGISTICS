@@ -11,6 +11,7 @@ use App\Filament\Resources\Milestones\Schemas\MilestoneInfolist;
 use App\Filament\Resources\Milestones\Tables\MilestonesTable;
 use App\Models\Milestone;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class MilestoneResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = Milestone::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;

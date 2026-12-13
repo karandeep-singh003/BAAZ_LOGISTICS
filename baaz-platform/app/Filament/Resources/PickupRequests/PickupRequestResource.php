@@ -11,6 +11,7 @@ use App\Filament\Resources\PickupRequests\Schemas\PickupRequestInfolist;
 use App\Filament\Resources\PickupRequests\Tables\PickupRequestsTable;
 use App\Models\PickupRequest;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class PickupRequestResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = PickupRequest::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;

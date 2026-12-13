@@ -11,6 +11,7 @@ use App\Filament\Resources\Pincodes\Schemas\PincodeInfolist;
 use App\Filament\Resources\Pincodes\Tables\PincodesTable;
 use App\Models\Pincode;
 use BackedEnum;
+use App\Filament\Concerns\RoleGated;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,8 @@ use Filament\Tables\Table;
 
 class PincodeResource extends Resource
 {
+    use RoleGated;
+
     protected static ?string $model = Pincode::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHashtag;

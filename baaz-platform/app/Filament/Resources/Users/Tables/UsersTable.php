@@ -21,10 +21,14 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
-                TextColumn::make('role')
+                TextColumn::make('role')->badge()
+                    ->formatStateUsing(fn (string $state) => \App\Models\User::ROLE_LABELS[$state] ?? $state)
+                    ->color(fn (string $state) => ['admin' => 'danger', 'staff' => 'warning', 'sales' => 'primary', 'marketing' => 'info', 'driver' => 'success'][$state] ?? 'gray')
                     ->searchable(),
-                TextColumn::make('customer.id')
-                    ->searchable(),
+                TextColumn::make('designation')->searchable()->toggleable(),
+                TextColumn::make('employee_code')->label('Emp. code')->searchable()->toggleable(),
+                TextColumn::make('customer.company_name')->label('Customer')
+                    ->searchable()->toggleable(),
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('locale')

@@ -8,6 +8,12 @@ use Filament\Widgets\ChartWidget;
 /** Which landing pages convert (answers "kaunsa page leads la raha hai"). */
 class LeadsByPage extends ChartWidget
 {
+    /** Business and lead figures are for the owner only (operations staff see their own screens). */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     protected static ?int $sort = 3;
 
     protected ?string $heading = 'Leads by landing page (60 days)';

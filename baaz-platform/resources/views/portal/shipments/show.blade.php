@@ -8,7 +8,7 @@
         </div>
         <div class="d-flex gap-2">
             @if ($s->isDelivered())<a class="btn btn-primary btn-sm" href="{{ route('portal.shipments.pod', $s) }}"><i class="bi bi-file-earmark-arrow-down me-1"></i>{{ __('Download POD') }}</a>@endif
-            <a class="btn btn-outline-primary btn-sm" href="{{ lroute('track', ['numbers' => $s->awb]) }}" target="_blank"><i class="bi bi-share me-1"></i>{{ __('Public tracking link') }}</a>
+            <a class="btn btn-outline-primary btn-sm" href="{{ route('track.short', $s->awb) }}" target="_blank"><i class="bi bi-share me-1"></i>{{ __('Public tracking link') }}</a>
         </div>
     </div>
 
