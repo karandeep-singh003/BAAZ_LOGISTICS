@@ -8,7 +8,7 @@
                 <thead><tr><th>{{ __('Reference') }}</th><th>{{ __('Date & slot') }}</th><th>{{ __('Address') }}</th><th>{{ __('Service') }}</th><th class="text-end">{{ __('Pieces') }}</th><th class="text-end">{{ __('Weight') }}</th><th>{{ __('Status') }}</th></tr></thead>
                 <tbody>
                 @forelse ($pickups as $p)
-                    <tr>
+                    <tr class="row-click" data-detail="{{ route('portal.pickups.show', $p) }}">
                         <td class="fw-bold">{{ $p->reference }}</td>
                         <td>{{ $p->pickup_date->format('d M Y') }}<div class="small text-steel">{{ str_replace('-', ':00 – ', $p->slot) }}:00</div></td>
                         <td class="small">{{ $p->pickup_address }} · {{ $p->pickup_pincode }}</td>

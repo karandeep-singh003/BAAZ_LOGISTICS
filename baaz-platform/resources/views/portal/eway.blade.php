@@ -16,9 +16,9 @@
                 <tbody>
                 @forelse ($shipments as $s)
                     @php($exp = ! $s->isDelivered() && $s->eway_bill_valid_until?->lte(now()->addDay()))
-                    <tr class="{{ $exp ? 'table-danger' : '' }}">
+                    <tr class="row-click {{ $exp ? 'table-danger' : '' }}" data-detail="{{ route('portal.shipments.show', $s) }}">
                         <td class="font-monospace">{{ trim(chunk_split($s->eway_bill_no, 4, ' ')) }}</td>
-                        <td><a href="{{ route('portal.shipments.show', $s) }}">{{ $s->awb }}</a></td>
+                        <td><a href="{{ route('portal.shipments.show', $s) }}" data-detail class="fw-bold">{{ $s->awb }}</a></td>
                         <td class="small">{{ $s->invoice_number }}</td>
                         <td class="text-end">{{ inr($s->declared_value) }}</td>
                         <td class="small">{{ $s->origin_city }} → {{ $s->destination_city }}</td>

@@ -104,12 +104,52 @@ class PortalController extends Controller
         return view('portal.shipments.index', ['shipments' => $q->paginate(15)->withQueryString()]);
     }
 
+    /** A pop-up card when asked by the portal's JavaScript, the same card on a full page otherwise. */
+    private function card(string $partial, array $data, string $title, string $back): View
+    {
+        return request()->ajax()
+            ? view($partial, $data)
+            : view('portal.modal-page', $data + ['partial' => $partial, 'title' => $title, 'back' => $back, 'full' => true]);
+    }
+
     public function shipment(Shipment $shipment): View
     {
         $this->own($shipment);
         $shipment->load(['events', 'vehicleType']);
 
-        return view('portal.shipments.show', ['s' => $shipment]);
+        return $this->card('portal.modals.shipment', ['s' => $shipment], $shipment->awb, route('portal.shipments'));
+    }
+
+    public function editShipment(Shipment $shipment): View
+    {
+        $this->own($shipment);
+        abort_unless($shipment->status === 'booked', 403, __('This shipment has been picked up and can no longer be edited.'));
+
+        return $this->card('portal.modals.shipment-edit', ['s' => $shipment], $shipment->awb, route('portal.shipments.show', $shipment));
+    }
+
+    public function updateShipment(Request $request, Shipment $shipment): View|RedirectResponse
+    {
+        $this->own($shipment);
+        abort_unless($shipment->status === 'booked', 403, __('This shipment has been picked up and can no longer be edited.'));
+        $data = $request->validate([
+            'consignee_name' => ['required', 'string', 'max:120'],
+            'consignee_phone' => ['nullable', 'string', 'max:20'],
+            'consignee_address' => ['nullable', 'string', 'max:255'],
+            'pieces' => ['required', 'integer', 'min:1', 'max:9999'],
+            'invoice_number' => ['nullable', 'string', 'max:40'],
+            'eway_bill_no' => ['nullable', 'digits:12'],
+            'remarks' => ['nullable', 'string', 'max:500'],
+        ]);
+        $shipment->update($data);
+        ShipmentEvent::create(['shipment_id' => $shipment->id, 'status' => 'booked', 'location' => $shipment->origin_city,
+            'description' => 'Booking details updated by customer', 'occurred_at' => now()]);
+        $flash = __('Booking updated.');
+        if (! $request->ajax()) {
+            return redirect()->route('portal.shipments.show', $shipment)->with('flash', $flash);
+        }
+
+        return view('portal.modals.shipment', ['s' => $shipment->fresh(['events', 'vehicleType']), 'flash' => $flash]);
     }
 
     public function pod(Shipment $shipment): Response
@@ -192,6 +232,71 @@ class PortalController extends Controller
             'outstanding' => (int) Invoice::where('customer_id', $this->customerId())->where('status', '!=', 'paid')->sum('total'),
             'paidYtd' => (int) Payment::where('customer_id', $this->customerId())->where('status', 'paid')->where('paid_at', '>=', now()->startOfYear())->sum('amount'),
         ]);
+    }
+
+    public function invoice(Invoice $invoice): View
+    {
+        $this->own($invoice);
+        $invoice->load('payments');
+
+        return $this->card('portal.modals.invoice', ['inv' => $invoice], $invoice->number, route('portal.invoices'));
+    }
+
+    private function ownPickup(PickupRequest $pickup): void
+    {
+        abort_unless($pickup->customer_id === $this->customerId(), 404);
+    }
+
+    public function pickup(PickupRequest $pickup): View
+    {
+        $this->ownPickup($pickup);
+
+        return $this->card('portal.modals.pickup', ['p' => $pickup], $pickup->reference, route('portal.pickups'));
+    }
+
+    private function pickupEditable(PickupRequest $p): bool
+    {
+        return in_array($p->status, ['requested', 'scheduled', 'confirmed'], true) && $p->pickup_date->gte(today());
+    }
+
+    public function editPickup(PickupRequest $pickup): View
+    {
+        $this->ownPickup($pickup);
+        abort_unless($this->pickupEditable($pickup), 403, __('This pickup can no longer be changed.'));
+
+        return $this->card('portal.modals.pickup-edit', ['p' => $pickup], $pickup->reference, route('portal.pickups.show', $pickup));
+    }
+
+    public function updatePickup(Request $request, PickupRequest $pickup): View|RedirectResponse
+    {
+        $this->ownPickup($pickup);
+        abort_unless($this->pickupEditable($pickup), 403, __('This pickup can no longer be changed.'));
+        $data = $request->validate([
+            'pickup_date' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:'.today()->addDays(30)->toDateString()],
+            'slot' => ['required', Rule::in(['09-12', '12-15', '15-18'])],
+            'name' => ['required', 'string', 'max:120'],
+            'phone' => ['required', 'string', 'max:20'],
+            'pieces' => ['required', 'integer', 'min:1', 'max:9999'],
+            'weight' => ['nullable', 'numeric', 'min:0', 'max:100000'],
+            'notes' => ['nullable', 'string', 'max:500'],
+        ]);
+        $pickup->update($data);
+        $flash = __('Pickup updated. Our team has been told.');
+        if (! $request->ajax()) {
+            return redirect()->route('portal.pickups')->with('flash', $flash);
+        }
+
+        return view('portal.modals.pickup', ['p' => $pickup->fresh(), 'flash' => $flash]);
+    }
+
+    public function lane(Request $request): View
+    {
+        [$from, $to] = $this->period($request);
+        $o = (string) $request->query('o');
+        $d = (string) $request->query('d');
+        $rows = $this->mine()->whereBetween('booked_at', [$from, $to])->where('origin_city', $o)->where('destination_city', $d)->latest('booked_at')->limit(100)->get();
+
+        return $this->card('portal.modals.lane', compact('rows', 'from', 'to', 'o', 'd'), "$o → $d", route('portal.reports'));
     }
 
     public function invoicePdf(Invoice $invoice): Response

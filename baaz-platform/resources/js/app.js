@@ -29,6 +29,7 @@ const lazy = {
     '[data-stepper]': () => import('./modules/stepper'),
     '[data-checkout]': () => import('./modules/checkout'),
     '[data-track-form]': () => import('./modules/trackform'),
+    '[data-detail-body]': () => import('./modules/detail'),
 };
 
 document.addEventListener('DOMContentLoaded', () => {

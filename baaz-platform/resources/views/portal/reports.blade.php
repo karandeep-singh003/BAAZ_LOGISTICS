@@ -30,7 +30,7 @@
                         <thead><tr><th>{{ __('Lane') }}</th><th class="text-end">{{ __('Shipments') }}</th><th class="text-end">{{ __('Delivered') }}</th><th class="text-end">{{ __('On time') }}</th><th class="text-end">{{ __('Freight') }}</th></tr></thead>
                         <tbody>
                         @forelse ($lanes as $l)
-                            <tr>
+                            <tr class="row-click" data-detail="{{ route('portal.reports.lane', ['o' => $l->origin_city, 'd' => $l->destination_city, 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}">
                                 <td>{{ $l->origin_city }} → {{ $l->destination_city }}</td>
                                 <td class="text-end">{{ $l->c }}</td>
                                 <td class="text-end">{{ $l->delivered }}</td>

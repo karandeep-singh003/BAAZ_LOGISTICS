@@ -28,8 +28,8 @@
                 <thead><tr><th>AWB / LR</th><th>{{ __('Route') }}</th><th>{{ __('Consignee') }}</th><th>{{ __('Service') }}</th><th class="text-end">{{ __('Weight') }}</th><th>{{ __('Booked') }}</th><th>{{ __('ETA / Delivered') }}</th><th>{{ __('Status') }}</th><th class="text-end">{{ __('Freight') }}</th><th></th></tr></thead>
                 <tbody>
                 @forelse ($shipments as $s)
-                    <tr>
-                        <td><a href="{{ route('portal.shipments.show', $s) }}">{{ $s->awb }}</a>@if ($s->lr_number)<div class="small text-steel">{{ $s->lr_number }}</div>@endif</td>
+                    <tr class="row-click" data-detail="{{ route('portal.shipments.show', $s) }}">
+                        <td><a href="{{ route('portal.shipments.show', $s) }}" data-detail class="fw-bold">{{ $s->awb }}</a>@if ($s->lr_number)<div class="small text-steel">{{ $s->lr_number }}</div>@endif</td>
                         <td>{{ $s->origin_city }} → {{ $s->destination_city }}<div class="small text-steel">{{ $s->origin_pincode }} → {{ $s->destination_pincode }}</div></td>
                         <td class="small">{{ $s->consignee_name }}</td>
                         <td class="small">{{ $s->serviceLabel() }}@if ($s->is_temperature_controlled) <i class="bi bi-snow text-info"></i>@endif</td>

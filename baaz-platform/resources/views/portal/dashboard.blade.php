@@ -34,7 +34,7 @@
                 <div class="panel-h"><h2>{{ __('Needs attention') }}</h2>@if ($kpi['exceptions'])<span class="status-badge s-exception">{{ $kpi['exceptions'] }} {{ __('delayed') }}</span>@endif</div>
                 <div class="panel-b p-0">
                     @forelse ($attention as $s)
-                        <a class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom text-decoration-none text-dark" href="{{ route('portal.shipments.show', $s) }}">
+                        <a class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom text-decoration-none text-dark" href="{{ route('portal.shipments.show', $s) }}" data-detail>
                             <div><div class="fw-bold">{{ $s->awb }}</div><div class="small text-steel">{{ $s->origin_city }} → {{ $s->destination_city }}</div></div>
                             <span class="status-badge s-{{ $s->status }}">{{ $s->statusLabel() }}</span>
                         </a>
@@ -55,8 +55,8 @@
                         <thead><tr><th>AWB</th><th>{{ __('Route') }}</th><th>{{ __('Service') }}</th><th>{{ __('Booked') }}</th><th>{{ __('Status') }}</th><th class="text-end">{{ __('Freight') }}</th></tr></thead>
                         <tbody>
                         @foreach ($recent as $s)
-                            <tr>
-                                <td><a href="{{ route('portal.shipments.show', $s) }}">{{ $s->awb }}</a></td>
+                            <tr class="row-click" data-detail="{{ route('portal.shipments.show', $s) }}">
+                                <td><a href="{{ route('portal.shipments.show', $s) }}" data-detail class="fw-bold">{{ $s->awb }}</a></td>
                                 <td>{{ $s->origin_city }} → {{ $s->destination_city }}</td>
                                 <td class="small">{{ $s->serviceLabel() }}</td>
                                 <td class="small text-steel">{{ $s->booked_at->format('d M') }}</td>
@@ -84,7 +84,7 @@
                 <div class="panel-h"><h2>{{ __('Unpaid invoices') }}</h2></div>
                 <div class="panel-b p-0">
                     @forelse ($invoices as $inv)
-                        <div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom row-click" data-detail="{{ route('portal.invoices.show', $inv) }}">
                             <div><div class="fw-bold small">{{ $inv->number }}</div><div class="small text-steel">{{ __('Due') }} {{ $inv->due_date->format('d M') }}</div></div>
                             <div class="text-end"><div class="fw-bold">{{ inr($inv->total) }}</div><span class="status-badge s-{{ $inv->displayStatus() }}">{{ __(ucfirst($inv->displayStatus())) }}</span></div>
                         </div>

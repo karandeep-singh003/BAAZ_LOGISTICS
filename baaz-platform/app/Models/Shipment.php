@@ -120,7 +120,7 @@ class Shipment extends Model
             $n = self::STATUSES[$k]['step'];
             $ev = $events->where('status', $k)->sortBy('occurred_at')->first();
             $state = $n < $step ? 'done' : ($n === $step ? ($this->status === 'exception' ? 'warn' : 'current') : 'next');
-            $at = $ev?->occurred_at;
+            $at = $ev?->occurred_at ?? ($k === 'booked' ? $this->booked_at : null);
             $expected = false;
             if (! $at && $state === 'next') {
                 $i = array_search($k, $ahead, true);
