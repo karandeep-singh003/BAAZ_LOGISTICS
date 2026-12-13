@@ -4,10 +4,13 @@ namespace App\Filament\Resources\Certifications\Pages;
 
 use App\Filament\Resources\Certifications\CertificationResource;
 use Filament\Actions\CreateAction;
+use App\Filament\Concerns\OpensRecordsInModal;
 use Filament\Resources\Pages\ListRecords;
 
 class ListCertifications extends ListRecords
 {
+    use OpensRecordsInModal;
+
     protected static string $resource = CertificationResource::class;
 
     protected function getHeaderActions(): array

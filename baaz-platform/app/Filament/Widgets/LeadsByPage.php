@@ -14,7 +14,9 @@ class LeadsByPage extends ChartWidget
         return (bool) auth()->user()?->isAdmin();
     }
 
-    protected static ?int $sort = 3;
+    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 5];
+
+    protected static ?int $sort = 9;
 
     protected ?string $heading = 'Leads by landing page (60 days)';
 

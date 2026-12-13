@@ -4,10 +4,13 @@ namespace App\Filament\Resources\Payments\Pages;
 
 use App\Filament\Resources\Payments\PaymentResource;
 use Filament\Actions\CreateAction;
+use App\Filament\Concerns\OpensRecordsInModal;
 use Filament\Resources\Pages\ListRecords;
 
 class ListPayments extends ListRecords
 {
+    use OpensRecordsInModal;
+
     protected static string $resource = PaymentResource::class;
 
     protected function getHeaderActions(): array

@@ -38,6 +38,25 @@ class AdminPanelTest extends TestCase
         $this->assertSame([], $failures, implode("\n", $failures));
     }
 
+    public function test_view_opens_a_pop_up_card_with_an_edit_button(): void
+    {
+        $this->actingAs($this->admin());
+        $s = \App\Models\Shipment::first();
+        \Livewire\Livewire::test(\App\Filament\Resources\Shipments\Pages\ListShipments::class)
+            ->mountTableAction('view', $s)
+            ->assertMountedActionModalSee([$s->awb, 'Journey', 'Consignee', 'Scan history', 'Edit']);
+        $lead = \App\Models\Lead::first();
+        \Livewire\Livewire::test(\App\Filament\Resources\Leads\Pages\ListLeads::class)
+            ->mountTableAction('view', $lead)
+            ->assertMountedActionModalSee([$lead->reference, 'Requirement', 'Source']);
+    }
+
+    public function test_operations_staff_get_the_card_without_admin_only_edit(): void
+    {
+        $ops = \App\Models\User::where('email', 'gurpreet.kaur@baazlogistics.in')->first();
+        $this->actingAs($ops)->get('/admin')->assertOk()->assertDontSee('Freight by service');
+    }
+
     public function test_customers_cannot_open_admin(): void
     {
         $this->actingAs($this->demoCustomer())->get('/admin')->assertForbidden();

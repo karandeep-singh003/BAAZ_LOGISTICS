@@ -14,7 +14,9 @@ class LeadsBySource extends ChartWidget
         return (bool) auth()->user()?->isAdmin();
     }
 
-    protected static ?int $sort = 2;
+    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 7];
+
+    protected static ?int $sort = 8;
 
     protected ?string $heading = 'Leads by source (60 days)';
 

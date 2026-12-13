@@ -30,5 +30,5 @@ class Lead extends Model
 
     public function owner(): BelongsTo { return $this->belongsTo(User::class, 'owner_id'); }
 
-    public function activities(): HasMany { return $this->hasMany(LeadActivity::class)->latest('happened_at'); }
+    public function activities(): HasMany { return $this->hasMany(LeadActivity::class)->with('user:id,name')->latest('happened_at'); }
 }

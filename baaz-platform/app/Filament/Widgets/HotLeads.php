@@ -16,7 +16,7 @@ class HotLeads extends TableWidget
         return (bool) auth()->user()?->isAdmin();
     }
 
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 10;
 
     protected int|string|array $columnSpan = 'full';
 

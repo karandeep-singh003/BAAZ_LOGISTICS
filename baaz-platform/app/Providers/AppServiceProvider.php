@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Model::preventLazyLoading(! $this->app->isProduction());
         Route::aliasMiddleware('portal', EnsurePortalUser::class);
+        \App\Filament\Look::register(); // admin-panel presentation defaults (badges, ₹, pop-up view cards)
 
         // ---------------------------------------------------------------- rate limits
         RateLimiter::for('forms', fn (Request $r) => [Limit::perMinute(6)->by($r->ip()), Limit::perDay(60)->by($r->ip())]);
