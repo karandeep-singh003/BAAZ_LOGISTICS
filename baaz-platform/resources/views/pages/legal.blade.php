@@ -10,7 +10,7 @@
     <section class="section">
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-8 prose">{!! tr($page, 'body') !!}</div>
+                <div class="col-lg-8 prose">{!! safe_html(tr($page, 'body')) !!}</div>
                 <aside class="col-lg-4">
                     <div class="sticky-aside form-card">
                         <h2 class="h5">{{ __('Your data rights') }}</h2>

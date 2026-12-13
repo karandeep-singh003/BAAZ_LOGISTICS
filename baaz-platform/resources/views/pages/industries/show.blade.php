@@ -22,7 +22,7 @@
                 <div class="col-lg-4">
                     <div class="sticky-aside ind-aside">
                         <div class="ind-photo" style="background-image:url('{{ img($industry->image, 1024) }}')"><span><i class="bi bi-{{ $industry->icon }}"></i>{{ tr($industry, 'title') }}</span></div>
-                        <div class="prose mt-3 ind-prose">{!! tr($industry, 'body') !!}</div>
+                        <div class="prose mt-3 ind-prose">{!! safe_html(tr($industry, 'body')) !!}</div>
                         @if ($industry->compliance)
                             <div class="small fw-bold text-uppercase text-steel mt-3 mb-2" style="letter-spacing:.12em">{{ __('Standards we work to') }}</div>
                             <div class="d-flex flex-wrap gap-2">@foreach ($industry->compliance as $c)<span class="badge-soft"><i class="bi bi-shield-check me-1"></i>{{ $c }}</span>@endforeach</div>

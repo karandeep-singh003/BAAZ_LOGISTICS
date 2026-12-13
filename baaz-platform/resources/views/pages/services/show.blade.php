@@ -38,7 +38,7 @@
             <div class="row g-5">
                 <div class="col-lg-7">
                     <span class="kicker">{{ tr($service, 'tagline') }}</span>
-                    <div class="prose mt-3">{!! tr($service, 'body') !!}</div>
+                    <div class="prose mt-3">{!! safe_html(tr($service, 'body')) !!}</div>
 
                     <h2 class="h3 mt-5 mb-4">{{ __('What you get') }}</h2>
                     <div class="row g-3">

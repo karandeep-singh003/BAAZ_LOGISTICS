@@ -61,4 +61,22 @@ class ApiTest extends TestCase
             ->assertJsonPath('lang', 'hi')
             ->assertJsonPath('data.0.title', 'फुल ट्रक लोड (FTL)');
     }
+
+    public function test_staff_tokens_cannot_read_shipments_through_the_api(): void
+    {
+        $staff = \App\Models\User::where('email', 'gurpreet.kaur@baazlogistics.in')->firstOrFail();
+        $token = $staff->createToken('probe', ['shipments:read'])->plainTextToken;
+        $this->withToken($token)->getJson('/api/v1/shipments')->assertForbidden();
+    }
+
+    public function test_admin_html_is_sanitised(): void
+    {
+        $dirty = '<p onclick="x()">Hi <a href="javascript:alert(1)">l</a><script>alert(2)</script><b style="color:red">b</b></p>';
+        $clean = safe_html($dirty);
+        $this->assertStringNotContainsString('script', $clean);
+        $this->assertStringNotContainsString('onclick', $clean);
+        $this->assertStringNotContainsString('javascript:', $clean);
+        $this->assertStringNotContainsString('style=', $clean);
+        $this->assertStringContainsString('<b>b</b>', $clean);
+    }
 }

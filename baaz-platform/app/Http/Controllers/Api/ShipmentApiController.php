@@ -100,6 +100,7 @@ class ShipmentApiController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        abort_unless($request->user()->isCustomer(), 403, 'API keys belong to customer accounts.');
         $q = Shipment::with('events')->where('customer_id', $request->user()->customer_id)->latest('booked_at');
         if ($status = $request->query('status')) {
             $q->where('status', $status);
@@ -117,6 +118,7 @@ class ShipmentApiController extends Controller
 
     public function show(Request $request, string $awb): JsonResponse
     {
+        abort_unless($request->user()->isCustomer(), 403, 'API keys belong to customer accounts.');
         $s = Shipment::with('events')->where('customer_id', $request->user()->customer_id)->where('awb', strtoupper($awb))->first();
 
         return $s ? response()->json(['data' => $this->privateView($s)]) : response()->json(['message' => 'Shipment not found'], 404);

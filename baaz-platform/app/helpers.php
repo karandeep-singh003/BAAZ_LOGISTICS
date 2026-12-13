@@ -82,6 +82,22 @@ if (! function_exists('inr_short')) {
     }
 }
 
+if (! function_exists('safe_html')) {
+    /**
+     * Admin-written rich text (service, industry, legal pages): keep formatting tags, drop scripts,
+     * event handlers, inline styles and javascript: links. Defence in depth if an admin account is ever misused.
+     */
+    function safe_html(?string $html): string
+    {
+        $allowed = '<p><br><strong><b><em><i><u><ul><ol><li><h2><h3><h4><blockquote><a><table><thead><tbody><tr><th><td><hr><span><small>';
+        $clean = strip_tags((string) $html, $allowed);
+        $clean = preg_replace('/\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $clean);
+        $clean = preg_replace('/\s+style\s*=\s*("[^"]*"|\'[^\']*\')/i', '', $clean);
+
+        return preg_replace('/href\s*=\s*("|\')\s*(javascript|data|vbscript):[^"\']*\1/i', 'href="#"', $clean);
+    }
+}
+
 if (! function_exists('tr')) {
     /** Translated attribute of a translatable model, falling back to English. */
     function tr(?\Illuminate\Database\Eloquent\Model $model, string $attribute): mixed
