@@ -20,3 +20,9 @@ This is the whole operating manual for the demo; see [[decisions/003-local-devto
 - [[decisions/001-blender-scroll-film]]
 - [[decisions/003-local-devtools]]
 - [[logs/2026-12-12]]
+
+
+## GitHub
+- **Remote:** private repo `baaz-logistics` (owner `karandeep-singh003`), pushed over SSH.
+- **Old remote:** the earlier `origin` pointed to a local path (`../Project 3D`) that no longer exists.
+- **Tests and checks:** `php artisan test` (102), `bash tools/verify_portals.sh` (49).
