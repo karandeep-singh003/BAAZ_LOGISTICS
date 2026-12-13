@@ -42,6 +42,7 @@ class CompanySeeder extends Seeder
             'stat_shipments' => ['value' => '38 lakh', 'label' => 'shipments a year'],
             'stat_people' => ['value' => '6,400', 'label' => 'people'],
             'stat_states' => ['value' => '28', 'label' => 'states & UTs'],
+            'home_fleet_image' => ['image' => 'fleet-front'], // any photo name from public/images/site
             'hero_captions' => [
                 ['from' => 0.00, 'to' => 0.07, 'kicker' => 'BAAZ LOGISTICS', 'title' => 'Built for the long road.', 'body' => 'Scroll to follow one of our trucks home.'],
                 ['from' => 0.13, 'to' => 0.28, 'kicker' => 'On the highway', 'title' => 'Every load, every mile, tracked.', 'body' => ''],

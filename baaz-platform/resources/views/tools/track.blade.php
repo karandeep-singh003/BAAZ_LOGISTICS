@@ -51,17 +51,11 @@
                         </div>
                     </div>
 
-                    @php($step = $s->step())
-                    <div class="progress-steps">
-                        <div class="bar" style="width: {{ max(0, ($step - 1) / 5 * 92) }}%"></div>
-                        @foreach (['booked' => 'journal-check', 'picked_up' => 'box-seam', 'in_transit' => 'truck', 'at_hub' => 'building', 'out_for_delivery' => 'signpost-split', 'delivered' => 'check2'] as $st => $ico)
-                            @php($n = \App\Models\Shipment::STATUSES[$st]['step'])
-                            <div class="step {{ $n < $step || $s->isDelivered() ? 'done' : ($n === $step ? 'current' : '') }}"><i class="bi bi-{{ $ico }}"></i>{{ __(\App\Models\Shipment::STATUSES[$st]['label']) }}</div>
-                        @endforeach
-                    </div>
+                    @include('partials.shipment-journey', ['s' => $s])
 
                     <div class="row g-4 mt-2">
                         <div class="col-lg-7">
+                            <h3 class="h6 text-uppercase text-steel mb-0" style="letter-spacing:.1em">{{ __('Scan history') }}</h3>
                             <ol class="timeline mt-3">
                                 @foreach ($s->events as $i => $e)
                                     <li class="{{ $e->status === 'exception' ? 'warn' : ($i === 0 && ! $s->isDelivered() ? 'current' : 'done') }}">

@@ -72,8 +72,8 @@ class RateCalculator
         $actual = max(0.1, (float) ($in['weight'] ?? 0));
 
         $volumetric = 0.0;
+        $divisor = $r['volumetric_divisor'][$service] ?? 4500;
         if (! empty($in['length']) && ! empty($in['width']) && ! empty($in['height'])) {
-            $divisor = $r['volumetric_divisor'][$service] ?? 4500;
             $volumetric = round(($in['length'] * $in['width'] * $in['height'] * $pieces) / $divisor, 2);
         }
 
@@ -107,7 +107,21 @@ class RateCalculator
             $tat = $ptlTat;
         }
 
+        // plain-language reason for the chargeable weight (shown under the price)
+        $basis = $chargeable <= $actual + 1 && $volumetric <= $actual ? 'actual' : ($volumetric >= $minimum ? 'volumetric' : 'minimum');
+        $note = match ($basis) {
+            'volumetric' => __('Volumetric weight: :p pcs × :l×:w×:h cm ÷ :d = :v kg. This is more than the actual :a kg, so freight is charged on :c kg (light but bulky cargo takes space in the truck or aircraft).', [
+                'p' => $pieces, 'l' => (float) $in['length'], 'w' => (float) $in['width'], 'h' => (float) $in['height'], 'd' => number_format($divisor), 'v' => number_format($volumetric, 0), 'a' => $actual, 'c' => number_format($chargeable, 0)]),
+            'minimum' => __('Minimum chargeable weight for this service is :m kg.', ['m' => $minimum]),
+            default => __('Charged on the actual weight of :a kg.', ['a' => $actual]),
+        };
+        if ($basis === 'volumetric' && $chargeable >= 3000) {
+            $note .= ' '.__('Tip: at this volume a Full Truck Load is usually cheaper. Switch to “Full truck” to compare.');
+        }
+
         return $this->withTax($lines) + [
+            'weight_basis' => $basis,
+            'weight_note' => $note,
             'actual_weight' => $actual,
             'volumetric_weight' => $volumetric,
             'chargeable_weight' => $chargeable,

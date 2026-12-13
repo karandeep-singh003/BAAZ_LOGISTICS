@@ -72,17 +72,20 @@
     <section class="section">
         <div class="container">
             <div class="row g-5 align-items-center">
-                <div class="col-lg-6"><div class="media-frame"><img src="{{ img('gate-barrier', 1024) }}" alt="{{ __('BAAZ hub gate with barrier and security') }}" loading="lazy"></div></div>
-                <div class="col-lg-6">
+                <div class="col-lg-7"><div class="media-frame fleet-frame"><img src="{{ img('gate-barrier', 1600) }}" srcset="{{ img('gate-barrier', 1024) }} 1024w, {{ img('gate-barrier', 1600) }} 1600w" sizes="(max-width: 992px) 100vw, 58vw" alt="{{ __('BAAZ hub gate with barrier and security') }}" loading="lazy" style="min-height:420px;object-fit:cover">
+                    <div class="fleet-chip c1"><i class="bi bi-camera-video"></i><strong>24×7</strong><span>{{ __('CCTV, 90-day retention') }}</span></div>
+                    <div class="fleet-chip c2"><i class="bi bi-upc-scan"></i><strong>ANPR</strong><span>{{ __('digital gate passes') }}</span></div>
+                </div></div>
+                <div class="col-lg-5">
                     <span class="kicker">{{ __('Safety & security') }}</span>
-                    <h2 class="mt-3 mb-4">{{ __('Every gate, every truck, every driver: accounted for.') }}</h2>
-                    <ul class="check-list">
-                        <li>{{ __('Boom-barrier gates with ANPR cameras and digital gate passes') }}</li>
-                        <li>{{ __('24×7 CCTV with 90-day retention at every hub and warehouse') }}</li>
-                        <li>{{ __('Driver fatigue rules: max 10 driving hours, mandatory rest halts') }}</li>
-                        <li>{{ __('Monthly vehicle fitness audits and tyre-pressure checks') }}</li>
-                        <li>{{ __('Fire NOC, sprinklers and hydrant systems at all Grade-A sites') }}</li>
-                    </ul>
+                    <h2 class="mt-3 mb-4 fleet-title">{{ __('Every gate, every truck, every driver: accounted for.') }}</h2>
+                    <div class="feature-rows">
+                        <div><i class="bi bi-sign-stop"></i><p><strong>{{ __('Controlled gates') }}</strong>{{ __('Boom-barrier gates with ANPR cameras and digital gate passes') }}</p></div>
+                        <div><i class="bi bi-camera-video"></i><p><strong>{{ __('Always watched') }}</strong>{{ __('24×7 CCTV with 90-day retention at every hub and warehouse') }}</p></div>
+                        <div><i class="bi bi-moon-stars"></i><p><strong>{{ __('Rested drivers') }}</strong>{{ __('Driver fatigue rules: max 10 driving hours, mandatory rest halts') }}</p></div>
+                        <div><i class="bi bi-wrench-adjustable"></i><p><strong>{{ __('Fit vehicles') }}</strong>{{ __('Monthly vehicle fitness audits and tyre-pressure checks') }}</p></div>
+                        <div><i class="bi bi-fire"></i><p><strong>{{ __('Fire safe') }}</strong>{{ __('Fire NOC, sprinklers and hydrant systems at all Grade-A sites') }}</p></div>
+                    </div>
                 </div>
             </div>
         </div>

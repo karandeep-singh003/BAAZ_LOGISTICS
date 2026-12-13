@@ -17,17 +17,21 @@
             .'<a class="btn btn-ghost btn-lg text-white" href="'.lroute('rfq').'?service='.$service->code.'">'.e(__('Request a proposal')).'</a>',
     ])
 
-    @if ($stats = tr($service, 'stats'))
-        <section class="stats-band">
-            <div class="container py-3">
-                <div class="row">
-                    @foreach ($stats as $st)
-                        <div class="col-md-4 stat text-center text-md-start"><div class="num">{{ $st['value'] }}</div><div class="lbl">{{ $st['label'] }}</div></div>
-                    @endforeach
-                </div>
+    @php($stats = tr($service, 'stats') ?: [])
+    <section class="stats-band stats-band-icons">
+        <div class="container py-3">
+            <div class="stats-flex">
+                @foreach ($stats as $i => $st)
+                    <div class="stat"><i class="bi bi-{{ ['speedometer2', 'bullseye', 'stopwatch'][$i % 3] }}"></i><div><div class="num">{{ $st['value'] }}</div><div class="lbl">{{ $st['label'] }}</div></div></div>
+                @endforeach
+                @php($pins = setting('stat_pincodes'))
+                @php($hubs = setting('stat_hubs'))
+                <div class="stat"><i class="bi bi-geo-alt"></i><div><div class="num">{{ $pins['value'] ?? '' }}</div><div class="lbl">{{ __($pins['label'] ?? '') }}</div></div></div>
+                <div class="stat"><i class="bi bi-diagram-3"></i><div><div class="num">{{ $hubs['value'] ?? '' }}</div><div class="lbl">{{ __($hubs['label'] ?? '') }}</div></div></div>
+                <div class="stat stat-live"><span class="live-dot"></span><div><div class="num">24×7</div><div class="lbl">{{ __('live GPS tracking') }}</div></div></div>
             </div>
-        </section>
-    @endif
+        </div>
+    </section>
 
     <section class="section">
         <div class="container">
@@ -50,7 +54,7 @@
                         <div class="accordion accordion-flush border rounded-4 overflow-hidden" id="faq">
                             @foreach ($faqs as $i => $f)
                                 <div class="accordion-item">
-                                    <h3 class="accordion-header"><button class="accordion-button {{ $i ? 'collapsed' : '' }} fw-bold" style="font-family:inherit;font-size:1rem" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $i }}">{{ $f['q'] }}</button></h3>
+                                    <h3 class="accordion-header"><button class="accordion-button faq-q {{ $i ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $i }}">{{ $f['q'] }}</button></h3>
                                     <div id="faq{{ $i }}" class="accordion-collapse collapse {{ $i ? '' : 'show' }}" data-bs-parent="#faq"><div class="accordion-body text-steel">{{ $f['a'] }}</div></div>
                                 </div>
                             @endforeach
@@ -93,12 +97,17 @@
         <section class="section bg-paper">
             <div class="container">
                 <span class="kicker">{{ __('Case studies') }}</span>
-                <h2 class="mt-3 mb-5">{{ __(':service in action', ['service' => tr($service, 'title')]) }}</h2>
-                <div class="row g-4">
-                    @foreach ($cases as $c)
-                        <div class="col-lg-6">@include('pages.case-studies.card', ['c' => $c])</div>
-                    @endforeach
-                </div>
+                <h2 class="mt-3 mb-4">{{ __(':service in action', ['service' => tr($service, 'title')]) }}</h2>
+                @if ($cases->count() === 1)
+                    @include('pages.case-studies.wide', ['c' => $cases->first()])
+                @else
+                    <div class="row g-4">
+                        @foreach ($cases as $c)
+                            <div class="col-lg-6">@include('pages.case-studies.card', ['c' => $c])</div>
+                        @endforeach
+                    </div>
+                @endif
+                <div class="text-center mt-4"><a class="link-arrow" href="{{ lroute('case-studies.index') }}">{{ __('All case studies') }} <i class="bi bi-arrow-right"></i></a></div>
             </div>
         </section>
     @endif
@@ -106,9 +115,13 @@
     <section class="section">
         <div class="container">
             <h2 class="h3 mb-4">{{ __('Other services') }}</h2>
-            <div class="row g-3">
+            <div class="photo-tiles">
                 @foreach ($others as $o)
-                    <div class="col-md-4 col-lg-2"><a class="card-svc p-3" href="{{ lroute('services.show', $o->slug) }}"><span class="ico"><i class="bi bi-{{ $o->icon }}"></i></span><h3 class="h6 mt-3 mb-0" style="font-family:inherit;font-weight:800">{{ tr($o, 'title') }}</h3></a></div>
+                    <a class="photo-tile" href="{{ lroute('services.show', $o->slug) }}" style="background-image:url('{{ img($o->image, 640) }}')">
+                        <span class="ico"><i class="bi bi-{{ $o->icon }}"></i></span>
+                        <div><h3>{{ tr($o, 'title') }}</h3><p>{{ tr($o, 'tagline') }}</p></div>
+                        <i class="bi bi-arrow-up-right go"></i>
+                    </a>
                 @endforeach
             </div>
         </div>

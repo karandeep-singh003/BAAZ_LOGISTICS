@@ -55,13 +55,7 @@
         </section>
 
         <section class="tp-card">
-            <div class="progress-steps mt-0">
-                <div class="bar" style="width: {{ max(0, ($step - 1) / 5 * 92) }}%"></div>
-                @foreach (['booked' => 'journal-check', 'picked_up' => 'box-seam', 'in_transit' => 'truck', 'at_hub' => 'building', 'out_for_delivery' => 'signpost-split', 'delivered' => 'check2'] as $st => $ico)
-                    @php($n = \App\Models\Shipment::STATUSES[$st]['step'])
-                    <div class="step {{ $n < $step || $s->isDelivered() ? 'done' : ($n === $step ? 'current' : '') }}"><i class="bi bi-{{ $ico }}"></i><span class="d-none d-sm-block">{{ __(\App\Models\Shipment::STATUSES[$st]['label']) }}</span></div>
-                @endforeach
-            </div>
+            @include('partials.shipment-journey', ['s' => $s])
             <dl class="tp-facts">
                 <div><dt>AWB</dt><dd>{{ $s->awb }}</dd></div>
                 <div><dt>{{ __('Pieces') }}</dt><dd>{{ $s->pieces }}</dd></div>

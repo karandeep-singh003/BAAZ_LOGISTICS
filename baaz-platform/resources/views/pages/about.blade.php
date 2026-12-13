@@ -18,10 +18,11 @@
                     <p class="text-steel">{{ __('Today 6,400 people, 48 hubs and 1,250+ owned vehicles move freight for 2,600+ businesses, from family-run distributors to global pharma companies. We are still owner-led, still obsessed with on-time delivery, and still answer the phone.') }}</p>
                 </div>
                 <div class="col-lg-6">
-                    <div class="row g-3">
-                        @foreach (['stat_people', 'stat_clients', 'stat_shipments', 'stat_ontime'] as $k)@php($st = setting($k))
-                            <div class="col-6"><div class="tile text-center py-4"><div class="font-display fs-1 text-primary">{{ $st['value'] }}</div><p>{{ __($st['label']) }}</p></div></div>
+                    <div class="story-stats">
+                        @foreach ([['stat_people', 'people-fill'], ['stat_clients', 'buildings-fill'], ['stat_shipments', 'box-seam-fill'], ['stat_ontime', 'stopwatch-fill']] as $i => [$k, $ico])@php($st = setting($k))
+                            <div class="ss ss-{{ $i }}" data-reveal="{{ $i }}"><i class="bi bi-{{ $ico }}"></i><strong>{{ $st['value'] }}</strong><span>{{ __($st['label']) }}</span></div>
                         @endforeach
+                        <div class="ss-founder"><i class="bi bi-quote"></i>{{ __('Tell the customer the truth about where their goods are.') }}<small>— Harjeet Singh Bains, {{ __('founder') }}, 2009</small></div>
                     </div>
                 </div>
             </div>
@@ -30,36 +31,40 @@
 
     <section class="section bg-paper">
         <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-4">
-                    <span class="kicker">{{ __('Milestones') }}</span>
-                    <h2 class="mt-3">{{ __('Seventeen years on the road.') }}</h2>
-                </div>
-                <div class="col-lg-8">
-                    <div class="timeline-h">
-                        @foreach ($milestones as $m)
-                            <div class="m" data-reveal><div class="y">{{ $m->year }}</div><h3 class="h5 mt-2 mb-1" style="font-family:inherit;font-weight:800">{{ tr($m, 'title') }}</h3><p class="text-steel mb-0">{{ tr($m, 'text') }}</p></div>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="text-center mx-auto" style="max-width:680px">
+                <span class="kicker">{{ __('Milestones') }}</span>
+                <h2 class="mt-3 mb-2">{{ __('Seventeen years on the road.') }}</h2>
+                <p class="text-steel">{{ __('Follow the road from four trucks in Ludhiana to a national network.') }}</p>
             </div>
+            @php($mItems = $milestones->values()->map(fn ($m, $i) => ['label' => tr($m, 'title'), 'sub' => e(tr($m, 'text')), 'icon' => 'flag', 'state' => $i === $milestones->count() - 1 ? 'current' : 'done', 'badge' => (string) $m->year])->all())
+            @include('partials.journey', ['items' => $mItems, 'per' => 3, 'variant' => 'story'])
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-            <span class="kicker">{{ __('Leadership') }}</span>
-            <h2 class="mt-3 mb-5">{{ __('The people accountable for your freight.') }}</h2>
-            <div class="row g-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div><span class="kicker">{{ __('Leadership') }}</span><h2 class="mt-3 mb-0">{{ __('The people accountable for your freight.') }}</h2></div>
+                <span class="small text-steel">{{ __('Owner-led since :year', ['year' => config('baaz.company.founded')]) }}</span>
+            </div>
+            <div class="leader-grid">
                 @foreach ($leaders as $l)
-                    <div class="col-6 col-md-4 col-lg-2" data-reveal="{{ $loop->index % 6 }}">
-                        <div class="person">
-                            <div class="avatar">{{ $l->initials }}</div>
-                            <h4>{{ $l->name }}</h4>
+                    <article class="leader-card" data-reveal="{{ $loop->index % 3 }}">
+                        <div class="leader-photo lp-{{ $loop->index % 6 }}">
+                            @if ($l->photo)
+                                <img src="{{ asset('storage/'.$l->photo) }}" alt="{{ $l->name }}" loading="lazy">
+                            @else
+                                <span class="lp-initials">{{ $l->initials }}</span><i class="bi bi-person-fill lp-silhouette"></i>
+                            @endif
+                            @if ($l->is_board)<span class="lp-tag">{{ __('Board') }}</span>@endif
+                        </div>
+                        <div class="leader-body">
+                            <h3>{{ $l->name }}</h3>
                             <div class="role">{{ tr($l, 'designation') }}</div>
                             <p>{{ tr($l, 'bio') }}</p>
+                            @if ($l->linkedin && $l->linkedin !== '#')<a class="small" href="{{ $l->linkedin }}" rel="noopener" target="_blank"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>@endif
                         </div>
-                    </div>
+                    </article>
                 @endforeach
             </div>
         </div>

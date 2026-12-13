@@ -61,6 +61,7 @@ export default function quote(root) {
             <div class="col-6"><div class="metric-pill w-100"><strong>${q.transit_days}</strong><span>days transit</span></div></div>
             <div class="col-6"><div class="metric-pill w-100"><strong>${q.destination.oda || q.origin.oda ? 'ODA' : 'Direct'}</strong><span>${q.destination.oda || q.origin.oda ? 'partner delivery area' : 'BAAZ network'}</span></div></div>
           </div>
+          ${q.weight_note ? `<div class="weight-note ${q.weight_basis === 'volumetric' ? 'is-vol' : ''}"><i class="bi bi-${q.weight_basis === 'volumetric' ? 'box' : 'info-circle'}"></i><div><strong>${q.weight_basis === 'volumetric' ? 'Why ' + q.chargeable_weight.toLocaleString('en-IN') + ' kg?' : 'Weight'}</strong>${q.weight_note}</div></div>` : ''}
           <ul class="breakdown">${q.lines.map((l) => `<li><span>${l.label}</span><span>${inr(l.amount)}</span></li>`).join('')}
             <li><span>GST (18%)</span><span>${inr(q.gst)}</span></li>
             <li class="fw-bold"><span>Total</span><span>${inr(q.total)}</span></li></ul>`;

@@ -16,7 +16,7 @@
         'lead' => tr($job, 'summary'),
         'crumbs' => [[__('Careers'), lroute('careers.index')], [tr($job, 'title'), null]],
     ])
-    <section class="section pt-5">
+    <section class="section pt-4">
         <div class="container">
             <div class="d-flex flex-wrap gap-2 mb-4">
                 <span class="badge-soft"><i class="bi bi-geo-alt me-1"></i>{{ $job->location }}</span>
@@ -31,8 +31,8 @@
                 <div class="col-lg-6">
                     @foreach (['benefits' => [__('What you get'), 'gift'], 'requirements' => [__('What you need'), 'clipboard-check'], 'responsibilities' => [__('Your work'), 'list-task']] as $field => [$label, $ico])
                         @if ($items = tr($job, $field))
-                            <h2 class="h4 mt-4 mb-3"><i class="bi bi-{{ $ico }} text-amber me-2"></i>{{ $label }}</h2>
-                            <ul class="check-list">@foreach ($items as $it)<li>{{ $it }}</li>@endforeach</ul>
+                            <div class="job-block mb-3"><h2 class="h5 mb-3"><i class="bi bi-{{ $ico }} text-amber me-2"></i>{{ $label }}</h2>
+                            <ul class="check-list mb-0">@foreach ($items as $it)<li>{{ $it }}</li>@endforeach</ul></div>
                         @endif
                     @endforeach
                 </div>

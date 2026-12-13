@@ -99,6 +99,43 @@ class Shipment extends Model
             ->implode(' ');
     }
 
+    /**
+     * The six lifecycle stops for the journey map: what happened (time + place from the scans)
+     * and, for what is still ahead, an expected time spread between now and the promised delivery.
+     *
+     * @return array<int, array{key: string, label: string, icon: string, state: string, at: ?\Illuminate\Support\Carbon, place: ?string, expected: bool}>
+     */
+    public function journey(): array
+    {
+        $order = ['booked', 'picked_up', 'in_transit', 'at_hub', 'out_for_delivery', 'delivered'];
+        $places = ['booked' => $this->origin_city, 'picked_up' => $this->origin_city, 'in_transit' => $this->origin_city.' → '.$this->destination_city,
+            'at_hub' => $this->destination_city, 'out_for_delivery' => $this->destination_city, 'delivered' => $this->destination_city];
+        $events = $this->relationLoaded('events') ? $this->events : $this->events()->get();
+        $step = $this->isDelivered() ? 7 : $this->step();
+        $ahead = array_values(array_filter($order, fn ($k) => self::STATUSES[$k]['step'] > $step));
+        $from = now();
+        $to = $this->expected_delivery_at && $this->expected_delivery_at->gt($from) ? $this->expected_delivery_at : $from->copy()->addDay();
+        $out = [];
+        foreach ($order as $k) {
+            $n = self::STATUSES[$k]['step'];
+            $ev = $events->where('status', $k)->sortBy('occurred_at')->first();
+            $state = $n < $step ? 'done' : ($n === $step ? ($this->status === 'exception' ? 'warn' : 'current') : 'next');
+            $at = $ev?->occurred_at;
+            $expected = false;
+            if (! $at && $state === 'next') {
+                $i = array_search($k, $ahead, true);
+                $at = $from->copy()->addSeconds((int) (($to->getTimestamp() - $from->getTimestamp()) * ($i + 1) / max(1, count($ahead))));
+                $expected = true;
+            } elseif (! $at && in_array($state, ['current', 'warn'], true)) {
+                $at = $events->first()?->occurred_at;
+            }
+            $out[] = ['key' => $k, 'label' => self::STATUSES[$k]['label'], 'icon' => self::STATUSES[$k]['icon'], 'state' => $state,
+                'at' => $at, 'place' => $ev?->location ?: $places[$k], 'expected' => $expected];
+        }
+
+        return $out;
+    }
+
     public function maskedReceiver(): ?string
     {
         if (! $this->pod_received_by) {

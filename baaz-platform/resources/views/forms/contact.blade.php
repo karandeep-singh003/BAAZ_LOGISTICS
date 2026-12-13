@@ -40,10 +40,19 @@
                     </form>
                 </div>
                 <div class="col-lg-5">
-                    <div class="ratio ratio-1x1 rounded-4 overflow-hidden border mb-3">
-                        <iframe src="https://maps.google.com/maps?q=28.4595,77.0266&z=14&output=embed" title="{{ __('BAAZ head office map') }}" loading="lazy" style="border:0"></iframe>
+                    <div class="contact-map sticky-aside">
+                        <iframe src="https://maps.google.com/maps?q=28.4595,77.0266&z=14&output=embed" title="{{ __('BAAZ head office map') }}" loading="lazy"></iframe>
+                        <div class="cm-card">
+                            <div class="d-flex gap-3 align-items-start">
+                                <span class="cm-pin"><i class="bi bi-geo-alt-fill"></i></span>
+                                <div><strong>{{ __('BAAZ head office, Gurugram') }}</strong><div class="small text-steel">{{ $c['address'] }}</div><div class="small mt-1"><i class="bi bi-clock me-1"></i>{{ __('Mon–Sat, 9:00 AM – 7:00 PM') }}</div></div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <a class="btn btn-primary btn-sm flex-fill" href="https://maps.google.com/?q=28.4595,77.0266" target="_blank" rel="noopener"><i class="bi bi-sign-turn-right me-1"></i>{{ __('Directions') }}</a>
+                                <a class="btn btn-outline-primary btn-sm flex-fill" href="{{ lroute('branches.index') }}"><i class="bi bi-pin-map me-1"></i>{{ __('Nearest branch') }}</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="{{ lroute('branches.index') }}" class="link-arrow">{{ __('Find your nearest branch') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </div>

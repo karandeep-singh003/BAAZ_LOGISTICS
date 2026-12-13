@@ -36,7 +36,8 @@
                         <div class="map-legend"><span class="l-hub">{{ __('Hub / HQ') }}</span><span class="l-branch">{{ __('Branch') }}</span><span class="l-lane">{{ __('Daily line-haul from Gurugram') }}</span></div>
                     </div>
                 </div>
-                <div class="col-lg-4 d-flex flex-column gap-4">
+                <div class="col-lg-4">
+                  <div class="map-side d-flex flex-column gap-4">
                     <div class="map-panel" data-map-panel aria-live="polite"></div>
                     <form class="map-panel" data-coverage>
                         <h3 class="h5">{{ __('Check delivery to a pincode') }}</h3>
@@ -46,6 +47,7 @@
                         </div>
                         <div class="small mt-3" data-coverage-out></div>
                     </form>
+                  </div>
                 </div>
             </div>
         </div>

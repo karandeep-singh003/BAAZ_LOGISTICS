@@ -21,25 +21,24 @@
 
     <section class="section">
         <div class="container">
-            <div class="row g-4 mb-5">
-                @foreach ([['calendar-check', __('Salary on the 1st'), __('Every month, straight to your bank account. No delays, no cuts.')], ['heart-pulse', __('Family insurance'), __('₹10 lakh accident cover + health cover for your family.')], ['house-heart', __('Home every 10–12 days'), __('Route rotation planned so you get time with family.')], ['cup-hot', __('Rest & food at hubs'), __('Clean rest rooms, showers and meals at every BAAZ hub.')]] as [$ico, $t, $d])
-                    <div class="col-md-6 col-lg-3"><div class="tile"><i class="bi bi-{{ $ico }} ico"></i><h4>{{ $t }}</h4><p>{{ $d }}</p></div></div>
+            <div class="perk-grid mb-5">
+                @foreach ([['calendar-check', __('Salary on the 1st'), __('Every month, straight to your bank account. No delays, no cuts.')], ['heart-pulse', __('Family insurance'), __('₹10 lakh accident cover + health cover for your family.')], ['house-heart', __('Home every 10–12 days'), __('Route rotation planned so you get time with family.')], ['cup-hot', __('Rest & food at hubs'), __('Clean rest rooms, showers and meals at every BAAZ hub.')]] as $i => [$ico, $t, $d])
+                    <div class="perk perk-{{ $i }}" data-reveal="{{ $i }}"><i class="bi bi-{{ $ico }}"></i><h3>{{ $t }}</h3><p>{{ $d }}</p></div>
                 @endforeach
             </div>
 
             @foreach (['driver' => __('Driver jobs'), 'warehouse' => __('Warehouse jobs'), 'operations' => __('Operations'), 'corporate' => __('Corporate')] as $cat => $label)
                 @continue(! $byCategory->has($cat))
-                <h2 class="h3 mb-3 mt-5">{{ $label }}</h2>
-                <div class="d-grid gap-3">
+                <h2 class="h3 mb-3 mt-4">{{ $label }} <span class="text-steel fs-6">{{ $byCategory[$cat]->sum('openings') }} {{ __('openings') }}</span></h2>
+                <div class="job-grid">
                     @foreach ($byCategory[$cat] as $job)
-                        <a class="card-svc p-4 flex-md-row align-items-md-center gap-3" href="{{ lroute('careers.show', $job->slug) }}">
-                            <span class="ico flex-none"><i class="bi bi-{{ $cat === 'driver' ? 'truck' : ($cat === 'warehouse' ? 'box-seam' : 'briefcase') }}"></i></span>
-                            <span class="flex-grow-1">
-                                <span class="d-block fw-bold fs-5">{{ tr($job, 'title') }}</span>
-                                <span class="d-block small text-steel"><i class="bi bi-geo-alt me-1"></i>{{ $job->location }} · <i class="bi bi-cash me-1"></i>{{ $job->salary_range }}</span>
+                        <a class="job-card" href="{{ lroute('careers.show', $job->slug) }}">
+                            <span class="jc-ico"><i class="bi bi-{{ $cat === 'driver' ? 'truck' : ($cat === 'warehouse' ? 'box-seam' : 'briefcase') }}"></i></span>
+                            <span class="jc-body">
+                                <strong>{{ tr($job, 'title') }}</strong>
+                                <span class="jc-meta"><span><i class="bi bi-geo-alt"></i>{{ $job->location }}</span><span><i class="bi bi-cash-coin"></i>{{ $job->salary_range }}</span></span>
                             </span>
-                            <span class="badge-amber flex-none">{{ $job->openings }} {{ __('openings') }}</span>
-                            <span class="btn btn-primary flex-none">{{ __('Apply') }}</span>
+                            <span class="jc-side"><span class="badge-amber">{{ $job->openings }} {{ __('openings') }}</span><span class="jc-apply">{{ __('Apply') }} <i class="bi bi-arrow-right"></i></span></span>
                         </a>
                     @endforeach
                 </div>
@@ -47,13 +46,4 @@
         </div>
     </section>
 
-    <section class="section bg-paper">
-        <div class="container">
-            <div class="row justify-content-center"><div class="col-lg-8">
-                <h2 class="h3 text-center mb-2">{{ __('No matching job? Leave your details.') }}</h2>
-                <p class="text-center text-steel mb-4">{{ __('We hire drivers every week. We will call you when there is an opening on your route.') }}</p>
-                @include('forms.careers.apply-form', ['job' => null])
-            </div></div>
-        </div>
-    </section>
 @endsection

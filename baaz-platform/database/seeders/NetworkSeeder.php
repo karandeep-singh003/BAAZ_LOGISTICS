@@ -22,7 +22,7 @@ class NetworkSeeder extends Seeder
             $slug = Str::slug($city);
             $branch = Branch::updateOrCreate(['slug' => $slug], [
                 'city' => $city, 'state' => $state, 'region' => $region, 'type' => $type,
-                'name' => 'BAAZ '.$city.($type === 'hq' ? ' (Head Office)' : ($type === 'hub' ? ' Hub' : '')),
+                'name' => 'BAAZ '.$city.($type === 'hq' ? ' (Head Office)' : ($city === 'Chandigarh' ? ' (Regional HQ – North)' : ($type === 'hub' ? ' Hub' : ''))),
                 'address' => $addr, 'pincode' => $pin, 'phone' => $phone,
                 'email' => $slug.'@baazlogistics.in', 'whatsapp' => config('baaz.company.whatsapp'),
                 'lat' => $lat, 'lng' => $lng, 'manager_name' => $manager, 'area_sqft' => $sqft,
@@ -70,7 +70,8 @@ class NetworkSeeder extends Seeder
             ['branch', 'Faridabad', 'Haryana', 28.4089, 77.3178, 'Faridabad and Ballabgarh industrial belt', 'Plot 214, Sector 24, Faridabad, Haryana 121005', '121005', '+91 129 400 0310', 'Manish Kaushik', 121001, 121012, 45000],
             ['hub', 'Manesar', 'Haryana', 28.3540, 76.9393, 'Manesar, Bawal and Dharuhera auto belt', 'Plot 7, Sector 8, IMT Manesar, Gurugram, Haryana 122050', '122050', '+91 124 400 0150', 'Gurpreet Kaur', 122050, 122052, 340000],
             ['hub', 'Ludhiana', 'Punjab', 30.9010, 75.8573, 'Ludhiana, Jalandhar and Phagwara', 'Focal Point Phase VIII, Ludhiana, Punjab 141010', '141010', '+91 161 400 0400', 'Jaspreet Singh Gill', 141001, 141017, 150000],
-            ['branch', 'Chandigarh', 'Chandigarh', 30.7046, 76.8013, 'Chandigarh tricity, Baddi and Derabassi', 'Plot 312, Industrial Area Phase I, Chandigarh 160002', '160002', '+91 172 400 0410', 'Rajveer Sandhu', 160001, 160036, 40000],
+            // Regional HQ – North (Chandigarh is a Union Territory, the shared capital of Punjab and Haryana)
+            ['hub', 'Chandigarh', 'Chandigarh', 30.7046, 76.8013, 'Chandigarh tricity, Mohali, Panchkula, Baddi and Derabassi', 'Plot 312, Industrial Area Phase I, Chandigarh 160002', '160002', '+91 172 400 0410', 'Rajveer Sandhu', 160001, 160036, 120000],
             ['branch', 'Jaipur', 'Rajasthan', 26.8505, 75.7628, 'Jaipur, Sitapura and Bagru', 'G-18, Sitapura Industrial Area, Jaipur, Rajasthan 302022', '302022', '+91 141 400 0500', 'Deepak Shekhawat', 302001, 302039, 70000],
             ['hub', 'Lucknow', 'Uttar Pradesh', 26.8467, 80.9462, 'Lucknow, Kanpur and Unnao', 'Plot C-9, Transport Nagar, Lucknow, Uttar Pradesh 226012', '226012', '+91 522 400 0600', 'Alok Srivastava', 226001, 226031, 120000],
             ['branch', 'Dehradun', 'Uttarakhand', 30.3165, 78.0322, 'Dehradun, Haridwar and Rishikesh', 'Plot 55, Selaqui Industrial Area, Dehradun, Uttarakhand 248011', '248011', '+91 135 400 0610', 'Pooja Negi', 248001, 248016, 30000],

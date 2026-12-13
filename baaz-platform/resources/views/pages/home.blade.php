@@ -106,16 +106,18 @@
                 </div>
                 <a href="{{ lroute('services.index') }}" class="link-arrow">{{ __('All services') }} <i class="bi bi-arrow-right"></i></a>
             </div>
-            <div class="row g-4">
+            <div class="svc-bento">
                 @foreach ($services as $i => $s)
-                    <div class="col-md-6 col-lg-3 {{ $i >= 4 ? 'col-lg-4' : '' }}" data-reveal="{{ $i % 4 }}">
-                        <a class="card-svc" href="{{ lroute('services.show', $s->slug) }}">
-                            <span class="ico"><i class="bi bi-{{ $s->icon }}"></i></span>
+                    <a class="bento-tile bt-{{ $i }}" href="{{ lroute('services.show', $s->slug) }}" data-reveal="{{ $i % 4 }}">
+                        <span class="bt-photo" style="background-image:url('{{ img($s->image, $i === 0 ? 1024 : 640) }}')"></span>
+                        <span class="bt-shade"></span>
+                        <span class="bt-ico"><i class="bi bi-{{ $s->icon }}"></i></span>
+                        <span class="bt-body">
                             <h3>{{ tr($s, 'title') }}</h3>
                             <p>{{ tr($s, 'tagline') }}</p>
-                            <span class="link-arrow">{{ __('Explore') }} <i class="bi bi-arrow-right"></i></span>
-                        </a>
-                    </div>
+                            <span class="bt-more">{{ __('Explore') }} <i class="bi bi-arrow-right"></i></span>
+                        </span>
+                    </a>
                 @endforeach
             </div>
         </div>
@@ -208,25 +210,28 @@
     </section>
 
     {{-- ============================================================ fleet visual split --}}
+    @php($fleetImg = setting('home_fleet_image')['image'] ?? 'fleet-front')
     <section class="section pt-0">
         <div class="container">
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7" data-reveal>
-                    <div class="media-frame">
-                        <img src="{{ img('fleet-front', 1600) }}" srcset="{{ img('fleet-front', 1024) }} 1024w, {{ img('fleet-front', 1600) }} 1600w" sizes="(max-width: 992px) 100vw, 58vw" alt="{{ __('A BAAZ container truck') }}" loading="lazy" width="1600" height="810">
-                        <div class="media-badge"><strong>{{ setting('stat_fleet')['value'] ?? '' }}</strong>{{ __('own vehicles, 100% GPS') }}</div>
+                    <div class="media-frame fleet-frame">
+                        <img src="{{ img($fleetImg, 1600) }}" srcset="{{ img($fleetImg, 1024) }} 1024w, {{ img($fleetImg, 1600) }} 1600w" sizes="(max-width: 992px) 100vw, 58vw" alt="{{ __('A BAAZ container truck') }}" loading="lazy" width="1600" height="810">
+                        <div class="fleet-chip c1"><i class="bi bi-truck"></i><strong>{{ setting('stat_fleet')['value'] ?? '' }}</strong><span>{{ __('own vehicles') }}</span></div>
+                        <div class="fleet-chip c2"><i class="bi bi-buildings"></i><strong>4.2M</strong><span>{{ __('sq ft warehousing') }}</span></div>
+                        <div class="fleet-chip c3"><i class="bi bi-broadcast"></i><strong>100%</strong><span>{{ __('GPS tracked') }}</span></div>
                     </div>
                 </div>
                 <div class="col-lg-5" data-reveal="1">
                     <span class="kicker">{{ __('Fleet & infrastructure') }}</span>
-                    <h2 class="mt-3 mb-3">{{ __('Our own trucks. Our own docks.') }}</h2>
-                    <ul class="check-list mt-4">
-                        <li>{{ __('1,250+ owned vehicles from electric vans to 40 ft trailers, plus 3,800 vetted partner trucks') }}</li>
-                        <li>{{ __('4.2 million sq ft of Grade-A warehousing in 21 cities') }}</li>
-                        <li>{{ __('AIS-140 GPS and panic buttons on every owned truck') }}</li>
-                        <li>{{ __('A 24×7 control tower in Gurugram watching every trip') }}</li>
-                    </ul>
-                    <a href="{{ lroute('fleet') }}" class="btn btn-outline-primary btn-lg mt-2">{{ __('See the fleet') }}</a>
+                    <h2 class="mt-3 mb-4 fleet-title">{{ __('Our own trucks. Our own docks.') }}</h2>
+                    <div class="feature-rows">
+                        <div><i class="bi bi-truck-front"></i><p><strong>{{ __('Electric vans to 40 ft trailers') }}</strong>{{ __('1,250+ owned vehicles plus 3,800 vetted partner trucks.') }}</p></div>
+                        <div><i class="bi bi-boxes"></i><p><strong>{{ __('Grade-A warehouses') }}</strong>{{ __('4.2 million sq ft across 21 cities.') }}</p></div>
+                        <div><i class="bi bi-shield-check"></i><p><strong>{{ __('Safety built in') }}</strong>{{ __('AIS-140 GPS and panic buttons on every owned truck.') }}</p></div>
+                        <div><i class="bi bi-display"></i><p><strong>{{ __('24×7 control tower') }}</strong>{{ __('Gurugram team watching every trip, every minute.') }}</p></div>
+                    </div>
+                    <a href="{{ lroute('fleet') }}" class="btn btn-primary btn-lg mt-3 btn-icon"><i class="bi bi-arrow-right-circle"></i>{{ __('See the fleet') }}</a>
                 </div>
             </div>
         </div>

@@ -9,28 +9,40 @@
     ])
     <section class="section">
         <div class="container">
-            <div class="row g-4 mb-4">
-                <div class="col-lg-6">
-                    <input class="form-control form-control-lg" type="search" placeholder="{{ __('Search city or state…') }}" aria-label="{{ __('Search branches') }}" data-branch-search>
-                </div>
+            <div class="branch-toolbar mb-4">
+                <div class="input-group input-group-lg"><span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input class="form-control" type="search" placeholder="{{ __('Search city or state…') }}" aria-label="{{ __('Search branches') }}" data-branch-search></div>
+                <div class="branch-legend small"><span class="bl-hq">{{ __('Head office') }}</span><span class="bl-hub">{{ __('Hub') }}</span><span class="bl-branch">{{ __('Branch') }}</span><span class="text-steel">{{ $byState->count() }} {{ __('states & UTs') }}</span></div>
             </div>
-            @foreach ($byState as $state => $list)
-                <div class="mb-5" data-state>
-                    <h2 class="h4 mb-3">{{ $state }} <span class="text-steel fs-6">({{ $list->count() }})</span></h2>
-                    <div class="row g-3">
-                        @foreach ($list as $b)
-                            <div class="col-md-6 col-lg-4" data-branch="{{ strtolower($b->city.' '.$b->state) }}">
-                                <a class="card-svc p-4" href="{{ lroute('branches.show', $b->slug) }}">
-                                    <div class="d-flex justify-content-between"><span class="badge-soft text-uppercase">{{ $b->type === 'hq' ? __('Head office') : __(ucfirst($b->type)) }}</span><i class="bi bi-geo-alt-fill text-amber fs-5"></i></div>
-                                    <h3 class="h5 mt-3 mb-1" style="font-family:inherit;font-weight:800">{{ $b->name }}</h3>
-                                    <p class="small mb-2">{{ $b->address }}</p>
-                                    <div class="small"><i class="bi bi-telephone me-1"></i>{{ $b->phone }}</div>
-                                </a>
-                            </div>
-                        @endforeach
+            <div class="state-grid">
+                @foreach ($byState as $state => $list)
+                    @php($main = $list->first())
+                    @php($rest = $list->slice(1))
+                    <div class="state-card" data-state data-branch="{{ strtolower($state.' '.$list->pluck('city')->implode(' ')) }}">
+                        <div class="sc-head">
+                            <h2>{{ $state }}</h2>
+                            <span class="sc-count">{{ $list->count() }} {{ $list->count() === 1 ? __('location') : __('locations') }}</span>
+                        </div>
+                        <a class="sc-main t-{{ $main->type }}" href="{{ lroute('branches.show', $main->slug) }}">
+                            <span class="sc-type">{{ $main->type === 'hq' ? __('Head office') : __(ucfirst($main->type)) }}</span>
+                            <strong>{{ $main->name }}</strong>
+                            <span class="small">{{ $main->address }}</span>
+                            <span class="small mt-1"><i class="bi bi-telephone me-1"></i>{{ $main->phone }}</span>
+                            <i class="bi bi-arrow-up-right sc-go"></i>
+                        </a>
+                        @if ($rest->isNotEmpty())
+                            <details class="sc-more">
+                                <summary><span class="show">{{ __('Show :n more in :state', ['n' => $rest->count(), 'state' => $state]) }}</span><span class="hide">{{ __('Hide') }}</span><i class="bi bi-chevron-down"></i></summary>
+                                <div class="sc-list">
+                                    @foreach ($rest as $b)
+                                        <a href="{{ lroute('branches.show', $b->slug) }}" class="t-{{ $b->type }}"><span class="dot"></span><div><strong>{{ $b->name }}</strong><small>{{ $b->phone }}</small></div><i class="bi bi-chevron-right"></i></a>
+                                    @endforeach
+                                </div>
+                            </details>
+                        @endif
                     </div>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
     </section>
 @endsection

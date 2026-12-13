@@ -33,6 +33,11 @@ class LeadsByPage extends ChartWidget
             'datasets' => [[
                 'data' => $rows->pluck('total')->map(fn ($v) => (int) $v)->all(),
                 'backgroundColor' => ['#0b2a6b', '#ffb547', '#2f7dd1', '#1f9d6b', '#5b6b82', '#d64545', '#8a5200'],
+                // hover = a lighter tint of the same colour (Chart.js darkens by default, which looked muddy)
+                'hoverBackgroundColor' => ['#5b77b8', '#ffd28c', '#7fb0e6', '#6cc9a2', '#9aa7ba', '#ea8f8f', '#c99a5c'],
+                'borderColor' => '#fbf9f5',
+                'borderWidth' => 3,
+                'hoverOffset' => 10,
             ]],
         ];
     }

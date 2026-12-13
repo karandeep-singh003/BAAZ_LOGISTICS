@@ -11,7 +11,7 @@ export function initNav() {
     document.querySelectorAll('[data-branch-search]').forEach((input) => input.addEventListener('input', () => {
         const q = input.value.trim().toLowerCase();
         document.querySelectorAll('[data-branch]').forEach((e) => e.classList.toggle('d-none', !e.dataset.branch.includes(q)));
-        document.querySelectorAll('[data-state]').forEach((s) => s.classList.toggle('d-none', !s.querySelector('[data-branch]:not(.d-none)')));
+        document.querySelectorAll('[data-state]').forEach((s) => { if (!s.matches('[data-branch]')) s.classList.toggle('d-none', !s.querySelector('[data-branch]:not(.d-none)')); else if (q && !s.classList.contains('d-none')) s.querySelector('details')?.setAttribute('open', ''); });
     }));
 
     // auto-submit selects (portal filters)
@@ -23,6 +23,13 @@ export function initNav() {
     }));
 
     // portal sidebar on small screens
+    document.querySelectorAll('[data-filter-group]').forEach((group) => group.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        group.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        const f = btn.dataset.filter;
+        document.querySelectorAll(`[data-filter-target="${group.dataset.filterGroup}"] [data-cat]`).forEach((el) => el.classList.toggle('d-none', f !== 'all' && el.dataset.cat !== f));
+    }));
     document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
     document.querySelectorAll('[data-side-toggle]').forEach((b) => b.addEventListener('click', () => document.querySelector('.portal-side')?.classList.toggle('is-open')));
 }
