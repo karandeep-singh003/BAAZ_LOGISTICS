@@ -22,7 +22,7 @@ LANGS = ['', 'hi', 'pa', 'mr', 'gu']
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', default=str(Path.home() / 'Desktop/WEB_PROJECTS/baaz-static'))
-ap.add_argument('--site', default='https://baaz-logistics.onrender.com')
+ap.add_argument('--site', default='https://baazlogistics.onrender.com')
 ap.add_argument('--lg-width', type=int, default=1600)
 ap.add_argument('--lg-quality', type=int, default=62)
 args = ap.parse_args()
