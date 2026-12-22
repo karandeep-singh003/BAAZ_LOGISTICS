@@ -45,6 +45,7 @@ See [[knowledge/people-and-teams/overview]]
 ## Session Logs
 - [[logs/2026-12-12]]
 - [[logs/2026-12-13]]
+- [[logs/2026-12-22]]
 
 ## Knowledge
 - [[knowledge/references/runbook]]
